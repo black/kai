@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "title": "Label",
+  "description": "A status pill in five tones, with an optional role prefix or icon.",
+  "type": "registry:component",
+  "categories": [
+    "atom"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/label.tsx",
+      "type": "registry:component",
+      "target": "components/kai/label.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\ninterface Props {\n  /** Text inside the label. */\n  label: string;\n  /** Color scheme. */\n  tone?: \"positive\" | \"warning\" | \"danger\" | \"neutral\" | \"highlight\";\n  /** Muted prefix shown before the label, e.g. \"Role\". */\n  role?: string;\n  /** 16px icon shown before the label. It inherits the tone's text color. Ignored when `role` is set. */\n  icon?: ReactNode;\n}\n\nconst tones = {\n  positive: \"bg-(--bg-feedback-success-subtle) text-(--fg-feedback-success)\",\n  warning: \"bg-(--bg-feedback-warning-subtle) text-(--fg-feedback-warning)\",\n  danger: \"bg-(--bg-feedback-destructive-subtle) text-(--fg-feedback-destructive)\",\n  neutral: \"bg-(--muted) text-(--foreground)\",\n  highlight: \"bg-(--bg-feedback-info-subtle) text-(--bg-feedback-info)\",\n};\n\nconst Label = (props: Props) => {\n  /* Extract properties */\n  const { label, tone = \"positive\", role, icon } = props;\n\n  /* Business logic */\n  const showIcon = !role && icon != null;\n  const spacing = showIcon ? \"pl-2 pr-3\" : \"px-3\";\n\n  return (\n    <>\n      <span\n        className={`gap-2 inline-flex items-center whitespace-nowrap rounded-full py-1 text-xs leading-4 tracking-[0.4px] ${spacing} ${tones[tone]}`}\n      >\n        {role && <span className=\"font-normal text-(--fg-content-subtle)\">{role}</span>}\n        {showIcon && (\n          <span aria-hidden className=\"flex size-4 shrink-0 items-center justify-center [&>svg]:size-4\">\n            {icon}\n          </span>\n        )}\n        <span className=\"font-medium\">{label}</span>\n      </span>\n    </>\n  );\n};\n\nexport default Label;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.1.0"
+  }
+}

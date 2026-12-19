@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-switch",
+  "title": "Toggle Switch",
+  "description": "An on/off switch built on a native input with role=\"switch\".",
+  "type": "registry:component",
+  "categories": [
+    "atom"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle-switch.tsx",
+      "type": "registry:component",
+      "target": "components/kai/toggle-switch.tsx",
+      "content": "import type { ChangeEvent } from \"react\";\n\ninterface Props {\n  /** Accessible name, read by screen readers. Not shown on screen. */\n  label: string;\n  /** Controlled on/off state. */\n  checked?: boolean;\n  /** Initial state when uncontrolled. */\n  defaultChecked?: boolean;\n  /** Called when the switch is toggled. */\n  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;\n  name?: string;\n  disabled?: boolean;\n}\n\nconst ToggleSwitch = (props: Props) => {\n  /* Extract properties */\n  const { label, checked, defaultChecked, onChange, name, disabled = false } = props;\n\n  /* Business logic */\n  // A visually hidden native checkbox with role=\"switch\" handles keyboard, forms and\n  // screen readers. Its checked state moves the track and knob through `peer-checked:`.\n  // Geometry from Figma: a 31×20 control with a 24×16 track and a 20px knob; the track\n  // sits at x=7 when off and x=0 when on, the knob at x=0 when off and x=11 when on.\n\n  return (\n    <>\n      <label className=\"relative inline-block h-5 w-[31px] shrink-0 cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\">\n        <input\n          type=\"checkbox\"\n          role=\"switch\"\n          aria-label={label}\n          className=\"peer sr-only\"\n          checked={checked}\n          defaultChecked={defaultChecked}\n          onChange={onChange}\n          name={name}\n          disabled={disabled}\n        />\n        <span\n          aria-hidden\n          className=\"absolute left-[7px] top-0.5 h-4 w-6 rounded-full bg-(--bg-surface-subtle) transition-all peer-checked:left-0 peer-checked:bg-(--bg-primary-subtle)\"\n        />\n        <span\n          aria-hidden\n          className=\"absolute left-0 top-0 size-5 rounded-full bg-(--input) transition-all peer-checked:left-[11px] peer-checked:bg-(--primary) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--ring)\"\n        />\n      </label>\n    </>\n  );\n};\n\nexport default ToggleSwitch;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.1.0"
+  }
+}

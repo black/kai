@@ -1,54 +1,56 @@
 @import "tailwindcss";
+/* KAI UI design tokens (Figma "Semantic" collection), used by the components. */
+@import "../components/kai/tokens.css";
 
 /* `dark:` follows the `.dark` class on <html> (set by the theme toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Tokens are RGB triplets so Tailwind opacity modifiers work (bg-ink/10).
+ * Docs-site tokens (prefixed --site- so they never clash with the KAI UI tokens) are RGB triplets so Tailwind opacity modifiers work (bg-ink/10).
  * paper = page, card = raised surface, ink = text, night = dark bands.
  */
 :root {
-  --paper: 241 242 238;
-  --card: 248 249 246;
-  --ink: 25 27 25;
-  --muted: 109 112 107;
-  --line: 214 216 210;
-  --blue: 43 87 232;
-  --blue-soft: 227 233 252;
-  --night: 14 15 14;
-  --night-line: 44 46 44;
-  --night-muted: 154 157 152;
-  --night-ink: 241 242 238;
+  --site-paper: 241 242 238;
+  --site-card: 248 249 246;
+  --site-ink: 25 27 25;
+  --site-muted: 109 112 107;
+  --site-line: 214 216 210;
+  --site-blue: 43 87 232;
+  --site-blue-soft: 227 233 252;
+  --site-night: 14 15 14;
+  --site-night-line: 44 46 44;
+  --site-night-muted: 154 157 152;
+  --site-night-ink: 241 242 238;
   color-scheme: light;
 }
 
 html.dark {
-  --paper: 18 19 18;
-  --card: 27 29 27;
-  --ink: 236 237 233;
-  --muted: 154 157 152;
-  --line: 48 51 48;
-  --blue: 102 133 255;
-  --blue-soft: 31 41 77;
-  --night: 30 32 30;
-  --night-line: 58 61 58;
-  --night-muted: 160 163 158;
-  --night-ink: 236 237 233;
+  --site-paper: 18 19 18;
+  --site-card: 27 29 27;
+  --site-ink: 236 237 233;
+  --site-muted: 154 157 152;
+  --site-line: 48 51 48;
+  --site-blue: 102 133 255;
+  --site-blue-soft: 31 41 77;
+  --site-night: 30 32 30;
+  --site-night-line: 58 61 58;
+  --site-night-muted: 160 163 158;
+  --site-night-ink: 236 237 233;
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-paper: rgb(var(--paper));
-  --color-card: rgb(var(--card));
-  --color-ink: rgb(var(--ink));
-  --color-muted: rgb(var(--muted));
-  --color-line: rgb(var(--line));
-  --color-blue: rgb(var(--blue));
-  --color-blue-soft: rgb(var(--blue-soft));
-  --color-night: rgb(var(--night));
-  --color-night-line: rgb(var(--night-line));
-  --color-night-muted: rgb(var(--night-muted));
-  --color-night-ink: rgb(var(--night-ink));
+  --color-paper: rgb(var(--site-paper));
+  --color-card: rgb(var(--site-card));
+  --color-ink: rgb(var(--site-ink));
+  --color-muted: rgb(var(--site-muted));
+  --color-line: rgb(var(--site-line));
+  --color-blue: rgb(var(--site-blue));
+  --color-blue-soft: rgb(var(--site-blue-soft));
+  --color-night: rgb(var(--site-night));
+  --color-night-line: rgb(var(--site-night-line));
+  --color-night-muted: rgb(var(--site-night-muted));
+  --color-night-ink: rgb(var(--site-night-ink));
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -58,8 +60,8 @@ html {
 }
 
 body {
-  background: rgb(var(--paper));
-  color: rgb(var(--ink));
+  background: rgb(var(--site-paper));
+  color: rgb(var(--site-ink));
   font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -70,15 +72,16 @@ body {
   font-size: 0.75rem;
   line-height: 1rem;
   letter-spacing: 0.02em;
-  color: rgb(var(--muted));
+  color: rgb(var(--site-muted));
 }
 
 /* Faint grid behind component previews. */
 .bg-grid {
-  background-color: rgb(var(--card));
+  /* The KAI UI canvas token, so previews show components on the surface they were designed for. */
+  background-color: var(--background);
   background-image:
-    linear-gradient(rgb(var(--line) / 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--line) / 0.3) 1px, transparent 1px);
+    linear-gradient(rgb(var(--site-line) / 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--site-line) / 0.3) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: -1px -1px;
 }

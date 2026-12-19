@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "title": "Toast",
+  "description": "A short message bar in four tones, with an optional icon and close button.",
+  "type": "registry:component",
+  "categories": [
+    "molecule"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toast.tsx",
+      "type": "registry:component",
+      "target": "components/kai/toast.tsx",
+      "content": "\"use client\";\n\nimport { useState, type CSSProperties, type ReactNode } from \"react\";\nimport closeDanger from \"./toast/close-danger.svg\";\nimport closeNeutral from \"./toast/close-neutral.svg\";\nimport closeSuccess from \"./toast/close-success.svg\";\nimport closeWarning from \"./toast/close-warning.svg\";\n\n/* Draws a single-colour SVG from Figma in the current text colour, so it follows the colour tokens. */\nconst maskStyle = (src: string): CSSProperties => ({\n  maskImage: `url(${src})`,\n  WebkitMaskImage: `url(${src})`,\n  maskSize: \"100% 100%\",\n  WebkitMaskSize: \"100% 100%\",\n  maskRepeat: \"no-repeat\",\n  WebkitMaskRepeat: \"no-repeat\",\n});\n\ninterface Props {\n  /** Message shown in the toast. */\n  message: ReactNode;\n  /** Color scheme. */\n  type?: \"neutral\" | \"success\" | \"warning\" | \"danger\";\n  /** 20px icon before the message. It inherits the tone's text color. */\n  icon?: ReactNode;\n  /** Show the close button. */\n  isDismissible?: boolean;\n  /** Called when the close button is clicked. The toast hides itself either way. */\n  onDismiss?: () => void;\n}\n\nconst tones = {\n  neutral: { box: \"bg-(--popover) text-(--foreground)\", close: closeNeutral },\n  success: { box: \"bg-(--bg-feedback-success-subtle) text-(--fg-feedback-success)\", close: closeSuccess },\n  warning: { box: \"bg-(--bg-feedback-warning-subtle) text-(--fg-feedback-warning)\", close: closeWarning },\n  danger: { box: \"bg-(--bg-feedback-destructive-subtle) text-(--fg-feedback-destructive)\", close: closeDanger },\n};\n\nconst Toast = (props: Props) => {\n  /* Extract properties */\n  const { message, type = \"neutral\", icon, isDismissible = true, onDismiss } = props;\n\n  /* Business logic */\n  const [open, setOpen] = useState(true);\n  if (!open) return null;\n\n  const tone = tones[type];\n  const dismiss = () => {\n    setOpen(false);\n    onDismiss?.();\n  };\n\n  return (\n    <>\n      <div\n        role={type === \"danger\" ? \"alert\" : \"status\"}\n        className={`flex w-[328px] max-w-full items-center gap-2 rounded px-2 py-4 drop-shadow-[0_0_2px_rgba(0,0,0,0.15)] ${tone.box}`}\n      >\n        {icon != null && (\n          <span aria-hidden className=\"flex size-5 shrink-0 items-center justify-center [&>svg]:size-5\">\n            {icon}\n          </span>\n        )}\n        <p className=\"min-w-0 flex-1 text-xs leading-4 tracking-[0.4px]\">{message}</p>\n        {isDismissible && (\n          <button\n            type=\"button\"\n            aria-label=\"Dismiss\"\n            onClick={dismiss}\n            className=\"flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm opacity-80 transition-opacity hover:opacity-100\"\n          >\n            <span aria-hidden style={maskStyle(tone.close.src)} className=\"block size-5 bg-current\" />\n          </button>\n        )}\n      </div>\n    </>\n  );\n};\n\nexport default Toast;\n"
+    },
+    {
+      "path": "components/ui/toast/close-neutral.svg",
+      "type": "registry:file",
+      "target": "components/kai/toast/close-neutral.svg",
+      "content": "<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"icons\">\n<path id=\"vector\" d=\"M6.85583 14.0304L5.96958 13.1442L9.11375 10L5.96958 6.87667L6.85583 5.99042L10 9.13459L13.1233 5.99042L14.0096 6.87667L10.8654 10L14.0096 13.1442L13.1233 14.0304L10 10.8863L6.85583 14.0304Z\" fill=\"#111827\"/>\n</g>\n</svg>\n"
+    },
+    {
+      "path": "components/ui/toast/close-success.svg",
+      "type": "registry:file",
+      "target": "components/kai/toast/close-success.svg",
+      "content": "<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"icons\">\n<path id=\"vector\" d=\"M6.85583 14.0304L5.96958 13.1442L9.11375 10L5.96958 6.87667L6.85583 5.99042L10 9.13459L13.1233 5.99042L14.0096 6.87667L10.8654 10L14.0096 13.1442L13.1233 14.0304L10 10.8863L6.85583 14.0304Z\" fill=\"#1D532D\"/>\n</g>\n</svg>\n"
+    },
+    {
+      "path": "components/ui/toast/close-warning.svg",
+      "type": "registry:file",
+      "target": "components/kai/toast/close-warning.svg",
+      "content": "<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"icons\">\n<path id=\"vector\" d=\"M6.85583 14.0304L5.96958 13.1442L9.11375 10L5.96958 6.87667L6.85583 5.99042L10 9.13459L13.1233 5.99042L14.0096 6.87667L10.8654 10L14.0096 13.1442L13.1233 14.0304L10 10.8863L6.85583 14.0304Z\" fill=\"#92400E\"/>\n</g>\n</svg>\n"
+    },
+    {
+      "path": "components/ui/toast/close-danger.svg",
+      "type": "registry:file",
+      "target": "components/kai/toast/close-danger.svg",
+      "content": "<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"icons\">\n<path id=\"vector\" d=\"M6.85583 14.0304L5.96958 13.1442L9.11375 10L5.96958 6.87667L6.85583 5.99042L10 9.13459L13.1233 5.99042L14.0096 6.87667L10.8654 10L14.0096 13.1442L13.1233 14.0304L10 10.8863L6.85583 14.0304Z\" fill=\"#861D23\"/>\n</g>\n</svg>\n"
+    }
+  ],
+  "meta": {
+    "version": "1.1.0"
+  }
+}

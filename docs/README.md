@@ -21,9 +21,10 @@ Every page comes from `../registry.json` plus files on disk. No page is written 
 
 | Source | Becomes |
 | --- | --- |
-| `../registry.json` item: `name`, `title`, `description` | Sidebar entry, `/components/<name>` page, title and description, install command |
+| `../registry.json` item: `name`, `title`, `description`, `categories` (`atom`, `molecule` or `organism`) | Sidebar entry under its Atoms / Molecules / Organisms group, `/components/<name>` page, title and description, install command |
 | `components/kai/<name>.tsx` (the item's `target`) | The **Source** code block |
 | `examples/<name>.tsx` (default export) | The live **Preview** and the **Usage** code block |
+| The component source, read by `lib/anatomy.ts` | The **Anatomy** section: main component, variant props (literal unions and booleans, with defaults and JSDoc), library components it imports or lists in `registryDependencies` (and which components use it), other components in the file, and extra `registry:file` assets |
 | `components.json` → `registries["@kai"]` | The "Registry JSON" link on each component page |
 
 There is no landing page: `/` redirects to the first component in `registry.json`.

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "title": "Link",
+  "description": "A text link with hover, pressed, visited and disabled states, and optional icons.",
+  "type": "registry:component",
+  "categories": [
+    "atom"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/link.tsx",
+      "type": "registry:component",
+      "target": "components/kai/link.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\ninterface Props {\n  /** Link text. */\n  children: ReactNode;\n  /** Destination URL. */\n  href: string;\n  /** 20px icon before the text. It inherits the link color. */\n  iconLeft?: ReactNode;\n  /** 20px icon after the text. It inherits the link color. */\n  iconRight?: ReactNode;\n  /** Open in a new tab. */\n  newTab?: boolean;\n  /** Render as non-interactive gray text. */\n  disabled?: boolean;\n}\n\nconst iconClass = \"flex size-5 shrink-0 items-center justify-center [&>svg]:size-5\";\n\nconst Link = (props: Props) => {\n  /* Extract properties */\n  const { children, href, iconLeft, iconRight, newTab = false, disabled = false } = props;\n\n  /* Business logic */\n  // States map to CSS: hover and active (pressed) underline the text, visited keeps its own color.\n  const state = disabled\n    ? \"pointer-events-none text-(--fg-content-disabled)\"\n    : \"text-(--fg-link) visited:text-(--fg-link-visited) hover:text-(--fg-link-hover) active:text-(--fg-link-pressed)\";\n  const underline = disabled ? \"\" : \"group-hover:underline group-active:underline\";\n\n  return (\n    <>\n      <a\n        href={disabled ? undefined : href}\n        aria-disabled={disabled || undefined}\n        target={newTab ? \"_blank\" : undefined}\n        rel={newTab ? \"noopener noreferrer\" : undefined}\n        className={`group inline-flex items-center gap-2.5 text-sm font-medium leading-5 tracking-[0.4px] ${state}`}\n      >\n        {iconLeft != null && (\n          <span aria-hidden className={iconClass}>\n            {iconLeft}\n          </span>\n        )}\n        <span className={underline}>{children}</span>\n        {iconRight != null && (\n          <span aria-hidden className={iconClass}>\n            {iconRight}\n          </span>\n        )}\n      </a>\n    </>\n  );\n};\n\nexport default Link;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.2.0"
+  }
+}

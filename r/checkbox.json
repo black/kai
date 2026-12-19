@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A labelled checkbox built on a native input, with checked and unchecked states.",
+  "type": "registry:component",
+  "categories": [
+    "atom"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "type": "registry:component",
+      "target": "components/kai/checkbox.tsx",
+      "content": "import type { ChangeEvent, CSSProperties } from \"react\";\nimport checkedIcon from \"./checkbox/check-box.svg\";\nimport uncheckedIcon from \"./checkbox/check-box-outline-blank.svg\";\n\n/* Draws a single-colour SVG from Figma in the current text colour, so it follows the colour tokens. */\nconst maskStyle = (src: string): CSSProperties => ({\n  maskImage: `url(${src})`,\n  WebkitMaskImage: `url(${src})`,\n  maskSize: \"100% 100%\",\n  WebkitMaskSize: \"100% 100%\",\n  maskRepeat: \"no-repeat\",\n  WebkitMaskRepeat: \"no-repeat\",\n});\n\ninterface Props {\n  /** Text next to the box. */\n  label: string;\n  /** Controlled checked state. */\n  checked?: boolean;\n  /** Initial checked state when uncontrolled. */\n  defaultChecked?: boolean;\n  /** Called when the box is toggled. */\n  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;\n  name?: string;\n  value?: string;\n  disabled?: boolean;\n}\n\nconst Checkbox = (props: Props) => {\n  /* Extract properties */\n  const { label, checked, defaultChecked, onChange, name, value, disabled = false } = props;\n\n  /* Business logic */\n  // The native input stays in the DOM (visually hidden) for keyboard, forms and screen readers.\n  // Its state drives the icons (`group-has-checked:`) and the label colour (`peer-checked:`).\n\n  return (\n    <>\n      <label className=\"group inline-flex cursor-pointer items-center gap-2.5 has-[:checked]:gap-3.5 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\">\n        <input\n          type=\"checkbox\"\n          className=\"peer sr-only\"\n          checked={checked}\n          defaultChecked={defaultChecked}\n          onChange={onChange}\n          name={name}\n          value={value}\n          disabled={disabled}\n        />\n        {/* The wrapper carries the focus ring, which the icon masks would otherwise clip. */}\n        <span\n          aria-hidden\n          className=\"block size-6 shrink-0 rounded-sm peer-focus-visible:outline-2 peer-focus-visible:outline-(--ring)\"\n        >\n          <span\n            style={maskStyle(uncheckedIcon.src)}\n            className=\"block size-6 bg-(--fg-content-subtle) group-has-checked:hidden\"\n          />\n          <span\n            style={maskStyle(checkedIcon.src)}\n            className=\"hidden size-6 bg-(--primary) group-has-checked:block\"\n          />\n        </span>\n        <span className=\"text-xs leading-4 text-(--muted-foreground) peer-checked:font-semibold peer-checked:tracking-[0.4px] peer-checked:text-(--primary)\">{label}</span>\n      </label>\n    </>\n  );\n};\n\nexport default Checkbox;\n"
+    },
+    {
+      "path": "components/ui/checkbox/check-box.svg",
+      "type": "registry:file",
+      "target": "components/kai/checkbox/check-box.svg",
+      "content": "<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"check_box\">\n<mask id=\"mask0_0_23\" style=\"mask-type:alpha\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n<rect id=\"Bounding box\" width=\"24\" height=\"24\" fill=\"#D9D9D9\"/>\n</mask>\n<g mask=\"url(#mask0_0_23)\">\n<path id=\"check_box_2\" d=\"M10.6 15.8537L17.323 9.13075L16.2693 8.077L10.6 13.7462L7.75 10.8962L6.69625 11.95L10.6 15.8537ZM5.30775 20.5C4.80258 20.5 4.375 20.325 4.025 19.975C3.675 19.625 3.5 19.1974 3.5 18.6923V5.30775C3.5 4.80258 3.675 4.375 4.025 4.025C4.375 3.675 4.80258 3.5 5.30775 3.5H18.6923C19.1974 3.5 19.625 3.675 19.975 4.025C20.325 4.375 20.5 4.80258 20.5 5.30775V18.6923C20.5 19.1974 20.325 19.625 19.975 19.975C19.625 20.325 19.1974 20.5 18.6923 20.5H5.30775ZM5.30775 19H18.6923C18.7692 19 18.8398 18.9679 18.9038 18.9038C18.9679 18.8398 19 18.7692 19 18.6923V5.30775C19 5.23075 18.9679 5.16025 18.9038 5.09625C18.8398 5.03208 18.7692 5 18.6923 5H5.30775C5.23075 5 5.16025 5.03208 5.09625 5.09625C5.03208 5.16025 5 5.23075 5 5.30775V18.6923C5 18.7692 5.03208 18.8398 5.09625 18.9038C5.16025 18.9679 5.23075 19 5.30775 19Z\" fill=\"#11777C\"/>\n</g>\n</g>\n</svg>\n"
+    },
+    {
+      "path": "components/ui/checkbox/check-box-outline-blank.svg",
+      "type": "registry:file",
+      "target": "components/kai/checkbox/check-box-outline-blank.svg",
+      "content": "<svg preserveAspectRatio=\"none\" overflow=\"visible\" style=\"display: block;\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"check_box_outline_blank\">\n<mask id=\"mask0_0_29\" style=\"mask-type:alpha\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n<rect id=\"Bounding box\" width=\"24\" height=\"24\" fill=\"#D9D9D9\"/>\n</mask>\n<g mask=\"url(#mask0_0_29)\">\n<path id=\"check_box_outline_blank_2\" d=\"M5.30775 20.5C4.80258 20.5 4.375 20.325 4.025 19.975C3.675 19.625 3.5 19.1974 3.5 18.6923V5.30775C3.5 4.80258 3.675 4.375 4.025 4.025C4.375 3.675 4.80258 3.5 5.30775 3.5H18.6923C19.1974 3.5 19.625 3.675 19.975 4.025C20.325 4.375 20.5 4.80258 20.5 5.30775V18.6923C20.5 19.1974 20.325 19.625 19.975 19.975C19.625 20.325 19.1974 20.5 18.6923 20.5H5.30775ZM5.30775 19H18.6923C18.7692 19 18.8398 18.9679 18.9038 18.9038C18.9679 18.8398 19 18.7692 19 18.6923V5.30775C19 5.23075 18.9679 5.16025 18.9038 5.09625C18.8398 5.03208 18.7692 5 18.6923 5H5.30775C5.23075 5 5.16025 5.03208 5.09625 5.09625C5.03208 5.16025 5 5.23075 5 5.30775V18.6923C5 18.7692 5.03208 18.8398 5.09625 18.9038C5.16025 18.9679 5.23075 19 5.30775 19Z\" fill=\"#6B7280\"/>\n</g>\n</g>\n</svg>\n"
+    }
+  ],
+  "meta": {
+    "version": "1.2.0"
+  }
+}

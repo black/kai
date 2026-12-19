@@ -5,6 +5,7 @@ import { getComponentDocs, getRegistryItemUrl, type ComponentDoc } from "@/lib/r
 import DocumentationSection from "@/components/ui/DocumentationSection";
 import CodeBlock from "@/components/ui/CodeBlock";
 import CopyButton from "@/components/ui/CopyButton";
+import AnatomySection from "@/components/ui/AnatomySection";
 
 interface Props {
   doc: ComponentDoc;
@@ -32,6 +33,7 @@ const ComponentPage = async ({ doc }: Props) => {
 
   const toc = [
     { id: "preview", title: "Preview" },
+    { id: "anatomy", title: "Anatomy" },
     ...(doc.usage ? [{ id: "usage", title: "Usage" }] : []),
     ...(doc.sources.length ? [{ id: "source", title: "Source" }] : []),
   ];
@@ -39,7 +41,9 @@ const ComponentPage = async ({ doc }: Props) => {
   return (
     <article className="pb-24 pt-8 lg:pt-10">
       {/* Title */}
-      <p className="eyebrow">Component · {pad(index + 1)}</p>
+      <p className="eyebrow">
+        {doc.category.title} · {pad(index + 1)}
+      </p>
       <h1 className="mt-3 text-[clamp(2.75rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.045em]">
         {doc.title}
       </h1>
@@ -108,6 +112,8 @@ const ComponentPage = async ({ doc }: Props) => {
           )}
         </div>
       </DocumentationSection>
+
+      <AnatomySection anatomy={doc.anatomy} />
 
       {doc.usage && (
         <DocumentationSection id="usage" title="Usage">
