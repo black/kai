@@ -15,7 +15,14 @@ interface Props {
 
 const ToggleSwitch = (props: Props) => {
   /* Extract properties */
-  const { label, checked, defaultChecked, onChange, name, disabled = false } = props;
+  const {
+    label,
+    checked,
+    defaultChecked,
+    onChange,
+    name,
+    disabled = false,
+  } = props;
 
   /* Business logic */
   // A visually hidden native checkbox with role="switch" handles keyboard, forms and

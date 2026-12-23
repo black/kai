@@ -2,6 +2,7 @@ import type { ColorToken, PrimitiveColor } from "@/lib/foundations";
 import type { FoundationTab } from "./FoundationTabs";
 import CopyButton from "@/components/ui/CopyButton";
 import DocumentationSection from "@/components/ui/DocumentationSection";
+import ColorRamp from "./ColorRamp";
 
 
 const GROUPS = [
@@ -175,119 +176,47 @@ const contrast = (a: string, b: string) => {
 };
 const INK = "#111827";
 
-interface Usage {
-  cssVar: string;
-  mode: "Light" | "Dark";
-}
-
-const PrimitiveCard = ({ color, usedBy }: { color: PrimitiveColor; usedBy: Usage[] }) => {
-  // Show whichever of white or ink text reads better on the colour.
-  const onWhite = contrast(color.value, "#ffffff");
-  const onInk = contrast(color.value, INK);
-  const fg = onWhite >= onInk ? "#ffffff" : INK;
-  const ratio = Math.max(onWhite, onInk);
-  const grade = ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "AA large" : "Fail";
-  const shown = usedBy.slice(0, 4);
-
-  return (
-    <li className="group flex flex-col overflow-hidden rounded-xl border border-line bg-card transition-shadow hover:shadow-[0_8px_28px_-14px_rgb(0_0_0/0.4)]">
-      <div
-        className="flex h-32 flex-col justify-between p-3 shadow-[inset_0_-1px_0_rgb(0_0_0/0.06)]"
-        style={{ background: color.value, color: fg }}
-      >
-        <span className="flex items-center justify-between text-[11px] font-medium">
-          <span className="opacity-80">{color.family}</span>
-          <span
-            className="rounded-full border border-current px-1.5 py-0.5 leading-none"
-            title={`${fg === INK ? "Dark" : "White"} text contrast ${ratio.toFixed(2)}:1`}
-          >
-            {ratio.toFixed(1)} · {grade}
-          </span>
-        </span>
-        <span className="text-[28px] leading-none tracking-[-0.03em]">{color.step}</span>
-      </div>
-      <div className="flex flex-1 flex-col gap-2.5 p-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[13px] uppercase">{color.value}</span>
-          <CopyButton
-            value={color.value}
-            className="-my-1 -mr-1.5 shrink-0 md:opacity-0 md:group-hover:opacity-60 md:focus-visible:opacity-100"
-          />
-        </div>
-        <div className="mt-auto flex flex-wrap gap-1">
-          {usedBy.length ? (
-            <>
-              {shown.map((u) => (
-                <span
-                  key={u.cssVar + u.mode}
-                  title={`${u.cssVar} in ${u.mode.toLowerCase()} mode`}
-                  className="inline-flex max-w-full items-center gap-1 rounded-md bg-paper px-1.5 py-0.5 font-mono text-[10.5px] leading-4"
-                >
-                  <span className="break-all text-blue">{u.cssVar}</span>
-                  <span className="shrink-0 text-muted">{u.mode === "Light" ? "☀︎" : "☾"}</span>
-                </span>
-              ))}
-              {usedBy.length > shown.length && (
-                <span className="rounded-md px-1.5 py-0.5 font-mono text-[10.5px] leading-4 text-muted">
-                  +{usedBy.length - shown.length}
-                </span>
-              )}
-            </>
-          ) : (
-            <span className="font-mono text-[10.5px] leading-4 text-muted">Not used by a semantic token</span>
-          )}
-        </div>
-      </div>
-    </li>
+const Primitives = ({ primitives }: { primitives: PrimitiveColor[] }) => {
+  // Brand first, then the rest in Figma's order.
+  const families = [...new Set(primitives.map((c) => c.family))].sort(
+    (x, y) => Number(y === "brand") - Number(x === "brand"),
   );
-};
-
-const Primitives = ({ primitives, colors }: { primitives: PrimitiveColor[]; colors: ColorToken[] }) => {
-  const families = [...new Set(primitives.map((c) => c.family))];
-  // Which semantic tokens resolve to each hex, in each theme.
-  const usage = new Map<string, Usage[]>();
-  for (const token of colors) {
-    for (const mode of ["Light", "Dark"] as const) {
-      const hex = (mode === "Light" ? token.light : token.dark).toLowerCase();
-      usage.set(hex, [...(usage.get(hex) ?? []), { cssVar: token.cssVar, mode }]);
-    }
-  }
-
   return (
-    <>
-      <p className="mt-10 max-w-2xl text-sm text-muted">
-        The raw palette from the Figma Primitives collection. Components don&apos;t use these directly: they use the
-        semantic tokens, which point at a primitive for each theme. Each card lists those tokens (☀︎ light, ☾ dark) and
-        the contrast of the better of white or dark text on the colour: AA is at least 4.5:1, enough for body text.
+    <div className="mt-10 space-y-8">
+      <p className="max-w-2xl text-sm text-muted">
+        The raw palette from the Figma Primitives collection. Click a swatch to copy its hex value. Components use the
+        semantic tokens, which point at these.
       </p>
       {families.map((family) => {
-        const steps = primitives.filter((c) => c.family === family);
+        const steps = primitives
+          .filter((c) => c.family === family)
+          .map((c) => ({
+            step: c.step,
+            value: c.value,
+            // Whichever of white or ink text reads better on the swatch.
+            fg: contrast(c.value, "#ffffff") >= contrast(c.value, INK) ? "#ffffff" : INK,
+          }));
         const title = family === "ai" ? "AI" : `${family[0].toUpperCase()}${family.slice(1)}`;
         return (
-          <DocumentationSection key={family} id={`primitive-${family}`} title={`${title} (${steps.length})`}>
-            <div className="mb-5 flex h-3 overflow-hidden rounded-full border border-line">
-              {steps.map((c) => (
-                <span key={c.name} className="flex-1" style={{ background: c.value }} title={`${c.step} ${c.value}`} />
-              ))}
-            </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-              {steps.map((c) => (
-                <PrimitiveCard key={c.name} color={c} usedBy={usage.get(c.value.toLowerCase()) ?? []} />
-              ))}
-            </ul>
-          </DocumentationSection>
+          <section key={family} id={`primitive-${family}`} className="scroll-mt-32">
+            <h2 className="mb-3 flex items-baseline gap-2 text-xl tracking-[-0.02em]">
+              {title}
+              <span className="font-mono text-xs text-muted">{steps.length}</span>
+            </h2>
+            <ColorRamp family={family} steps={steps} />
+          </section>
         );
       })}
-    </>
+    </div>
   );
 };
 
 export const colorTabs = (colors: ColorToken[], primitives: PrimitiveColor[]): FoundationTab[] => [
+  { id: "primitives", label: "Primitives", count: primitives.length, content: <Primitives primitives={primitives} /> },
   {
     id: "semantic",
     label: "Semantic",
     count: colors.length,
     content: <Semantic colors={colors} primitives={primitives} />,
   },
-  { id: "primitives", label: "Primitives", count: primitives.length, content: <Primitives primitives={primitives} colors={colors} /> },
 ];

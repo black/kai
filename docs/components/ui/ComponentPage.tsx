@@ -1,29 +1,25 @@
-import type { ComponentType } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { getComponentDocs, getRegistryItemUrl, type ComponentDoc } from "@/lib/registry";
+import {
+  getComponentDocs,
+  getRegistryItemUrl,
+  type ComponentDoc,
+} from "@/lib/registry";
 import DocumentationSection from "@/components/ui/DocumentationSection";
 import CodeBlock from "@/components/ui/CodeBlock";
 import CopyButton from "@/components/ui/CopyButton";
 import AnatomySection from "@/components/ui/AnatomySection";
+import ComponentPreview from "@/components/ui/ComponentPreview";
+import PreviewFrame from "@/components/ui/PreviewFrame";
+import UsageTabs from "@/components/ui/UsageTabs";
+import { getPreviewConfig } from "@/lib/preview";
 
 interface Props {
   doc: ComponentDoc;
 }
 
-async function loadExample(name: string): Promise<ComponentType | null> {
-  try {
-    const mod = await import(`@/examples/${name}.tsx`);
-    return mod.default;
-  } catch {
-    return null;
-  }
-}
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-const ComponentPage = async ({ doc }: Props) => {
-  const Example = await loadExample(doc.name);
+const ComponentPage = ({ doc }: Props) => {
+  const preview = getPreviewConfig(doc);
   const registryUrl = getRegistryItemUrl(doc.name);
 
   const all = getComponentDocs();
@@ -41,9 +37,7 @@ const ComponentPage = async ({ doc }: Props) => {
   return (
     <article className="pb-24 pt-8 lg:pt-10">
       {/* Title */}
-      <p className="eyebrow">
-        {doc.category.title} · {pad(index + 1)}
-      </p>
+      <p className="eyebrow">{doc.category.title}</p>
       <h1 className="mt-3 text-[clamp(2.75rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.045em]">
         {doc.title}
       </h1>
@@ -67,7 +61,11 @@ const ComponentPage = async ({ doc }: Props) => {
                   className="flex items-center justify-between py-3 transition-colors hover:text-blue"
                 >
                   {item.title}
-                  <ArrowRight size={15} strokeWidth={1.5} className="text-muted" />
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={1.5}
+                    className="text-muted"
+                  />
                 </a>
               </li>
             ))}
@@ -80,14 +78,21 @@ const ComponentPage = async ({ doc }: Props) => {
                   className="flex items-center justify-between py-3 transition-colors hover:text-blue"
                 >
                   Registry JSON
-                  <ArrowUpRight size={15} strokeWidth={1.5} className="text-muted" />
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={1.5}
+                    className="text-muted"
+                  />
                 </a>
               </li>
             )}
           </ul>
         </div>
 
-        <div id="installation" className="min-w-0 rounded-lg bg-night p-6 text-night-ink sm:p-7">
+        <div
+          id="installation"
+          className="min-w-0 rounded-lg bg-night p-6 text-night-ink sm:p-7"
+        >
           <p className="eyebrow !text-night-muted">Installation</p>
           <p className="mt-4 text-2xl leading-tight tracking-[-0.03em] sm:text-[1.75rem]">
             Add {doc.title} to your project with one command.
@@ -104,20 +109,45 @@ const ComponentPage = async ({ doc }: Props) => {
 
       {/* Preview */}
       <DocumentationSection id="preview" title="Preview">
-        <div className="bg-grid flex min-h-80 items-center justify-center overflow-x-auto rounded-lg border border-line p-6 sm:p-10">
-          {Example ? (
-            <Example />
-          ) : (
-            <p className="eyebrow">No preview yet — add examples/{doc.name}.tsx</p>
-          )}
-        </div>
+        {doc.usage ? (
+          <ComponentPreview
+            name={doc.name}
+            tag={doc.anatomy.main?.name ?? doc.title.replace(/\s+/g, "")}
+            controls={preview.controls}
+            viewport={preview.viewport}
+            backdropProp={preview.backdropProp}
+            elementProps={preview.elementProps}
+          />
+        ) : (
+          <div className="bg-grid flex min-h-80 items-center justify-center rounded-lg border border-line p-6 sm:p-10">
+            <p className="eyebrow">
+              No preview yet — add examples/{doc.name}.tsx
+            </p>
+          </div>
+        )}
       </DocumentationSection>
 
       <AnatomySection anatomy={doc.anatomy} />
 
       {doc.usage && (
         <DocumentationSection id="usage" title="Usage">
-          <CodeBlock code={doc.usage} title={`examples/${doc.name}.tsx`} />
+          <UsageTabs
+            preview={
+              <div className="overflow-hidden rounded-lg border border-line">
+                <PreviewFrame
+                  name={doc.name}
+                  title={`${doc.title} usage example`}
+                  viewport={preview.viewport}
+                  fullWidth={!!preview.backdropProp}
+                  minHeight={preview.usageHeight}
+                  lazy
+                />
+              </div>
+            }
+            code={
+              <CodeBlock code={doc.usage} title={`examples/${doc.name}.tsx`} />
+            }
+          />
         </DocumentationSection>
       )}
 
@@ -125,7 +155,11 @@ const ComponentPage = async ({ doc }: Props) => {
         <DocumentationSection id="source" title="Source">
           <div className="space-y-6">
             {doc.sources.map((source) => (
-              <CodeBlock key={source.path} code={source.code} title={source.path} />
+              <CodeBlock
+                key={source.path}
+                code={source.code}
+                title={source.path}
+              />
             ))}
           </div>
         </DocumentationSection>
@@ -143,7 +177,7 @@ const ComponentPage = async ({ doc }: Props) => {
                 <ArrowLeft size={13} /> Previous
               </span>
               <span className="mt-2 block text-lg tracking-[-0.02em] group-hover:text-blue">
-                <span className="font-mono text-sm text-muted">{pad(index)}</span> {prev.title}
+                {prev.title}
               </span>
             </Link>
           ) : (
@@ -158,7 +192,7 @@ const ComponentPage = async ({ doc }: Props) => {
                 Next <ArrowRight size={13} />
               </span>
               <span className="mt-2 block text-lg tracking-[-0.02em] group-hover:text-blue">
-                <span className="font-mono text-sm text-muted">{pad(index + 2)}</span> {next.title}
+                {next.title}
               </span>
             </Link>
           )}

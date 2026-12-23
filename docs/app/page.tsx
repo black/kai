@@ -1,9 +1,6 @@
-import { notFound, redirect } from "next/navigation";
-import { getComponentDocs } from "@/lib/registry";
+import { redirect } from "next/navigation";
 
-// No landing page: "/" opens the first component's docs.
+// No landing page: "/" opens the installation guide.
 export default function Home() {
-  const first = getComponentDocs()[0];
-  if (!first) notFound();
-  redirect(`/components/${first.name}`);
+  redirect("/getting-started");
 }

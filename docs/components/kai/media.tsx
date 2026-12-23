@@ -31,7 +31,11 @@ const Media = (props: Props) => {
     <>
       <div className={`relative w-full overflow-hidden ${ratios[ratio]}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={source} alt={src ? alt : ""} className="absolute inset-0 size-full object-cover" />
+        <img
+          src={source}
+          alt={src ? alt : ""}
+          className="absolute inset-0 size-full object-cover"
+        />
       </div>
     </>
   );

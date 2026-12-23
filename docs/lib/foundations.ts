@@ -87,7 +87,7 @@ export const FOUNDATIONS: FoundationDoc[] = [
     slug: "colors",
     title: "Colors",
     description:
-      "Semantic tokens with their light and dark values, which components use so they follow the theme, and the primitive palette behind them.",
+      "The primitive palette, and the semantic tokens built on it, with light and dark values, which components use so they follow the theme.",
   },
   {
     slug: "typography",
@@ -98,6 +98,13 @@ export const FOUNDATIONS: FoundationDoc[] = [
     slug: "spacing",
     title: "Spacing",
     description: "The spacing scale, gaps and padding, and the corner radii, sizes and device widths for mobile and desktop.",
+  },
+  {
+    // Has its own page, app/foundations/symbols, instead of token tabs.
+    slug: "symbols",
+    title: "Symbols",
+    description:
+      "Material Symbols, the icons every component uses: Outlined, weight 300, as in the Figma file. Search them, preview them and copy the import.",
   },
 ];
 

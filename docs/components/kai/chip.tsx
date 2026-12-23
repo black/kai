@@ -16,7 +16,13 @@ interface Props {
 
 const Chip = (props: Props) => {
   /* Extract properties */
-  const { title, selected, defaultSelected = false, onChange, disabled = false } = props;
+  const {
+    title,
+    selected,
+    defaultSelected = false,
+    onChange,
+    disabled = false,
+  } = props;
 
   /* Business logic */
   const [internal, setInternal] = useState(defaultSelected);

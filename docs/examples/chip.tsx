@@ -1,11 +1,8 @@
+import type { ComponentProps } from "react";
 import Chip from "@/components/kai/chip";
 
-export default function ChipExample() {
-  return (
-    <div className="flex flex-wrap justify-center gap-3">
-      <Chip title="Design" defaultSelected />
-      <Chip title="Engineering" />
-      <Chip title="Research" />
-    </div>
-  );
+export default function ChipExample(
+  props: Partial<ComponentProps<typeof Chip>>,
+) {
+  return <Chip title="Design" {...props} />;
 }

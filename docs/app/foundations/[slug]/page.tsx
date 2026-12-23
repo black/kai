@@ -8,7 +8,8 @@ import { typographyTabs } from "@/components/ui/foundations/TypographyTokens";
 import { spacingTabs } from "@/components/ui/foundations/SpacingTokens";
 
 export function generateStaticParams() {
-  return FOUNDATIONS.map((f) => ({ slug: f.slug }));
+  // Symbols has its own page next to this one.
+  return FOUNDATIONS.filter((f) => f.slug !== "symbols").map((f) => ({ slug: f.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/foundations/[slug]">): Promise<Metadata> {

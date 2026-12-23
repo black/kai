@@ -5,7 +5,9 @@
   "description": "Paragraph text in three sizes and two colors, with mobile and desktop type styles.",
   "type": "registry:component",
   "categories": [
-    "atom"
+    "atom",
+    "mobile",
+    "web"
   ],
   "registryDependencies": [
     "@kai/tokens"

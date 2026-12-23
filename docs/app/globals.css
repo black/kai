@@ -86,6 +86,12 @@ body {
   background-position: -1px -1px;
 }
 
+/* In a preview frame the docs page draws the grid, so it stays put when the frame changes width. */
+html[data-embedded] body,
+html[data-embedded] .bg-grid {
+  background: transparent;
+}
+
 /* Shiki output: the surrounding block owns background and spacing. */
 .code-block pre.shiki {
   background: transparent !important;
@@ -98,4 +104,11 @@ body {
 
 .code-block pre.shiki code {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Header's Mobile / Web switch: hide the other platform's components in the
+   sidebar and picker. The current page stays listed. */
+html[data-platform="mobile"] [data-platforms]:not([data-platforms~="mobile"]):not(:has([aria-current="page"])),
+html[data-platform="web"] [data-platforms]:not([data-platforms~="web"]):not(:has([aria-current="page"])) {
+  display: none;
 }

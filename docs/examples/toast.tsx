@@ -1,13 +1,31 @@
-import { AlertTriangle, CircleCheck, CircleX, Info } from "lucide-react";
+import type { ComponentProps } from "react";
+import {
+  Cancel,
+  CheckCircle,
+  CloseSmall,
+  Info,
+  Warning,
+} from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Toast from "@/components/kai/toast";
 
-export default function ToastExample() {
+const icons = {
+  neutral: <Info />,
+  success: <CheckCircle />,
+  warning: <Warning />,
+  danger: <Cancel />,
+};
+
+export default function ToastExample(
+  props: Partial<ComponentProps<typeof Toast>>,
+) {
+  const { type = "neutral", ...rest } = props;
   return (
-    <div className="flex flex-col items-center gap-4">
-      <Toast type="neutral" icon={<Info />} message="Text message for the toast" />
-      <Toast type="success" icon={<CircleCheck />} message="Text message for the toast" />
-      <Toast type="warning" icon={<AlertTriangle />} message="Text message for the toast" />
-      <Toast type="danger" icon={<CircleX />} message="Text message for the toast" />
-    </div>
+    <Toast
+      type={type}
+      icon={icons[type]}
+      closeIcon={<CloseSmall />}
+      message="Text message for the toast"
+      {...rest}
+    />
   );
 }

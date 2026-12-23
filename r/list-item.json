@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-item",
+  "title": "List Item",
+  "description": "A 56px row with a leading icon, a label, an optional status label and a chevron, for lists that open other screens.",
+  "type": "registry:component",
+  "categories": [
+    "molecule",
+    "mobile"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens",
+    "@kai/label",
+    "@kai/body-text"
+  ],
+  "files": [
+    {
+      "path": "components/ui/list-item.tsx",
+      "type": "registry:component",
+      "target": "components/kai/list-item.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport Label from \"./label\";\nimport BodyText from \"./body-text\";\nimport {\n  ChevronRight,\n  SpaceDashboard,\n} from \"@nine-thirty-five/material-symbols-react/outlined/300\";\n\ninterface Props {\n  label: string;\n  /** 24px leading icon. Defaults to the dashboard icon from Figma in the brand colour. */\n  icon?: ReactNode;\n  /** Text of the status label on the right. Leave empty to hide it. */\n  badge?: string;\n  badgeTone?: \"positive\" | \"warning\" | \"danger\" | \"neutral\" | \"highlight\";\n  /** The chevron that shows the row opens another screen. */\n  showChevron?: boolean;\n  /** Makes the row a link. */\n  href?: string;\n  /** Makes the row a button. */\n  onClick?: () => void;\n}\n\nconst ListItem = (props: Props) => {\n  /* Extract properties */\n  const {\n    label,\n    icon,\n    badge,\n    badgeTone = \"positive\",\n    showChevron = true,\n    href,\n    onClick,\n  } = props;\n\n  /* Business logic */\n  const interactive = href !== undefined || onClick !== undefined;\n  const className = `flex h-14 w-full items-center justify-between gap-4 rounded-lg bg-(--card) py-4 pr-2 pl-4 text-left ${\n    interactive\n      ? \"cursor-pointer hover:bg-(--accent) active:bg-(--bg-state-pressed) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring)\"\n      : \"\"\n  }`;\n\n  const content = (\n    <>\n      <span className=\"flex min-w-0 flex-1 items-center gap-4\">\n        <span className=\"flex size-6 shrink-0 items-center justify-center text-(--fg-accent-brand)\">\n          {icon ?? <SpaceDashboard className=\"block size-6\" />}\n        </span>\n        <span className=\"min-w-0 truncate whitespace-nowrap\">\n          <BodyText as=\"span\" size=\"md\">\n            {label}\n          </BodyText>\n        </span>\n      </span>\n      {(badge || showChevron) && (\n        <span className=\"flex shrink-0 items-center gap-4\">\n          {badge && <Label label={badge} tone={badgeTone} />}\n          {showChevron && (\n            <ChevronRight className=\"block size-6 text-(--fg-content-subtle)\" />\n          )}\n        </span>\n      )}\n    </>\n  );\n\n  return (\n    <>\n      {href !== undefined ? (\n        <a href={href} onClick={onClick} className={className}>\n          {content}\n        </a>\n      ) : onClick ? (\n        <button type=\"button\" onClick={onClick} className={className}>\n          {content}\n        </button>\n      ) : (\n        <div className={className}>{content}</div>\n      )}\n    </>\n  );\n};\n\nexport default ListItem;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

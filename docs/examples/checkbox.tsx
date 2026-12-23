@@ -1,10 +1,8 @@
+import type { ComponentProps } from "react";
 import Checkbox from "@/components/kai/checkbox";
 
-export default function CheckboxExample() {
-  return (
-    <div className="flex flex-wrap justify-center gap-10">
-      <Checkbox label="Patient" />
-      <Checkbox label="Patient" defaultChecked />
-    </div>
-  );
+export default function CheckboxExample(
+  props: Partial<ComponentProps<typeof Checkbox>>,
+) {
+  return <Checkbox label="Patient" {...props} />;
 }

@@ -16,9 +16,9 @@ The Figma source is an input to this skill, not part of it. Work with whichever 
 3. **Implement the component** as a reusable React component, following the mandatory pattern below and the existing library conventions.
 4. **Register and publish it** in the library so it is available for use:
    - Component: `docs/components/kai/<name>.tsx`
-   - Registry entry in the root `registry.json`, with `name`, `type: "registry:component"`, `title`, `description` and a file whose `target` is `components/kai/<name>.tsx`. Add `categories` with one atomic design level, which sets where it appears in the docs sidebar: `["atom"]` (a single element such as a button, label or input), `["molecule"]` (a few atoms working together, such as a toast) or `["organism"]` (a self-contained section built from molecules or atoms, such as a KPI card)
-   - Example: `docs/examples/<name>.tsx` with a default export that renders the component. It becomes the docs preview and usage snippet.
-   - Published item: `r/<name>.json`, based on an existing file in `r/`, with the component source embedded in `files[].content`
+   - Registry entry in the root `registry.json`, with `name`, `type: "registry:component"`, `title`, `description` and a file whose `target` is `components/kai/<name>.tsx`. Add `categories` with one atomic design level, which sets where it appears in the docs sidebar: `["atom"]` (a single element such as a button, label or input), `["molecule"]` (a few atoms working together, such as a toast) or `["organism"]` (a self-contained section built from molecules or atoms, such as a KPI card). Also add the platform it is for, which sets where the header's All / Mobile / Web switch lists it: `"mobile"` (from a mobile app design), `"web"` (from a web or dashboard design) or both for a shared element such as a button, e.g. `["organism", "mobile"]`
+   - Example: `docs/examples/<name>.tsx` with a default export that renders the component. It takes the component's props and spreads them last (`<Badge label="New" {...props} />`), so the preview controls work. It becomes the docs preview and usage snippet. Props that hold an object, list or icon need an `elementProps` entry in `docs/lib/preview.ts` to show in the preview's code line.
+   - Published item: `r/<name>.json`, based on an existing file in `r/`, with the component source embedded in `files[].content`. Embed it again after every later change to the component
 5. **Verify against the Figma source.**
    - Run `npm run build` in `docs/`.
    - Open `/components/<name>` on the docs dev server and compare it with the Figma screenshot (layout, spacing, colors, typography, variants and states).
@@ -58,10 +58,14 @@ export default ComponentName;
 - Always define an explicit `Props` interface.
 - Always extract props using object destructuring.
 - Use `"use client"` only when client-side functionality is needed (state, effects, event handlers, browser APIs).
-- Reuse existing design tokens and library components.
+- Reuse existing design tokens and library components. Write custom markup only for what the library doesn't have.
+- Pass text, icons, menus and lists as props, never built in. Use `children` for a slot that takes any content.
+- Move a repeated or self-contained part (a menu row, a dropdown) into its own component file and import it.
+- Keep props few: work out in the component what can be worked out (Breadcrumb folds long paths by itself) instead of adding a prop.
 - **Colours always come from the colour tokens, never hex values or Tailwind palette colours.** Every Figma colour variable has a CSS name (`get_design_context` shows it as `var(--primary,#11777c)`; `get_variable_defs` lists them). Use that name with Tailwind's variable syntax: `bg-(--primary)`, `text-(--foreground)`, `border-(--input)`, `ring-(--input)`, `outline-(--ring)`. The tokens live in `docs/lib/tokens.json` and `docs/components/kai/tokens.css` (light, with dark under `.dark`); if Figma uses a colour variable that isn't there, add it to the JSON and run `npm run tokens`. See the Colors page at `/foundations/colors`.
-- Give every registry item `"registryDependencies": ["@kai/tokens"]` so installs get the tokens.
-- Icons and images that are a single colour from a token: keep the downloaded Figma SVG, and draw it as a CSS mask filled with the token (`style={{ maskImage: url(icon.src) }}` plus `bg-(--token)` or `bg-current`), so it follows light and dark mode. Use `<img>` only for multi-colour artwork or photos.
+- Give every registry item `"registryDependencies": ["@kai/tokens"]` so installs get the tokens, and add `@kai/<name>` for each library component it imports.
+- **Icons are Material Symbols, imported by name; don't download their SVGs.** Import from `@nine-thirty-five/material-symbols-react/outlined/300` (Outlined, weight 300, the Figma style), or `/outlined/300/filled` for filled ones. Find the name on the Symbols page at `/foundations/symbols`. Size and colour them with classes: `<Home className="size-6 text-(--primary)" />`. Add `"dependencies": ["@nine-thirty-five/material-symbols-react"]` to the registry item.
+- Single-colour artwork that isn't a Material Symbol (such as the AI sparkle): draw it as an inline `<svg fill="currentColor">` in the component, so it follows light and dark mode. Use `<img>` only for multi-colour artwork or photos.
 - Check the component in dark mode too (toggle the theme on the docs site); every colour must change with the theme.
 - Preserve the Figma design and its intended behaviour.
 - Follow existing naming, file organisation and export conventions: kebab-case file name, PascalCase component name, default export.

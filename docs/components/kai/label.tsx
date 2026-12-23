@@ -14,7 +14,8 @@ interface Props {
 const tones = {
   positive: "bg-(--bg-feedback-success-subtle) text-(--fg-feedback-success)",
   warning: "bg-(--bg-feedback-warning-subtle) text-(--fg-feedback-warning)",
-  danger: "bg-(--bg-feedback-destructive-subtle) text-(--fg-feedback-destructive)",
+  danger:
+    "bg-(--bg-feedback-destructive-subtle) text-(--fg-feedback-destructive)",
   neutral: "bg-(--muted) text-(--foreground)",
   highlight: "bg-(--bg-feedback-info-subtle) text-(--bg-feedback-info)",
 };
@@ -32,9 +33,14 @@ const Label = (props: Props) => {
       <span
         className={`gap-2 inline-flex items-center whitespace-nowrap rounded-full py-1 text-xs leading-4 tracking-[0.4px] ${spacing} ${tones[tone]}`}
       >
-        {role && <span className="font-normal text-(--fg-content-subtle)">{role}</span>}
+        {role && (
+          <span className="font-normal text-(--fg-content-subtle)">{role}</span>
+        )}
         {showIcon && (
-          <span aria-hidden className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
+          <span
+            aria-hidden
+            className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4"
+          >
             {icon}
           </span>
         )}

@@ -1,16 +1,8 @@
-import type { ChangeEvent, CSSProperties } from "react";
-import checkedIcon from "./checkbox/check-box.svg";
-import uncheckedIcon from "./checkbox/check-box-outline-blank.svg";
-
-/* Draws a single-colour SVG from Figma in the current text colour, so it follows the colour tokens. */
-const maskStyle = (src: string): CSSProperties => ({
-  maskImage: `url(${src})`,
-  WebkitMaskImage: `url(${src})`,
-  maskSize: "100% 100%",
-  WebkitMaskSize: "100% 100%",
-  maskRepeat: "no-repeat",
-  WebkitMaskRepeat: "no-repeat",
-});
+import type { ChangeEvent } from "react";
+import {
+  CheckBox,
+  CheckBoxOutlineBlank,
+} from "@nine-thirty-five/material-symbols-react/outlined/300";
 
 interface Props {
   /** Text next to the box. */
@@ -28,7 +20,15 @@ interface Props {
 
 const Checkbox = (props: Props) => {
   /* Extract properties */
-  const { label, checked, defaultChecked, onChange, name, value, disabled = false } = props;
+  const {
+    label,
+    checked,
+    defaultChecked,
+    onChange,
+    name,
+    value,
+    disabled = false,
+  } = props;
 
   /* Business logic */
   // The native input stays in the DOM (visually hidden) for keyboard, forms and screen readers.
@@ -52,16 +52,12 @@ const Checkbox = (props: Props) => {
           aria-hidden
           className="block size-6 shrink-0 rounded-sm peer-focus-visible:outline-2 peer-focus-visible:outline-(--ring)"
         >
-          <span
-            style={maskStyle(uncheckedIcon.src)}
-            className="block size-6 bg-(--fg-content-subtle) group-has-checked:hidden"
-          />
-          <span
-            style={maskStyle(checkedIcon.src)}
-            className="hidden size-6 bg-(--primary) group-has-checked:block"
-          />
+          <CheckBoxOutlineBlank className="block size-6 text-(--fg-content-subtle) group-has-checked:hidden" />
+          <CheckBox className="hidden size-6 text-(--primary) group-has-checked:block" />
         </span>
-        <span className="text-xs leading-4 text-(--muted-foreground) peer-checked:font-semibold peer-checked:tracking-[0.4px] peer-checked:text-(--primary)">{label}</span>
+        <span className="text-xs leading-4 text-(--muted-foreground) peer-checked:font-semibold peer-checked:tracking-[0.4px] peer-checked:text-(--primary)">
+          {label}
+        </span>
       </label>
     </>
   );

@@ -2,9 +2,6 @@
 
 import { Moon, Sun } from "lucide-react";
 
-/** Inline script for <head>: applies the saved theme before first paint. */
-export const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
-
 const ThemeToggle = () => {
   const toggle = () => {
     const dark = document.documentElement.classList.toggle("dark");

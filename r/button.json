@@ -5,7 +5,9 @@
   "description": "A button in primary, secondary, tertiary, destructive and ghost styles, three sizes and optional icons.",
   "type": "registry:component",
   "categories": [
-    "atom"
+    "atom",
+    "mobile",
+    "web"
   ],
   "registryDependencies": [
     "@kai/tokens"

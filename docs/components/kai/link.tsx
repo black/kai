@@ -15,18 +15,28 @@ interface Props {
   disabled?: boolean;
 }
 
-const iconClass = "flex size-5 shrink-0 items-center justify-center [&>svg]:size-5";
+const iconClass =
+  "flex size-5 shrink-0 items-center justify-center [&>svg]:size-5";
 
 const Link = (props: Props) => {
   /* Extract properties */
-  const { children, href, iconLeft, iconRight, newTab = false, disabled = false } = props;
+  const {
+    children,
+    href,
+    iconLeft,
+    iconRight,
+    newTab = false,
+    disabled = false,
+  } = props;
 
   /* Business logic */
   // States map to CSS: hover and active (pressed) underline the text, visited keeps its own color.
   const state = disabled
     ? "pointer-events-none text-(--fg-content-disabled)"
     : "text-(--fg-link) visited:text-(--fg-link-visited) hover:text-(--fg-link-hover) active:text-(--fg-link-pressed)";
-  const underline = disabled ? "" : "group-hover:underline group-active:underline";
+  const underline = disabled
+    ? ""
+    : "group-hover:underline group-active:underline";
 
   return (
     <>

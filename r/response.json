@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "response",
+  "title": "Response",
+  "description": "A full-width answer option that toggles between light teal and solid teal with a check mark when selected.",
+  "type": "registry:component",
+  "categories": [
+    "atom",
+    "mobile"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/response.tsx",
+      "type": "registry:component",
+      "target": "components/kai/response.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CheckCircle } from \"@nine-thirty-five/material-symbols-react/outlined/300/filled\";\n\ninterface Props {\n  /** The answer's text. */\n  label: string;\n  /** Controlled selected state. */\n  selected?: boolean;\n  /** Selected state on first render, when uncontrolled. */\n  defaultSelected?: boolean;\n  /** Called with the new state when the response is pressed. */\n  onSelectedChange?: (selected: boolean) => void;\n  disabled?: boolean;\n}\n\nconst Response = (props: Props) => {\n  /* Extract properties */\n  const {\n    label,\n    selected: selectedProp,\n    defaultSelected = false,\n    onSelectedChange,\n    disabled = false,\n  } = props;\n\n  /* Business logic */\n  const [selectedState, setSelectedState] = useState(defaultSelected);\n  const selected = selectedProp ?? selectedState;\n  const toggle = () => {\n    if (selectedProp === undefined) setSelectedState(!selected);\n    onSelectedChange?.(!selected);\n  };\n\n  return (\n    <>\n      <button\n        type=\"button\"\n        aria-pressed={selected}\n        disabled={disabled}\n        onClick={toggle}\n        className={`flex h-14 w-full cursor-pointer items-center justify-center gap-4 rounded-lg p-4 text-left text-sm leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:cursor-not-allowed disabled:opacity-50 ${\n          selected\n            ? \"bg-(--primary) text-(--primary-foreground) enabled:hover:bg-(--bg-primary-hover) enabled:active:bg-(--bg-primary-pressed)\"\n            : \"bg-(--bg-primary-subtle) text-(--fg-accent-brand) enabled:hover:bg-(--bg-primary-subtle-hover) enabled:active:bg-(--bg-primary-subtle-hover)\"\n        }`}\n      >\n        <span className=\"min-w-0 flex-1\">{label}</span>\n        {selected && <CheckCircle className=\"block size-6 shrink-0\" />}\n      </button>\n    </>\n  );\n};\n\nexport default Response;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

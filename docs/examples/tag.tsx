@@ -1,13 +1,22 @@
-import { Hash, Star, X } from "lucide-react";
+import type { ComponentProps } from "react";
+import {
+  Close,
+  Tag as TagSymbol,
+} from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Tag from "@/components/kai/tag";
 
-export default function TagExample() {
+type Props = Partial<ComponentProps<typeof Tag>> & {
+  icon?: "none" | "left" | "right" | "both";
+};
+
+export default function TagExample(props: Props) {
+  const { icon = "none", ...rest } = props;
   return (
-    <div className="flex flex-wrap justify-center gap-3 rounded-lg bg-(--muted) p-6">
-      <Tag label="Label" />
-      <Tag label="Design" iconLeft={<Hash />} />
-      <Tag label="Engineering" iconRight={<X />} />
-      <Tag label="Research" iconLeft={<Star />} iconRight={<X />} />
-    </div>
+    <Tag
+      label="Label"
+      iconLeft={icon === "left" || icon === "both" ? <TagSymbol /> : undefined}
+      iconRight={icon === "right" || icon === "both" ? <Close /> : undefined}
+      {...rest}
+    />
   );
 }

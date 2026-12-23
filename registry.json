@@ -66,6 +66,7 @@
           "bg-feedback-info": "#113f78",
           "bg-feedback-destructive": "#af1d24",
           "fg-on-feedback": "#ffffff",
+          "fg-on-brand": "#ffffff",
           "border-feedback-success-subtle": "#c9e9d2",
           "border-feedback-warning-subtle": "#fde68a",
           "border-feedback-info-subtle": "#b8cee5",
@@ -81,6 +82,7 @@
           "bg-state-selected": "#e5e7eb",
           "border-neutral-selected": "#4b5563",
           "bg-surface-overlay-subtle": "#0000001a",
+          "bg-brand": "#11777c",
           "chart-pie-1": "#14868c",
           "chart-pie-2": "#c75605",
           "chart-pie-3": "#615fff",
@@ -151,6 +153,7 @@
           "bg-feedback-info": "#89acd2",
           "bg-feedback-destructive": "#dd6066",
           "fg-on-feedback": "#030712",
+          "fg-on-brand": "#030712",
           "border-feedback-success-subtle": "#1d532d",
           "border-feedback-warning-subtle": "#92400e",
           "border-feedback-info-subtle": "#0b294f",
@@ -166,6 +169,7 @@
           "bg-state-selected": "#374151",
           "border-neutral-selected": "#9ca3af",
           "bg-surface-overlay-subtle": "#ffffff1a",
+          "bg-brand": "#4eabb0",
           "chart-pie-1": "#4eabb0",
           "chart-pie-2": "#c75605",
           "chart-pie-3": "#615fff",
@@ -187,7 +191,9 @@
       "title": "Button",
       "description": "A button in primary, secondary, tertiary, destructive and ghost styles, three sizes and optional icons.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -206,7 +212,9 @@
       "title": "Tag",
       "description": "A compact pill label with optional icons on either side.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -225,7 +233,11 @@
       "title": "KPI Card",
       "description": "A metric card with a value, change indicator and a footer showing a pending count and conversion rate, or a line of text.",
       "categories": [
-        "organism"
+        "organism",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
       ],
       "registryDependencies": [
         "@kai/tokens",
@@ -236,21 +248,6 @@
           "path": "components/ui/kpi-card.tsx",
           "type": "registry:component",
           "target": "components/kai/kpi-card.tsx"
-        },
-        {
-          "path": "components/ui/kpi-card/arrow-up-right.svg",
-          "type": "registry:file",
-          "target": "components/kai/kpi-card/arrow-up-right.svg"
-        },
-        {
-          "path": "components/ui/kpi-card/arrow-up.svg",
-          "type": "registry:file",
-          "target": "components/kai/kpi-card/arrow-up.svg"
-        },
-        {
-          "path": "components/ui/kpi-card/pending.svg",
-          "type": "registry:file",
-          "target": "components/kai/kpi-card/pending.svg"
         }
       ]
     },
@@ -260,7 +257,9 @@
       "title": "Label",
       "description": "A status pill in five tones, with an optional role prefix or icon.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -279,7 +278,9 @@
       "title": "Section Header",
       "description": "A section title in four sizes and two colors, with mobile and desktop type styles.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -298,7 +299,9 @@
       "title": "Chip",
       "description": "A pill-shaped toggle button with selected and unselected states.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -317,7 +320,9 @@
       "title": "Body Text",
       "description": "Paragraph text in three sizes and two colors, with mobile and desktop type styles.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -336,24 +341,19 @@
       "title": "Checkbox",
       "description": "A labelled checkbox built on a native input, with checked and unchecked states.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
           "path": "components/ui/checkbox.tsx",
           "type": "registry:component",
           "target": "components/kai/checkbox.tsx"
-        },
-        {
-          "path": "components/ui/checkbox/check-box.svg",
-          "type": "registry:file",
-          "target": "components/kai/checkbox/check-box.svg"
-        },
-        {
-          "path": "components/ui/checkbox/check-box-outline-blank.svg",
-          "type": "registry:file",
-          "target": "components/kai/checkbox/check-box-outline-blank.svg"
         }
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
       ],
       "registryDependencies": [
         "@kai/tokens"
@@ -363,39 +363,184 @@
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",
-      "description": "A short message bar in four tones, with an optional icon and close button.",
+      "description": "A short message bar in four tones, with an optional icon and close button. Both icons are props.",
       "categories": [
-        "molecule"
+        "molecule",
+        "mobile",
+        "web"
       ],
       "files": [
         {
           "path": "components/ui/toast.tsx",
           "type": "registry:component",
           "target": "components/kai/toast.tsx"
-        },
-        {
-          "path": "components/ui/toast/close-neutral.svg",
-          "type": "registry:file",
-          "target": "components/kai/toast/close-neutral.svg"
-        },
-        {
-          "path": "components/ui/toast/close-success.svg",
-          "type": "registry:file",
-          "target": "components/kai/toast/close-success.svg"
-        },
-        {
-          "path": "components/ui/toast/close-warning.svg",
-          "type": "registry:file",
-          "target": "components/kai/toast/close-warning.svg"
-        },
-        {
-          "path": "components/ui/toast/close-danger.svg",
-          "type": "registry:file",
-          "target": "components/kai/toast/close-danger.svg"
         }
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
       ],
       "registryDependencies": [
         "@kai/tokens"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "Two to four connected options, one selected at a time, showing labels, labels with icons, or icons only.",
+      "categories": [
+        "molecule",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/kai/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "The path to the current page. Paths longer than four fold their middle pages into an ellipsis menu.",
+      "categories": [
+        "molecule",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "components/kai/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Previous and next links with page numbers around the current page, folding the rest into an ellipsis.",
+      "categories": [
+        "molecule",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:component",
+          "target": "components/kai/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-navbar-item",
+      "type": "registry:component",
+      "title": "Bottom Navbar Item",
+      "description": "One menu of the Bottom Navbar: an icon over a label, on a brand-tinted pill when selected.",
+      "categories": [
+        "atom",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-navbar-item.tsx",
+          "type": "registry:component",
+          "target": "components/kai/bottom-navbar-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-navbar",
+      "type": "registry:component",
+      "title": "Bottom Navbar",
+      "description": "Mobile tab bar for up to five menus, passed as props. Each menu is a Bottom Navbar Item; the selected one sits on a brand-tinted pill.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/bottom-navbar-item"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-navbar.tsx",
+          "type": "registry:component",
+          "target": "components/kai/bottom-navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-item",
+      "type": "registry:component",
+      "title": "List Item",
+      "description": "A 56px row with a leading icon, a label, an optional status label and a chevron, for lists that open other screens.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/label",
+        "@kai/body-text"
+      ],
+      "files": [
+        {
+          "path": "components/ui/list-item.tsx",
+          "type": "registry:component",
+          "target": "components/kai/list-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasons-view",
+      "type": "registry:component",
+      "title": "Reasons View",
+      "description": "Shows a recorded reason three ways: an AI summary with keyword tags and the transcript, a ticked list of chosen reasons, or plain text.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/body-text",
+        "@kai/tag"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reasons-view.tsx",
+          "type": "registry:component",
+          "target": "components/kai/reasons-view.tsx"
+        }
       ]
     },
     {
@@ -404,7 +549,9 @@
       "title": "Toggle Switch",
       "description": "An on/off switch built on a native input with role=\"switch\".",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -423,7 +570,9 @@
       "title": "Media",
       "description": "An image frame in seven aspect ratios, with a placeholder when no image is set.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -442,12 +591,35 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "A round picture of a person in four sizes: their photo, or an icon or initials when there is none.",
+      "categories": [
+        "atom",
+        "mobile",
+        "web"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:component",
+          "target": "components/kai/avatar.tsx"
+        }
+      ]
+    },
+    {
       "name": "link",
       "type": "registry:component",
       "title": "Link",
       "description": "A text link with hover, pressed, visited and disabled states, and optional icons.",
       "categories": [
-        "atom"
+        "atom",
+        "mobile",
+        "web"
       ],
       "files": [
         {
@@ -458,6 +630,332 @@
       ],
       "registryDependencies": [
         "@kai/tokens"
+      ]
+    },
+    {
+      "name": "response",
+      "type": "registry:component",
+      "title": "Response",
+      "description": "A full-width answer option that toggles between light teal and solid teal with a check mark when selected.",
+      "categories": [
+        "atom",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/response.tsx",
+          "type": "registry:component",
+          "target": "components/kai/response.tsx"
+        }
+      ]
+    },
+    {
+      "name": "program-card",
+      "type": "registry:component",
+      "title": "Program Card",
+      "description": "A program's details: id, dates, image, description, organizers and partners, with a button to open it.",
+      "categories": [
+        "molecule",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/avatar",
+        "@kai/body-text",
+        "@kai/label",
+        "@kai/media",
+        "@kai/section-header"
+      ],
+      "files": [
+        {
+          "path": "components/ui/program-card.tsx",
+          "type": "registry:component",
+          "target": "components/kai/program-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "program-dropdown",
+      "type": "registry:component",
+      "title": "Program Dropdown",
+      "description": "A dropdown of programs, filled from your data. The panel lists them beside a card with the details of the one you point at; the button shows the selected one.",
+      "categories": [
+        "molecule",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/body-text",
+        "@kai/program-card"
+      ],
+      "files": [
+        {
+          "path": "components/ui/program-dropdown.tsx",
+          "type": "registry:component",
+          "target": "components/kai/program-dropdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "appbar",
+      "type": "registry:component",
+      "title": "Appbar",
+      "description": "A top app bar with a sidebar toggle, program dropdown, page name and round icon-button actions.",
+      "categories": [
+        "organism",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/program-card",
+        "@kai/program-dropdown",
+        "@kai/section-header"
+      ],
+      "files": [
+        {
+          "path": "components/ui/appbar.tsx",
+          "type": "registry:component",
+          "target": "components/kai/appbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-item",
+      "type": "registry:component",
+      "title": "Sidebar Item",
+      "description": "One row of the Sidebar: an icon and label, highlighted when selected, with an arrow when it holds sub-pages. Also as a smaller nested row or icon only.",
+      "categories": [
+        "atom",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar-item.tsx",
+          "type": "registry:component",
+          "target": "components/kai/sidebar-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "App navigation that collapses to an icon rail: a header that toggles it, grouped menus with expandable sub-pages, and a user row. All menus and icons are props; each row is a Sidebar Item.",
+      "categories": [
+        "organism",
+        "web"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/avatar",
+        "@kai/body-text",
+        "@kai/sidebar-item"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/kai/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-navbar",
+      "type": "registry:component",
+      "title": "Top Navbar",
+      "description": "Mobile app bar in the brand colour: a title, back navigation with an optional second line, or a search field, with sync and search actions.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/top-navbar.tsx",
+          "type": "registry:component",
+          "target": "components/kai/top-navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "patient-profile-card",
+      "type": "registry:component",
+      "title": "Patient Profile Card",
+      "description": "A patient's avatar (photo or initials), name, gender and age, with their address, or a location row in the card view.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/avatar",
+        "@kai/body-text"
+      ],
+      "files": [
+        {
+          "path": "components/ui/patient-profile-card.tsx",
+          "type": "registry:component",
+          "target": "components/kai/patient-profile-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audio-recorder",
+      "type": "registry:component",
+      "title": "Audio Recorder",
+      "description": "A Record button that opens a working voice recorder: live waveform, pause and resume, then playback with seeking. Hands over the audio file when done.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/button",
+        "@kai/section-header",
+        "@kai/body-text"
+      ],
+      "files": [
+        {
+          "path": "components/ui/audio-recorder.tsx",
+          "type": "registry:component",
+          "target": "components/kai/audio-recorder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "add-reason",
+      "type": "registry:component",
+      "title": "Add Reason",
+      "description": "A checklist of reasons with a free-text field and microphone for anything not listed. Ticking a reason swaps the field for Clear and Add buttons; the microphone turns into a send button once something is typed.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/button",
+        "@kai/checkbox",
+        "@kai/section-header"
+      ],
+      "files": [
+        {
+          "path": "components/ui/add-reason.tsx",
+          "type": "registry:component",
+          "target": "components/kai/add-reason.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reason-note",
+      "type": "registry:component",
+      "title": "Reason Note",
+      "description": "A card for a recorded reason: a heading, a status label and a delete button, a slot for the note, and an optional View Transcript button.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/button",
+        "@kai/label",
+        "@kai/section-header"
+      ],
+      "files": [
+        {
+          "path": "components/ui/reason-note.tsx",
+          "type": "registry:component",
+          "target": "components/kai/reason-note.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-audio-transcription",
+      "type": "registry:component",
+      "title": "AI Audio Transcription",
+      "description": "A voice note card that shows the recording while it is transcribed, then the AI summary with Transcript and Save, and the full transcript with playback.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/body-text",
+        "@kai/button",
+        "@kai/reasons-view",
+        "@kai/section-header"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ai-audio-transcription.tsx",
+          "type": "registry:component",
+          "target": "components/kai/ai-audio-transcription.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:component",
+      "title": "Bottom Sheet",
+      "description": "A panel that slides up over the page, with a Close pill, a title and a slot for any content. It is as tall as its content and scrolls when that outgrows the screen.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/body-text",
+        "@kai/section-header"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bottom-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/kai/bottom-sheet.tsx"
+        }
       ]
     }
   ]

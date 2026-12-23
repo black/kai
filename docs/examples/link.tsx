@@ -1,22 +1,24 @@
-import { ArrowRight, ExternalLink, FileText } from "lucide-react";
+import type { ComponentProps } from "react";
+import {
+  ArrowForward,
+  Description,
+} from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Link from "@/components/kai/link";
 
-export default function LinkExample() {
+type Props = Partial<ComponentProps<typeof Link>> & {
+  icon?: "none" | "left" | "right";
+};
+
+export default function LinkExample(props: Props) {
+  const { icon = "none", children = "Read the guide", ...rest } = props;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-10">
-      <Link href="#preview">link</Link>
-      <Link href="#preview" iconLeft={<FileText />}>
-        Read the guide
-      </Link>
-      <Link href="#preview" iconRight={<ArrowRight />}>
-        Continue
-      </Link>
-      <Link href="https://github.com/" newTab iconRight={<ExternalLink />}>
-        GitHub
-      </Link>
-      <Link href="#preview" disabled>
-        Disabled
-      </Link>
-    </div>
+    <Link
+      href="#"
+      iconLeft={icon === "left" ? <Description /> : undefined}
+      iconRight={icon === "right" ? <ArrowForward /> : undefined}
+      {...rest}
+    >
+      {children}
+    </Link>
   );
 }

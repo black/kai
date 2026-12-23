@@ -44,12 +44,14 @@ const AnatomySection = ({ anatomy }: Props) => {
 
   return (
     <DocumentationSection id="anatomy" title="Anatomy">
-      <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
         <Block title="Main component">
           {main ? (
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-xl tracking-[-0.02em]">{`<${main.name} />`}</span>
-              <span className="font-mono text-[12px] text-muted">{main.path}</span>
+              <span className="font-mono text-[12px] text-muted">
+                {main.path}
+              </span>
             </p>
           ) : (
             <None />
@@ -57,7 +59,11 @@ const AnatomySection = ({ anatomy }: Props) => {
         </Block>
 
         <Block title="Used components">
-          {uses.length ? <RefList refs={uses} /> : <None>Uses no other library components</None>}
+          {uses.length ? (
+            <RefList refs={uses} />
+          ) : (
+            <None>Uses no other library components</None>
+          )}
           {usedBy.length > 0 && (
             <div className="mt-4">
               <p className="mb-2 text-sm text-muted">Used by</p>
@@ -66,7 +72,7 @@ const AnatomySection = ({ anatomy }: Props) => {
           )}
         </Block>
 
-        <div className="md:col-span-2">
+        <div className="min-w-0 md:col-span-2">
           <Block title={`Variants (${variants.length})`}>
             {variants.length ? (
               <div className="overflow-x-auto">
@@ -81,8 +87,13 @@ const AnatomySection = ({ anatomy }: Props) => {
                   </thead>
                   <tbody>
                     {variants.map((variant) => (
-                      <tr key={variant.name} className="border-b border-line align-top">
-                        <td className="py-3 pr-4 font-mono text-[13px]">{variant.name}</td>
+                      <tr
+                        key={variant.name}
+                        className="border-b border-line align-top"
+                      >
+                        <td className="py-3 pr-4 font-mono text-[13px]">
+                          {variant.name}
+                        </td>
                         <td className="py-3 pr-4">
                           <div className="flex flex-wrap gap-1.5">
                             {variant.options.map((option) => (
@@ -91,9 +102,15 @@ const AnatomySection = ({ anatomy }: Props) => {
                           </div>
                         </td>
                         <td className="py-3 pr-4">
-                          {variant.defaultValue ? <Pill>{variant.defaultValue}</Pill> : <span className="text-muted">—</span>}
+                          {variant.defaultValue ? (
+                            <Pill>{variant.defaultValue}</Pill>
+                          ) : (
+                            <span className="text-muted">—</span>
+                          )}
                         </td>
-                        <td className="py-3 text-muted">{variant.description || "—"}</td>
+                        <td className="py-3 text-muted">
+                          {variant.description || "—"}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -105,21 +122,29 @@ const AnatomySection = ({ anatomy }: Props) => {
           </Block>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="min-w-0 md:col-span-2">
           <Block title="Sub-components">
             {internalComponents.length === 0 && files.length === 0 ? (
               <None />
             ) : (
               <ul className="divide-y divide-line border-y border-line">
                 {internalComponents.map((name) => (
-                  <li key={name} className="flex items-center justify-between gap-4 py-2.5 text-sm">
+                  <li
+                    key={name}
+                    className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                  >
                     <span className="font-mono text-[13px]">{`<${name} />`}</span>
                     <span className="eyebrow">Component</span>
                   </li>
                 ))}
                 {files.map((file) => (
-                  <li key={file.path} className="flex items-center justify-between gap-4 py-2.5 text-sm">
-                    <span className="min-w-0 truncate font-mono text-[13px]">{file.path}</span>
+                  <li
+                    key={file.path}
+                    className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                  >
+                    <span className="min-w-0 truncate font-mono text-[13px]">
+                      {file.path}
+                    </span>
                     <span className="eyebrow">{file.kind}</span>
                   </li>
                 ))}

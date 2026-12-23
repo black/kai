@@ -9,7 +9,8 @@ interface Props {
   iconRight?: ReactNode;
 }
 
-const iconClass = "flex size-4 shrink-0 items-center justify-center [&>svg]:size-4";
+const iconClass =
+  "flex size-4 shrink-0 items-center justify-center [&>svg]:size-4";
 
 const Tag = (props: Props) => {
   /* Extract properties */
@@ -19,7 +20,7 @@ const Tag = (props: Props) => {
 
   return (
     <>
-      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-(--background) px-2 py-1 text-xs leading-4 tracking-[0.4px] text-(--fg-content-subtle)">
+      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-(--muted) px-2 py-1 text-xs leading-4 tracking-[0.4px] text-(--fg-content-subtle)">
         {iconLeft != null && (
           <span aria-hidden className={iconClass}>
             {iconLeft}

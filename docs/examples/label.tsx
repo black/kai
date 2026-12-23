@@ -1,22 +1,34 @@
-import { AlertTriangle, Check, Info, Minus, X } from "lucide-react";
+import type { ComponentProps } from "react";
+import {
+  Check,
+  Close,
+  Info,
+  Remove,
+  Warning,
+} from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Label from "@/components/kai/label";
 
-const tones = [
-  { tone: "positive", icon: <Check /> },
-  { tone: "warning", icon: <AlertTriangle /> },
-  { tone: "danger", icon: <X /> },
-  { tone: "neutral", icon: <Minus /> },
-  { tone: "highlight", icon: <Info /> },
-] as const;
+type Props = Partial<ComponentProps<typeof Label>> & {
+  icon?: "none" | "shown";
+};
 
-export default function LabelExample() {
+const icons = {
+  positive: <Check />,
+  warning: <Warning />,
+  danger: <Close />,
+  neutral: <Remove />,
+  highlight: <Info />,
+};
+
+export default function LabelExample(props: Props) {
+  const { icon = "none", tone = "positive", ...rest } = props;
+  // A role, when given, replaces the icon.
   return (
-    <div className="grid grid-cols-3 items-center justify-items-center gap-x-10 gap-y-6">
-      {tones.flatMap(({ tone, icon }) => [
-        <Label key={`${tone}-label`} tone={tone} label="Label" />,
-        <Label key={`${tone}-role`} tone={tone} role="Role" label="Label" />,
-        <Label key={`${tone}-icon`} tone={tone} icon={icon} label="Label" />,
-      ])}
-    </div>
+    <Label
+      label="Label"
+      tone={tone}
+      icon={icon === "shown" ? icons[tone] : undefined}
+      {...rest}
+    />
   );
 }

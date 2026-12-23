@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasons-view",
+  "title": "Reasons View",
+  "description": "Shows a recorded reason three ways: an AI summary with keyword tags and the transcript, a ticked list of chosen reasons, or plain text.",
+  "type": "registry:component",
+  "categories": [
+    "molecule",
+    "mobile"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens",
+    "@kai/body-text",
+    "@kai/tag"
+  ],
+  "files": [
+    {
+      "path": "components/ui/reasons-view.tsx",
+      "type": "registry:component",
+      "target": "components/kai/reasons-view.tsx",
+      "content": "import BodyText from \"./body-text\";\nimport Tag from \"./tag\";\nimport { CheckCircle } from \"@nine-thirty-five/material-symbols-react/outlined/300/filled\";\n\n/* The Figma \"ai-processing\" loop: over 2s the small star grows to 2x and the large one shrinks to half. */\nconst sparkleKeyframes = `\n@keyframes kai-sparkle-grow { 0% { transform: scale(1); animation-timing-function: ease-in } 80%, 100% { transform: scale(2) } }\n@keyframes kai-sparkle-shrink { 0% { transform: scale(1); animation-timing-function: ease-out } 80%, 100% { transform: scale(0.5) } }\n`;\n\n/* The AI mark from Figma: one star, drawn small and large. It isn't a Material Symbol. */\nconst Star = ({ className }: { className: string }) => (\n  <svg viewBox=\"0 0 12 12\" fill=\"currentColor\" className={className}>\n    <path d=\"M5.99226 12C6.28797 12 6.49032 11.8125 6.5214 11.5313C7.08174 7.35933 7.22179 7.35933 11.5175 6.53127C11.7977 6.48433 12 6.29687 12 6C12 5.71873 11.7977 5.5156 11.5175 5.46873C7.22179 4.875 7.06614 4.73433 6.5214 0.484333C6.49032 0.203133 6.28797 0 5.99226 0C5.71209 0 5.50975 0.203133 5.4786 0.5C4.96501 4.68747 4.74706 4.67187 0.482515 5.46873C0.202343 5.53127 0 5.71873 0 6C0 6.31247 0.202343 6.48433 0.544739 6.53127C4.7782 7.21873 4.96501 7.32813 5.4786 11.5C5.50975 11.8125 5.71209 12 5.99226 12Z\" />\n  </svg>\n);\n\n/** The 24px AI sparkle. `animated` plays the loop shown while AI is working. */\nexport const AiSparkle = ({ animated = false }: { animated?: boolean }) => (\n  <span\n    aria-hidden\n    className=\"relative block size-6 shrink-0 text-(--fg-accent-ai)\"\n  >\n    {animated && (\n      <style href=\"kai-ai-sparkle\" precedence=\"default\">\n        {sparkleKeyframes}\n      </style>\n    )}\n    <Star\n      className={`absolute top-[3px] left-[3px] block size-[7px] ${animated ? \"motion-safe:animate-[kai-sparkle-grow_2s_infinite]\" : \"\"}`}\n    />\n    <Star\n      className={`absolute top-[9px] left-[9px] block size-3 ${animated ? \"motion-safe:animate-[kai-sparkle-shrink_2s_infinite]\" : \"\"}`}\n    />\n  </span>\n);\n\ninterface Props {\n  /**\n   * audio: AI summary heading, keyword tags and the transcript · dropdown: the reasons picked from a list ·\n   * text: a typed reason.\n   */\n  type?: \"audio\" | \"dropdown\" | \"text\";\n  /** The transcript (audio) or typed reason (text). */\n  text?: string;\n  /** Keyword tags under the summary heading (audio). */\n  tags?: string[];\n  /** Heading next to the sparkle (audio). */\n  summaryLabel?: string;\n  /** Pulses the sparkle while the summary is being generated (audio). */\n  processing?: boolean;\n  /** The chosen reasons (dropdown). */\n  items?: string[];\n}\n\nconst ReasonsView = (props: Props) => {\n  /* Extract properties */\n  const {\n    type = \"audio\",\n    text = \"The patient reports reduced pain but continued discomfort while eating. Advised to continue medication and avoid spicy food. Follow-up planned in three days.\",\n    tags = [\"Label\", \"Label\", \"Label\", \"Label\", \"Label\"],\n    summaryLabel = \"Summary\",\n    processing = true,\n    items = [\"Body\", \"Body\", \"Body\"],\n  } = props;\n\n  /* Business logic */\n  const body = (\n    <BodyText size=\"sm\" type=\"secondary\">\n      {text}\n    </BodyText>\n  );\n\n  return (\n    <>\n      {type === \"dropdown\" && (\n        <ul className=\"flex w-full flex-col gap-3\">\n          {items.map((item, i) => (\n            <li key={i} className=\"flex w-full items-start gap-2\">\n              <CheckCircle className=\"block size-4 shrink-0 text-(--fg-accent-brand)\" />\n              <div className=\"min-w-0 flex-1\">\n                <BodyText as=\"span\" type=\"secondary\">\n                  {item}\n                </BodyText>\n              </div>\n            </li>\n          ))}\n        </ul>\n      )}\n      {type === \"text\" && <div className=\"w-full\">{body}</div>}\n      {type === \"audio\" && (\n        <div className=\"flex w-full flex-col gap-4\">\n          <div className=\"flex items-center gap-2\">\n            <AiSparkle animated={processing} />\n            <span className=\"text-sm leading-5 tracking-[0.25px] whitespace-nowrap text-(--fg-accent-ai)\">\n              {summaryLabel}\n            </span>\n          </div>\n          {tags.length > 0 && (\n            <ul className=\"flex w-full flex-wrap gap-x-4 gap-y-2\">\n              {tags.map((tag, i) => (\n                <li key={i}>\n                  <Tag label={tag} />\n                </li>\n              ))}\n            </ul>\n          )}\n          {body}\n        </div>\n      )}\n    </>\n  );\n};\n\nexport default ReasonsView;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

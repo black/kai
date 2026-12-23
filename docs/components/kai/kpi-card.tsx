@@ -1,18 +1,9 @@
-import arrowUpRightIcon from "./kpi-card/arrow-up-right.svg";
-import arrowUpIcon from "./kpi-card/arrow-up.svg";
-import pendingIcon from "./kpi-card/pending.svg";
-import type { CSSProperties } from "react";
+import {
+  ArrowOutward,
+  ArrowUpward,
+  SearchActivity,
+} from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Label from "./label";
-
-/* Draws a single-colour SVG from Figma in the current text colour, so it follows the colour tokens. */
-const maskStyle = (src: string): CSSProperties => ({
-  maskImage: `url(${src})`,
-  WebkitMaskImage: `url(${src})`,
-  maskSize: "100% 100%",
-  WebkitMaskSize: "100% 100%",
-  maskRepeat: "no-repeat",
-  WebkitMaskRepeat: "no-repeat",
-});
 
 interface Props {
   /** Card heading. */
@@ -33,6 +24,8 @@ interface Props {
   showMore?: boolean;
   /** Called when the arrow button is clicked. */
   onMoreClick?: () => void;
+  /** Accessible name of the arrow button. Defaults to "Open" and the title. */
+  moreLabel?: string;
 }
 
 const KpiCard = (props: Props) => {
@@ -47,6 +40,7 @@ const KpiCard = (props: Props) => {
     footerText,
     showMore = true,
     onMoreClick,
+    moreLabel = `Open ${title}`,
   } = props;
 
   /* Business logic */
@@ -56,25 +50,29 @@ const KpiCard = (props: Props) => {
     <>
       <div className="flex h-[170px] w-[250px] flex-col gap-4 rounded-lg border border-(--border) bg-(--card) p-4 text-(--foreground)">
         <div className="flex min-h-8 w-full items-center justify-between">
-          <p className="min-w-0 flex-1 truncate text-sm font-medium leading-5 tracking-[0.4px]">{title}</p>
+          <p className="min-w-0 flex-1 truncate text-sm font-medium leading-5 tracking-[0.4px]">
+            {title}
+          </p>
           {showMore && (
             <button
               type="button"
-              aria-label={`Open ${title}`}
+              aria-label={moreLabel}
               onClick={onMoreClick}
               className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-(--accent) active:bg-(--bg-state-pressed)"
             >
-              <span aria-hidden style={maskStyle(arrowUpRightIcon.src)} className="block size-4 bg-current" />
+              <ArrowOutward className="block size-4" />
             </button>
           )}
         </div>
 
         <div className="flex w-full flex-col gap-3 overflow-clip">
           <div className="flex items-center">
-            <p className="whitespace-nowrap text-3xl font-semibold leading-9">{value}</p>
+            <p className="whitespace-nowrap text-3xl font-semibold leading-9">
+              {value}
+            </p>
             {change && (
               <div className="flex items-center">
-                <span aria-hidden style={maskStyle(arrowUpIcon.src)} className="block size-4 bg-(--fg-accent-brand)" />
+                <ArrowUpward className="block size-4 text-(--fg-accent-brand)" />
                 <p className="whitespace-nowrap text-xs font-semibold leading-4 tracking-[0.4px] text-(--fg-accent-brand)">
                   {change}
                 </p>
@@ -89,14 +87,20 @@ const KpiCard = (props: Props) => {
               <>
                 {pending && (
                   <div className="flex items-center gap-2">
-                    <span aria-hidden style={maskStyle(pendingIcon.src)} className="block size-5 bg-(--muted-foreground)" />
-                    <p className="whitespace-nowrap text-base font-medium leading-6 text-(--muted-foreground)">{pending}</p>
+                    <SearchActivity className="block size-5 text-(--muted-foreground)" />
+                    <p className="whitespace-nowrap text-base font-medium leading-6 text-(--muted-foreground)">
+                      {pending}
+                    </p>
                   </div>
                 )}
-                {conversionRate && <Label tone="highlight" role="CR" label={conversionRate} />}
+                {conversionRate && (
+                  <Label tone="highlight" role="CR" label={conversionRate} />
+                )}
               </>
             ) : (
-              <p className="min-w-0 flex-1 text-xs font-semibold leading-4 text-(--muted-foreground)">{footerText}</p>
+              <p className="min-w-0 flex-1 text-xs font-semibold leading-4 text-(--muted-foreground)">
+                {footerText}
+              </p>
             )}
           </div>
         </div>

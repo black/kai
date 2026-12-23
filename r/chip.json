@@ -5,7 +5,9 @@
   "description": "A pill-shaped toggle button with selected and unselected states.",
   "type": "registry:component",
   "categories": [
-    "atom"
+    "atom",
+    "mobile",
+    "web"
   ],
   "registryDependencies": [
     "@kai/tokens"
@@ -15,7 +17,7 @@
       "path": "components/ui/chip.tsx",
       "type": "registry:component",
       "target": "components/kai/chip.tsx",
-      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\ninterface Props {\n  /** Text inside the chip. */\n  title: string;\n  /** Controlled selected state. Leave unset to let the chip manage it. */\n  selected?: boolean;\n  /** Initial selected state when uncontrolled. */\n  defaultSelected?: boolean;\n  /** Called with the new state when the chip is clicked. */\n  onChange?: (selected: boolean) => void;\n  disabled?: boolean;\n}\n\nconst Chip = (props: Props) => {\n  /* Extract properties */\n  const { title, selected, defaultSelected = false, onChange, disabled = false } = props;\n\n  /* Business logic */\n  const [internal, setInternal] = useState(defaultSelected);\n  const isSelected = selected ?? internal;\n\n  const toggle = () => {\n    const next = !isSelected;\n    if (selected === undefined) setInternal(next);\n    onChange?.(next);\n  };\n\n  const state = isSelected\n    ? \"border-transparent bg-(--primary) text-(--primary-foreground)\"\n    : \"border-(--input) bg-transparent text-(--foreground) hover:border-(--border-neutral-hover) hover:bg-(--accent)\";\n\n  return (\n    <>\n      <button\n        type=\"button\"\n        aria-pressed={isSelected}\n        disabled={disabled}\n        onClick={toggle}\n        className={`inline-flex h-10 min-w-[88px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border px-4 py-2 text-center text-xs leading-4 tracking-[0.4px] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${state}`}\n      >\n        {title}\n      </button>\n    </>\n  );\n};\n\nexport default Chip;\n"
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\ninterface Props {\n  /** Text inside the chip. */\n  title: string;\n  /** Controlled selected state. Leave unset to let the chip manage it. */\n  selected?: boolean;\n  /** Initial selected state when uncontrolled. */\n  defaultSelected?: boolean;\n  /** Called with the new state when the chip is clicked. */\n  onChange?: (selected: boolean) => void;\n  disabled?: boolean;\n}\n\nconst Chip = (props: Props) => {\n  /* Extract properties */\n  const {\n    title,\n    selected,\n    defaultSelected = false,\n    onChange,\n    disabled = false,\n  } = props;\n\n  /* Business logic */\n  const [internal, setInternal] = useState(defaultSelected);\n  const isSelected = selected ?? internal;\n\n  const toggle = () => {\n    const next = !isSelected;\n    if (selected === undefined) setInternal(next);\n    onChange?.(next);\n  };\n\n  const state = isSelected\n    ? \"border-transparent bg-(--primary) text-(--primary-foreground)\"\n    : \"border-(--input) bg-transparent text-(--foreground) hover:border-(--border-neutral-hover) hover:bg-(--accent)\";\n\n  return (\n    <>\n      <button\n        type=\"button\"\n        aria-pressed={isSelected}\n        disabled={disabled}\n        onClick={toggle}\n        className={`inline-flex h-10 min-w-[88px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border px-4 py-2 text-center text-xs leading-4 tracking-[0.4px] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${state}`}\n      >\n        {title}\n      </button>\n    </>\n  );\n};\n\nexport default Chip;\n"
     }
   ],
   "meta": {

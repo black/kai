@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "Two to four connected options, one selected at a time, showing labels, labels with icons, or icons only.",
+  "type": "registry:component",
+  "categories": [
+    "molecule",
+    "web"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "type": "registry:component",
+      "target": "components/kai/toggle-group.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { Select } from \"@nine-thirty-five/material-symbols-react/outlined/300\";\n\nexport interface ToggleGroupItem {\n  value: string;\n  /** Text on the item; for icon-only groups it becomes the accessible name. */\n  label: string;\n  /** 16px icon. Defaults to the placeholder glyph from Figma. */\n  icon?: ReactNode;\n}\n\ninterface Props {\n  /** Two to four options; one is selected at a time. */\n  items: ToggleGroupItem[];\n  /** What each item shows. */\n  type?: \"label\" | \"label-icon\" | \"icon\";\n  /** Selected value (controlled). */\n  value?: string;\n  /** Initially selected value when uncontrolled. Defaults to the first item. */\n  defaultValue?: string;\n  /** Called with the newly selected value. */\n  onValueChange?: (value: string) => void;\n  /** Accessible name for the whole group. */\n  ariaLabel?: string;\n}\n\nconst ToggleGroup = (props: Props) => {\n  /* Extract properties */\n  const {\n    items,\n    type = \"label\",\n    value,\n    defaultValue,\n    onValueChange,\n    ariaLabel,\n  } = props;\n\n  /* Business logic */\n  // Single selection, like a segmented control. Items share 1px borders (each overlaps the next by 1px)\n  // and only the ends are rounded. The selected item uses the brand fill and sits on top so its border shows.\n  const [internal, setInternal] = useState(defaultValue ?? items[0]?.value);\n  const selected = value ?? internal;\n  const select = (next: string) => {\n    if (value === undefined) setInternal(next);\n    onValueChange?.(next);\n  };\n\n  const showIcon = type !== \"label\";\n  const showLabel = type !== \"icon\";\n\n  return (\n    <>\n      <div\n        role=\"group\"\n        aria-label={ariaLabel}\n        className=\"isolate inline-flex items-start\"\n      >\n        {items.map((item, i) => {\n          const on = item.value === selected;\n          const first = i === 0;\n          const last = i === items.length - 1;\n          return (\n            <button\n              key={item.value}\n              type=\"button\"\n              aria-pressed={on}\n              aria-label={showLabel ? undefined : item.label}\n              title={showLabel ? undefined : item.label}\n              onClick={() => select(item.value)}\n              className={`relative flex h-[38px] shrink-0 cursor-pointer items-center justify-center gap-2 border text-sm font-medium leading-5 tracking-[0.4px] whitespace-nowrap focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) ${\n                showLabel ? \"px-3\" : \"w-[38px]\"\n              } ${last ? \"\" : \"-mr-px\"} ${first ? \"rounded-l-md\" : \"\"} ${last ? \"rounded-r-md\" : \"\"} ${\n                on\n                  ? \"z-10 border-(--border-accent-primary) bg-(--bg-brand) text-(--fg-on-brand)\"\n                  : \"border-(--border) bg-(--card) text-(--foreground)\"\n              }`}\n            >\n              {showIcon &&\n                (item.icon ?? <Select className=\"block size-4 shrink-0\" />)}\n              {showLabel && item.label}\n            </button>\n          );\n        })}\n      </div>\n    </>\n  );\n};\n\nexport default ToggleGroup;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Previous and next links with page numbers around the current page, folding the rest into an ellipsis.",
+  "type": "registry:component",
+  "categories": [
+    "molecule",
+    "web"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/pagination.tsx",
+      "type": "registry:component",
+      "target": "components/kai/pagination.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport {\n  ChevronLeft,\n  ChevronRight,\n} from \"@nine-thirty-five/material-symbols-react/outlined/300\";\n\ninterface Props {\n  /** Number of pages. */\n  totalPages: number;\n  /** Current page, from 1 (controlled). */\n  page?: number;\n  /** Starting page when uncontrolled. Defaults to 1. */\n  defaultPage?: number;\n  /** Called with the new page. */\n  onPageChange?: (page: number) => void;\n  /** Pages shown on each side of the current one before folding into \"...\". */\n  siblings?: number;\n  previousLabel?: string;\n  nextLabel?: string;\n  ariaLabel?: string;\n}\n\nconst Pagination = (props: Props) => {\n  /* Extract properties */\n  const {\n    totalPages,\n    page,\n    defaultPage = 1,\n    onPageChange,\n    siblings = 1,\n    previousLabel = \"Previous\",\n    nextLabel = \"Next\",\n    ariaLabel = \"Pagination\",\n  } = props;\n\n  /* Business logic */\n  const [internal, setInternal] = useState(defaultPage);\n  const current = Math.min(\n    Math.max(page ?? internal, 1),\n    Math.max(totalPages, 1),\n  );\n  const go = (next: number) => {\n    if (next < 1 || next > totalPages || next === current) return;\n    if (page === undefined) setInternal(next);\n    onPageChange?.(next);\n  };\n\n  // First and last pages, the current page with its siblings, and \"...\" for each gap of two or more pages.\n  const pages: (number | \"gap\")[] = [];\n  for (let p = 1; p <= totalPages; p++) {\n    const near = Math.abs(p - current) <= siblings;\n    if (p === 1 || p === totalPages || near) pages.push(p);\n    else if (pages[pages.length - 1] !== \"gap\") pages.push(\"gap\");\n  }\n  // A gap hiding a single page shows that page instead.\n  const items = pages.map((p, i) =>\n    p === \"gap\" &&\n    typeof pages[i - 1] === \"number\" &&\n    typeof pages[i + 1] === \"number\" &&\n    (pages[i + 1] as number) - (pages[i - 1] as number) === 2\n      ? (pages[i - 1] as number) + 1\n      : p,\n  );\n\n  const text = \"text-sm font-medium leading-5 tracking-[0.4px]\";\n  const focus =\n    \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring)\";\n  const step = `flex items-center gap-2 rounded text-(--foreground) whitespace-nowrap enabled:cursor-pointer enabled:hover:text-(--fg-accent-brand) disabled:text-(--fg-content-disabled) ${text} ${focus}`;\n\n  return (\n    <>\n      <nav aria-label={ariaLabel}>\n        <ul className=\"flex items-center gap-2\">\n          <li className=\"flex self-stretch\">\n            <button\n              type=\"button\"\n              disabled={current <= 1}\n              onClick={() => go(current - 1)}\n              className={step}\n            >\n              <ChevronLeft className=\"block size-5 shrink-0\" />\n              {previousLabel}\n            </button>\n          </li>\n          {items.map((p, i) =>\n            p === \"gap\" ? (\n              <li\n                key={`gap-${i}`}\n                aria-hidden\n                className={`flex size-6 items-center justify-center text-(--foreground) ${text}`}\n              >\n                ...\n              </li>\n            ) : (\n              <li key={p} className=\"flex\">\n                <button\n                  type=\"button\"\n                  aria-label={`Page ${p}`}\n                  aria-current={p === current ? \"page\" : undefined}\n                  onClick={() => go(p)}\n                  className={`flex h-6 min-w-6 cursor-pointer items-center justify-center rounded px-0.5 text-center ${text} ${focus} ${\n                    p === current\n                      ? \"bg-(--bg-primary-subtle) text-(--fg-accent-brand)\"\n                      : \"text-(--foreground) hover:bg-(--accent)\"\n                  }`}\n                >\n                  {p}\n                </button>\n              </li>\n            ),\n          )}\n          <li className=\"flex self-stretch\">\n            <button\n              type=\"button\"\n              disabled={current >= totalPages}\n              onClick={() => go(current + 1)}\n              className={step}\n            >\n              {nextLabel}\n              <ChevronRight className=\"block size-5 shrink-0\" />\n            </button>\n          </li>\n        </ul>\n      </nav>\n    </>\n  );\n};\n\nexport default Pagination;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

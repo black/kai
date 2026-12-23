@@ -2,15 +2,21 @@ import "server-only";
 
 import fs from "node:fs";
 import path from "node:path";
-import { readAnatomy, type VariantProp } from "./anatomy";
+import {
+  readAnatomy,
+  readExampleText,
+  type TextProp,
+  type VariantProp,
+} from "./anatomy";
 
 /**
  * Everything the docs site shows is derived from the shadcn registry
  * (`../registry.json`) plus the files on disk. To document a new component:
  *
  *   1. Add an item to `registry.json` (name, title, description, files) with
- *      `categories: ["atom" | "molecule" | "organism"]`. Pages are grouped and
- *      ordered by category, then by their order in the registry.
+ *      `categories: ["atom" | "molecule" | "organism", "mobile" | "web"...]`. Pages are
+ *      grouped and ordered by level, then by their order in the registry. The
+ *      platform tags (mobile, web or both) drive the header's All / Mobile / Web switch.
  *   2. Put the component at the item's `target` path (e.g. components/kai/foo.tsx).
  *   3. Add `examples/<name>.tsx` with a default-exported demo. It is rendered
  *      as the live preview and its source is shown as the "Usage" snippet.
@@ -56,6 +62,15 @@ const OTHER = { id: "other", title: "Component", plural: "Other" } as const;
 
 export type Category = (typeof CATEGORIES)[number] | typeof OTHER;
 
+/** Kinds of app a component is made for, also set in `categories`. Untagged means both. */
+export const PLATFORMS = ["mobile", "web"] as const;
+export type Platform = (typeof PLATFORMS)[number];
+
+function platformsOf(item: RegistryItem): Platform[] {
+  const tagged = PLATFORMS.filter((p) => item.categories?.includes(p));
+  return tagged.length ? tagged : [...PLATFORMS];
+}
+
 function categoryOf(item: RegistryItem): Category {
   return CATEGORIES.find((c) => item.categories?.includes(c.id)) ?? OTHER;
 }
@@ -64,6 +79,8 @@ export interface ComponentDoc {
   name: string;
   title: string;
   category: Category;
+  /** Kinds of app the component is for: mobile, web or both. */
+  platforms: Platform[];
   description: string;
   installCommand: string;
   /** Source of the example file, shown as the usage snippet. */
@@ -83,6 +100,10 @@ export interface ComponentAnatomy {
   main: { name: string; path: string } | null;
   /** Props with a fixed set of values: unions of literals and booleans. */
   variants: VariantProp[];
+  /** Props that take text, editable in the preview. */
+  textProps: TextProp[];
+  /** Text the example passes, by prop name; the preview starts from it. */
+  exampleText: Record<string, string>;
   /** Library components this one renders. */
   uses: ComponentRef[];
   /** Library components that render this one. */
@@ -94,7 +115,9 @@ export interface ComponentAnatomy {
 }
 
 function readIfExists(file: string): string | null {
-  return fs.existsSync(file) ? fs.readFileSync(file, "utf-8").replace(/\r\n/g, "\n") : null;
+  return fs.existsSync(file)
+    ? fs.readFileSync(file, "utf-8").replace(/\r\n/g, "\n")
+    : null;
 }
 
 // Read once at module scope: the registry doesn't change between requests,
@@ -122,10 +145,13 @@ const items = registry.items
 const docs: ComponentDoc[] = items.map((item) => ({
   name: item.name,
   category: categoryOf(item),
+  platforms: platformsOf(item),
   title: item.title ?? item.name,
   description: item.description ?? "",
   installCommand: `npx shadcn@latest add @kai/${item.name}`,
-  usage: readIfExists(path.join(/*turbopackIgnore: true*/ EXAMPLES_DIR, `${item.name}.tsx`)),
+  usage: readIfExists(
+    path.join(/*turbopackIgnore: true*/ EXAMPLES_DIR, `${item.name}.tsx`),
+  ),
   sources: (item.files ?? []).flatMap((file) => {
     // Assets such as icons (registry:file) are installed but not shown as source.
     if (file.type === "registry:file") return [];
@@ -133,11 +159,25 @@ const docs: ComponentDoc[] = items.map((item) => ({
     // Prefer the copy that lives in the docs app (at its install target),
     // fall back to the path relative to the registry root.
     const code =
-      (file.target && readIfExists(path.join(/*turbopackIgnore: true*/ DOCS_ROOT, file.target))) ||
-      readIfExists(path.join(/*turbopackIgnore: true*/ DOCS_ROOT, "..", file.path));
+      (file.target &&
+        readIfExists(
+          path.join(/*turbopackIgnore: true*/ DOCS_ROOT, file.target),
+        )) ||
+      readIfExists(
+        path.join(/*turbopackIgnore: true*/ DOCS_ROOT, "..", file.path),
+      );
     return code ? [{ path: displayPath, code }] : [];
   }),
-  anatomy: { main: null, variants: [], uses: [], usedBy: [], internalComponents: [], files: [] },
+  anatomy: {
+    main: null,
+    variants: [],
+    textProps: [],
+    exampleText: {},
+    uses: [],
+    usedBy: [],
+    internalComponents: [],
+    files: [],
+  },
 }));
 
 // Second pass: anatomy needs every doc to resolve which components use which.
@@ -150,11 +190,13 @@ const usesByName = new Map<string, string[]>();
 
 for (const [i, doc] of docs.entries()) {
   const item = items[i];
-  const main = doc.sources.find((s) => s.path.endsWith(".tsx")) ?? doc.sources[0];
+  const main =
+    doc.sources.find((s) => s.path.endsWith(".tsx")) ?? doc.sources[0];
   const read = main ? readAnatomy(main.code, main.path) : null;
 
   const uses = new Set<string>();
-  for (const spec of read?.componentImports ?? []) uses.add(path.basename(spec));
+  for (const spec of read?.componentImports ?? [])
+    uses.add(path.basename(spec));
   for (const dep of item.registryDependencies ?? []) {
     if (dep.startsWith("@kai/")) uses.add(dep.slice("@kai/".length));
   }
@@ -164,16 +206,25 @@ for (const [i, doc] of docs.entries()) {
   doc.anatomy = {
     main: read?.main && main ? { name: read.main, path: main.path } : null,
     variants: read?.variants ?? [],
+    textProps: read?.textProps ?? [],
+    exampleText: doc.usage
+      ? Object.fromEntries(readExampleText(doc.usage))
+      : {},
     uses: [...uses].flatMap((name) => titleOf(name) ?? []),
     usedBy: [],
     internalComponents: [
       ...(read?.internalComponents ?? []),
       // Further component files of the item, besides the main one.
-      ...doc.sources.filter((s) => s !== main && s.path.endsWith(".tsx")).map((s) => path.basename(s.path, ".tsx")),
+      ...doc.sources
+        .filter((s) => s !== main && s.path.endsWith(".tsx"))
+        .map((s) => path.basename(s.path, ".tsx")),
     ],
     files: (item.files ?? [])
       .filter((file) => file.type === "registry:file")
-      .map((file) => ({ path: file.target ?? file.path, kind: fileKind(file.target ?? file.path) })),
+      .map((file) => ({
+        path: file.target ?? file.path,
+        kind: fileKind(file.target ?? file.path),
+      })),
   };
 }
 
@@ -199,7 +250,10 @@ export function getRegistryItemUrl(name: string): string | undefined {
   return registryUrlTemplate?.replace("{name}", name);
 }
 
-export const registryInfo = { name: registry.name, homepage: registry.homepage };
+export const registryInfo = {
+  name: registry.name,
+  homepage: registry.homepage,
+};
 
 export function getComponentDocs(): ComponentDoc[] {
   return docs;
