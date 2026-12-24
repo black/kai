@@ -612,6 +612,27 @@
       ]
     },
     {
+      "name": "orb",
+      "type": "registry:component",
+      "title": "Orb",
+      "description": "An animated glass ball with a glowing ribbon turning inside, for AI that is listening or thinking. Drawn in code with WebGL.",
+      "categories": [
+        "atom",
+        "mobile",
+        "web"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/orb.tsx",
+          "type": "registry:component",
+          "target": "components/kai/orb.tsx"
+        }
+      ]
+    },
+    {
       "name": "link",
       "type": "registry:component",
       "title": "Link",

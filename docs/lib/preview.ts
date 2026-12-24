@@ -99,6 +99,8 @@ const overrides: Record<string, Override> = {
       { name: "icon", by: "type", code: { icon: "<Person />" } },
     ],
   },
+  // Only screen readers get its label.
+  orb: { exclude: ["label"] },
   label: { extra: [{ name: "icon", options: ["none", "shown"] }] },
   link: { extra: [{ name: "icon", options: ["none", "left", "right"] }] },
   breadcrumb: { elementProps: [{ name: "items", code: "items" }] },
