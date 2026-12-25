@@ -273,9 +273,9 @@
       ]
     },
     {
-      "name": "section-header",
+      "name": "title-stack",
       "type": "registry:component",
-      "title": "Section Header",
+      "title": "Title Stack",
       "description": "A section title in four sizes and two colors, with mobile and desktop type styles.",
       "categories": [
         "atom",
@@ -284,9 +284,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/section-header.tsx",
+          "path": "components/ui/title-stack.tsx",
           "type": "registry:component",
-          "target": "components/kai/section-header.tsx"
+          "target": "components/kai/title-stack.tsx"
         }
       ],
       "registryDependencies": [
@@ -315,9 +315,9 @@
       ]
     },
     {
-      "name": "body-text",
+      "name": "body-stack",
       "type": "registry:component",
-      "title": "Body Text",
+      "title": "Body Stack",
       "description": "Paragraph text in three sizes and two colors, with mobile and desktop type styles.",
       "categories": [
         "atom",
@@ -326,9 +326,9 @@
       ],
       "files": [
         {
-          "path": "components/ui/body-text.tsx",
+          "path": "components/ui/body-stack.tsx",
           "type": "registry:component",
-          "target": "components/kai/body-text.tsx"
+          "target": "components/kai/body-stack.tsx"
         }
       ],
       "registryDependencies": [
@@ -470,7 +470,10 @@
           "type": "registry:component",
           "target": "components/kai/bottom-navbar-item.tsx"
         }
-      ]
+      ],
+      "meta": {
+        "parent": "bottom-navbar"
+      }
     },
     {
       "name": "bottom-navbar",
@@ -494,10 +497,10 @@
       ]
     },
     {
-      "name": "list-item",
+      "name": "option-card",
       "type": "registry:component",
-      "title": "List Item",
-      "description": "A 56px row with a leading icon, a label, an optional status label and a chevron, for lists that open other screens.",
+      "title": "Option Card",
+      "description": "A 56px card with a leading icon, a label, an optional status label and a chevron, for options that open other screens.",
       "categories": [
         "molecule",
         "mobile"
@@ -508,13 +511,61 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/label",
-        "@kai/body-text"
+        "@kai/body-stack"
       ],
       "files": [
         {
-          "path": "components/ui/list-item.tsx",
+          "path": "components/ui/option-card.tsx",
           "type": "registry:component",
-          "target": "components/kai/list-item.tsx"
+          "target": "components/kai/option-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stats-card",
+      "type": "registry:component",
+      "title": "Stats Card",
+      "description": "A small mobile card with a number and what it counts, coloured by state. The whole card can open another screen.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stats-card.tsx",
+          "type": "registry:component",
+          "target": "components/kai/stats-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "screening-option",
+      "type": "registry:component",
+      "title": "Screening Option",
+      "description": "A screening to choose or open: a card with a picture, name and second line, or a tinted row for a pop-up list.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/title-stack",
+        "@kai/body-stack"
+      ],
+      "files": [
+        {
+          "path": "components/ui/screening-option.tsx",
+          "type": "registry:component",
+          "target": "components/kai/screening-option.tsx"
         }
       ]
     },
@@ -532,7 +583,7 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/body-text",
+        "@kai/body-stack",
         "@kai/tag"
       ],
       "files": [
@@ -541,7 +592,10 @@
           "type": "registry:component",
           "target": "components/kai/reasons-view.tsx"
         }
-      ]
+      ],
+      "meta": {
+        "parent": "ai-audio-transcription"
+      }
     },
     {
       "name": "toggle-switch",
@@ -615,7 +669,7 @@
       "name": "orb",
       "type": "registry:component",
       "title": "Orb",
-      "description": "An animated glass ball with a glowing ribbon turning inside, for AI that is listening or thinking. Drawn in code with WebGL.",
+      "description": "An animated glass ball with a glowing wave rolling through it, for AI that is listening or thinking. Drawn in code with WebGL.",
       "categories": [
         "atom",
         "mobile",
@@ -691,10 +745,10 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/avatar",
-        "@kai/body-text",
+        "@kai/body-stack",
         "@kai/label",
         "@kai/media",
-        "@kai/section-header"
+        "@kai/title-stack"
       ],
       "files": [
         {
@@ -702,7 +756,10 @@
           "type": "registry:component",
           "target": "components/kai/program-card.tsx"
         }
-      ]
+      ],
+      "meta": {
+        "parent": "appbar"
+      }
     },
     {
       "name": "program-dropdown",
@@ -718,7 +775,7 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/body-text",
+        "@kai/body-stack",
         "@kai/program-card"
       ],
       "files": [
@@ -727,7 +784,10 @@
           "type": "registry:component",
           "target": "components/kai/program-dropdown.tsx"
         }
-      ]
+      ],
+      "meta": {
+        "parent": "appbar"
+      }
     },
     {
       "name": "appbar",
@@ -745,7 +805,7 @@
         "@kai/tokens",
         "@kai/program-card",
         "@kai/program-dropdown",
-        "@kai/section-header"
+        "@kai/title-stack"
       ],
       "files": [
         {
@@ -776,7 +836,10 @@
           "type": "registry:component",
           "target": "components/kai/sidebar-item.tsx"
         }
-      ]
+      ],
+      "meta": {
+        "parent": "sidebar"
+      }
     },
     {
       "name": "sidebar",
@@ -793,7 +856,7 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/avatar",
-        "@kai/body-text",
+        "@kai/body-stack",
         "@kai/sidebar-item"
       ],
       "files": [
@@ -842,7 +905,7 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/avatar",
-        "@kai/body-text"
+        "@kai/body-stack"
       ],
       "files": [
         {
@@ -867,8 +930,8 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/button",
-        "@kai/section-header",
-        "@kai/body-text"
+        "@kai/title-stack",
+        "@kai/body-stack"
       ],
       "files": [
         {
@@ -894,7 +957,7 @@
         "@kai/tokens",
         "@kai/button",
         "@kai/checkbox",
-        "@kai/section-header"
+        "@kai/title-stack"
       ],
       "files": [
         {
@@ -920,7 +983,7 @@
         "@kai/tokens",
         "@kai/button",
         "@kai/label",
-        "@kai/section-header"
+        "@kai/title-stack"
       ],
       "files": [
         {
@@ -944,10 +1007,11 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/body-text",
+        "@kai/body-stack",
         "@kai/button",
+        "@kai/orb",
         "@kai/reasons-view",
-        "@kai/section-header"
+        "@kai/title-stack"
       ],
       "files": [
         {
@@ -968,8 +1032,8 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/body-text",
-        "@kai/section-header"
+        "@kai/body-stack",
+        "@kai/title-stack"
       ],
       "files": [
         {

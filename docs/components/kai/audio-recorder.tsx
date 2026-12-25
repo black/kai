@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Button from "./button";
-import SectionHeader from "./section-header";
-import BodyText from "./body-text";
+import TitleStack from "./title-stack";
+import BodyStack from "./body-stack";
 import {
   Check,
   Delete,
@@ -30,9 +30,9 @@ interface Props {
   onStart?: () => void;
   /** Called with true on Pause and false on Resume, while recording. */
   onPausedChange?: (paused: boolean) => void;
-  /** Called with the finished recording when the done (check) button is pressed. The card becomes a player. */
+  /** Called with the finished recording when the done (check) button is pressed. The recorder becomes a player. */
   onDone?: (recording: AudioRecording) => void;
-  /** Called when the recording in progress is deleted. The card closes and the Record button is back. */
+  /** Called when the recording in progress is deleted. The recorder closes and the Record button is back. */
   onDelete?: () => void;
   /** Called when the microphone can't be used. */
   onError?: (error: unknown) => void;
@@ -138,7 +138,7 @@ const AudioRecorder = (props: Props) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const lastViewRef = useRef("button");
 
-  // Only the Record button shows until it is pressed. The card stays open to show an error.
+  // Only the Record button shows until it is pressed. The recorder stays open to show an error.
   const open = status !== "idle" || failed;
   const recorded = status === "recorded";
   const view = !open ? "button" : recorded ? "player" : "recorder";
@@ -412,7 +412,7 @@ const AudioRecorder = (props: Props) => {
           ref={rootRef}
           role="group"
           aria-label={title}
-          className="flex w-full items-center gap-4 rounded-lg border border-(--border) bg-(--card) p-4"
+          className="flex w-full items-center gap-4"
         >
           <button
             type="button"
@@ -427,8 +427,8 @@ const AudioRecorder = (props: Props) => {
             )}
           </button>
           {waveform}
-          <span className="min-w-[27px] shrink-0 tabular-nums">
-            <BodyText as="span">{time}</BodyText>
+          <span className="flex min-w-[27px] shrink-0 tabular-nums">
+            <BodyStack as="span">{time}</BodyStack>
           </span>
         </div>
       </>
@@ -441,18 +441,18 @@ const AudioRecorder = (props: Props) => {
         role="group"
         aria-label={title}
         tabIndex={-1}
-        className="flex min-h-[167px] w-full flex-col justify-between gap-4 rounded-lg border border-(--border) bg-(--card) p-4 outline-none"
+        className="flex w-full flex-col gap-6 outline-none"
       >
         <div className="flex w-full flex-col gap-4">
-          <SectionHeader title={title} size="sm" as="h3" />
+          <TitleStack title={title} size="sm" as="h3" />
           {failed ? (
             <div role="alert">
-              <BodyText>{errorMessage}</BodyText>
+              <BodyStack>{errorMessage}</BodyStack>
             </div>
           ) : (
             <div className="flex w-full items-center gap-4">
-              <span className="min-w-[27px] shrink-0 tabular-nums">
-                <BodyText as="span">{time}</BodyText>
+              <span className="flex min-w-[27px] shrink-0 tabular-nums">
+                <BodyStack as="span">{time}</BodyStack>
               </span>
               {waveform}
             </div>

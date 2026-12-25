@@ -59,6 +59,13 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Below lg the page picker sticks under the header too. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-top: 9.5rem;
+  }
+}
+
 body {
   background: rgb(var(--site-paper));
   color: rgb(var(--site-ink));

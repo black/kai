@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Button from "./button";
 import Checkbox from "./checkbox";
-import SectionHeader from "./section-header";
+import TitleStack from "./title-stack";
 import {
   Mic,
   Send,
@@ -127,7 +127,7 @@ const AddReason = (props: Props) => {
           </div>
         ) : (
           <div className="flex w-full flex-col gap-3">
-            <SectionHeader title={inputLabel} size="sm" as="h3" />
+            <TitleStack title={inputLabel} size="sm" as="h3" />
             <div className="flex w-full items-stretch gap-2">
               <input
                 type="text"

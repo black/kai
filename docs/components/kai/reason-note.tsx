@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Button from "./button";
 import Label from "./label";
-import SectionHeader from "./section-header";
+import TitleStack from "./title-stack";
 import { Delete } from "@nine-thirty-five/material-symbols-react/outlined/300";
 
 interface Props {
@@ -44,7 +44,7 @@ const ReasonNote = (props: Props) => {
       <div className="flex w-full flex-col items-start gap-4 overflow-hidden rounded-lg border border-(--border) bg-(--card) p-4">
         <div className="flex w-full items-center gap-4">
           <div className="min-w-0 flex-1">
-            <SectionHeader title={title} size="sm" as="h3" />
+            <TitleStack title={title} size="sm" as="h3" />
           </div>
           <div className="flex shrink-0 items-center gap-4">
             {label && <Label label={label} tone={labelTone} />}

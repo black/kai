@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Label from "./label";
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import {
   ChevronRight,
   SpaceDashboard,
@@ -13,15 +13,15 @@ interface Props {
   /** Text of the status label on the right. Leave empty to hide it. */
   badge?: string;
   badgeTone?: "positive" | "warning" | "danger" | "neutral" | "highlight";
-  /** The chevron that shows the row opens another screen. */
+  /** The chevron that shows the card opens another screen. */
   showChevron?: boolean;
-  /** Makes the row a link. */
+  /** Makes the card a link. */
   href?: string;
-  /** Makes the row a button. */
+  /** Makes the card a button. */
   onClick?: () => void;
 }
 
-const ListItem = (props: Props) => {
+const OptionCard = (props: Props) => {
   /* Extract properties */
   const {
     label,
@@ -48,9 +48,9 @@ const ListItem = (props: Props) => {
           {icon ?? <SpaceDashboard className="block size-6" />}
         </span>
         <span className="min-w-0 truncate whitespace-nowrap">
-          <BodyText as="span" size="md">
+          <BodyStack as="span" size="md">
             {label}
-          </BodyText>
+          </BodyStack>
         </span>
       </span>
       {(badge || showChevron) && (
@@ -81,4 +81,4 @@ const ListItem = (props: Props) => {
   );
 };
 
-export default ListItem;
+export default OptionCard;

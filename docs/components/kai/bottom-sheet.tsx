@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
-import BodyText from "./body-text";
-import SectionHeader from "./section-header";
+import BodyStack from "./body-stack";
+import TitleStack from "./title-stack";
 
 interface Props {
   /** Shows the sheet. Ignored when `modal` is false, where the sheet is always shown. */
@@ -71,12 +71,12 @@ const BottomSheet = (props: Props) => {
         className="flex min-h-0 w-full flex-col items-start gap-3 rounded-2xl bg-(--popover) p-4 outline-none"
       >
         <div id={titleId} className="flex min-h-8 w-full shrink-0 items-center">
-          <SectionHeader title={title} size="md" />
+          <TitleStack title={title} size="md" />
         </div>
         {/* The 4px of padding keeps focus rings from being cut off by the scroll area. */}
         <div className="-m-1 min-h-0 self-stretch overflow-y-auto p-1">
           {typeof children === "string" ? (
-            <BodyText size="md">{children}</BodyText>
+            <BodyStack size="md">{children}</BodyStack>
           ) : (
             children
           )}

@@ -5,8 +5,8 @@ interface Props {
   size?: "xs" | "sm" | "md" | "lg";
   /** "primary" is dark text, "secondary" is muted. */
   type?: "primary" | "secondary";
-  /** HTML element to render, for the right heading level. */
-  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
+  /** HTML element to render, for the right heading level. Use "span" inside a button. */
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
 }
 
 /* Mobile styles first; `md:` switches to the desktop variant. */
@@ -22,7 +22,7 @@ const types = {
   secondary: "text-(--fg-content-subtle)",
 };
 
-const SectionHeader = (props: Props) => {
+const TitleStack = (props: Props) => {
   /* Extract properties */
   const { title, size = "xs", type = "primary", as: Tag = "h2" } = props;
 
@@ -36,4 +36,4 @@ const SectionHeader = (props: Props) => {
   );
 };
 
-export default SectionHeader;
+export default TitleStack;

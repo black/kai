@@ -7,11 +7,11 @@ Copy-paste React components, distributed as a [shadcn](https://ui.shadcn.com) re
 
 | Level | Components |
 | --- | --- |
-| Atoms | [Button](https://black.github.io/kai/components/button/), [Tag](https://black.github.io/kai/components/tag/), [Label](https://black.github.io/kai/components/label/), [Section Header](https://black.github.io/kai/components/section-header/), [Chip](https://black.github.io/kai/components/chip/), [Body Text](https://black.github.io/kai/components/body-text/), [Checkbox](https://black.github.io/kai/components/checkbox/), [Bottom Navbar Item](https://black.github.io/kai/components/bottom-navbar-item/), [Toggle Switch](https://black.github.io/kai/components/toggle-switch/), [Media](https://black.github.io/kai/components/media/), [Avatar](https://black.github.io/kai/components/avatar/), [Orb](https://black.github.io/kai/components/orb/), [Link](https://black.github.io/kai/components/link/), [Response](https://black.github.io/kai/components/response/), [Sidebar Item](https://black.github.io/kai/components/sidebar-item/) |
-| Molecules | [Toast](https://black.github.io/kai/components/toast/), [Toggle Group](https://black.github.io/kai/components/toggle-group/), [Breadcrumb](https://black.github.io/kai/components/breadcrumb/), [Pagination](https://black.github.io/kai/components/pagination/), [Bottom Navbar](https://black.github.io/kai/components/bottom-navbar/), [List Item](https://black.github.io/kai/components/list-item/), [Reasons View](https://black.github.io/kai/components/reasons-view/), [Program Card](https://black.github.io/kai/components/program-card/), [Program Dropdown](https://black.github.io/kai/components/program-dropdown/) |
+| Atoms | [Button](https://black.github.io/kai/components/button/), [Tag](https://black.github.io/kai/components/tag/), [Label](https://black.github.io/kai/components/label/), [Title Stack](https://black.github.io/kai/components/title-stack/), [Chip](https://black.github.io/kai/components/chip/), [Body Stack](https://black.github.io/kai/components/body-stack/), [Checkbox](https://black.github.io/kai/components/checkbox/), [Toggle Switch](https://black.github.io/kai/components/toggle-switch/), [Media](https://black.github.io/kai/components/media/), [Avatar](https://black.github.io/kai/components/avatar/), [Orb](https://black.github.io/kai/components/orb/), [Link](https://black.github.io/kai/components/link/), [Response](https://black.github.io/kai/components/response/) |
+| Molecules | [Toast](https://black.github.io/kai/components/toast/), [Toggle Group](https://black.github.io/kai/components/toggle-group/), [Breadcrumb](https://black.github.io/kai/components/breadcrumb/), [Pagination](https://black.github.io/kai/components/pagination/), [Bottom Navbar](https://black.github.io/kai/components/bottom-navbar/), [Option Card](https://black.github.io/kai/components/option-card/), [Stats Card](https://black.github.io/kai/components/stats-card/), [Screening Option](https://black.github.io/kai/components/screening-option/) |
 | Organisms | [KPI Card](https://black.github.io/kai/components/kpi-card/), [Appbar](https://black.github.io/kai/components/appbar/), [Sidebar](https://black.github.io/kai/components/sidebar/), [Top Navbar](https://black.github.io/kai/components/top-navbar/), [Patient Profile Card](https://black.github.io/kai/components/patient-profile-card/), [Audio Recorder](https://black.github.io/kai/components/audio-recorder/), [Add Reason](https://black.github.io/kai/components/add-reason/), [Reason Note](https://black.github.io/kai/components/reason-note/), [AI Audio Transcription](https://black.github.io/kai/components/ai-audio-transcription/), [Bottom Sheet](https://black.github.io/kai/components/bottom-sheet/) |
 
-Each component page has a live preview, its props and variants, a usage example, the source and the install command. The switch in the site header narrows the list to mobile or web components.
+Each component page starts with the install command, then has a live preview and its code, its props and variants, and the source. Parts that only one component uses, such as the Sidebar's item, are documented on that component's page. The switch in the site header narrows the list to mobile or web components.
 
 ## Using the components
 
@@ -60,7 +60,7 @@ kai/
 ├── r/                     # Built registry items served to the shadcn CLI (one JSON per component)
 ├── docs/                  # Documentation site (Next.js, static export)
 │   ├── components/kai/    # Component source shown in the docs and installed by the CLI
-│   ├── examples/          # One demo per component: rendered as the preview, shown as "Usage"
+│   ├── examples/          # One demo per component: the Preview and Code tabs
 │   ├── lib/registry.ts    # Reads registry.json + files on disk to build every docs page
 │   ├── lib/preview.ts     # Controls shown above each live preview
 │   ├── lib/tokens.json    # Colour tokens, light and dark (`npm run tokens` builds the CSS)
@@ -97,6 +97,7 @@ The docs are generated from `registry.json` and files on disk, so there is no do
 
    - `categories`: one level (`atom`, `molecule` or `organism`), which sets the sidebar group, and `mobile`, `web` or both, which the header switch filters by.
    - `registryDependencies`: `@kai/tokens`, plus every KAI component it imports, such as `@kai/label`. The CLI installs them too.
+   - `meta`: `{ "parent": "sidebar" }` for a part that only that component uses. It is then documented on the parent's page instead of getting its own page and sidebar entry. Leave it out for anything used on its own or by several components.
    - `dependencies`: `["@nine-thirty-five/material-symbols-react"]` if it imports icons.
 
    The docs read the source from `docs/<target>`, so `target` must match where you saved the file in step 1.
@@ -114,11 +115,11 @@ The docs are generated from `registry.json` and files on disk, so there is no do
    }
    ```
 
-   This file is rendered as the live preview, and its source is shown as the usage snippet. Spread `props` last: the dropdowns and text boxes above the preview pass their values through it. They are read from the component's props; anything that can't be read goes in `docs/lib/preview.ts`. Without it, the page still builds and shows a "No preview yet" note.
+   This file is rendered as the live preview, and its source is shown in the Code tab next to it. Spread `props` last: the dropdowns and text boxes above the preview pass their values through it. They are read from the component's props; anything that can't be read goes in `docs/lib/preview.ts`. Without it, the page still builds and shows a "No preview yet" note.
 
 4. **Publish the registry item** as `r/<name>.json` with the component's source embedded under `files[].content`. Use an existing file in `r/` as the template. This is the file the shadcn CLI downloads, so update it every time you change the component.
 
-The sidebar entry, the `/components/<name>` page, the install command, the preview, the usage snippet and the source code all appear automatically.
+The sidebar entry, the `/components/<name>` page, the install command, the preview, its code and the source code all appear automatically.
 
 ## Running the docs locally
 

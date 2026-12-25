@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { StatMinusOne } from "@nine-thirty-five/material-symbols-react/outlined/300";
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import ProgramCard, { type Program } from "./program-card";
 
 interface Props {
@@ -206,7 +206,7 @@ const ProgramDropdown = (props: Props) => {
                 </div>
               </>
             ) : (
-              <BodyText type="secondary">{emptyMessage}</BodyText>
+              <BodyStack type="secondary">{emptyMessage}</BodyStack>
             )}
           </div>
         )}

@@ -1,4 +1,4 @@
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import Tag from "./tag";
 import { CheckCircle } from "@nine-thirty-five/material-symbols-react/outlined/300/filled";
 
@@ -66,9 +66,9 @@ const ReasonsView = (props: Props) => {
 
   /* Business logic */
   const body = (
-    <BodyText size="sm" type="secondary">
+    <BodyStack size="sm" type="secondary">
       {text}
-    </BodyText>
+    </BodyStack>
   );
 
   return (
@@ -79,9 +79,9 @@ const ReasonsView = (props: Props) => {
             <li key={i} className="flex w-full items-start gap-2">
               <CheckCircle className="block size-4 shrink-0 text-(--fg-accent-brand)" />
               <div className="min-w-0 flex-1">
-                <BodyText as="span" type="secondary">
+                <BodyStack as="span" type="secondary">
                   {item}
-                </BodyText>
+                </BodyStack>
               </div>
             </li>
           ))}

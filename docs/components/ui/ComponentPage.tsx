@@ -9,18 +9,18 @@ import DocumentationSection from "@/components/ui/DocumentationSection";
 import CodeBlock from "@/components/ui/CodeBlock";
 import CopyButton from "@/components/ui/CopyButton";
 import AnatomySection from "@/components/ui/AnatomySection";
-import ComponentPreview from "@/components/ui/ComponentPreview";
-import PreviewFrame from "@/components/ui/PreviewFrame";
-import UsageTabs from "@/components/ui/UsageTabs";
-import { getPreviewConfig } from "@/lib/preview";
+import ComponentExample from "@/components/ui/ComponentExample";
+import VariantTable from "@/components/ui/VariantTable";
 
 interface Props {
   doc: ComponentDoc;
 }
 
 const ComponentPage = ({ doc }: Props) => {
-  const preview = getPreviewConfig(doc);
   const registryUrl = getRegistryItemUrl(doc.name);
+
+  // The parts are installed with the component, so their source is shown with it.
+  const sources = [doc, ...doc.parts].flatMap((d) => d.sources);
 
   const all = getComponentDocs();
   const index = all.findIndex((d) => d.name === doc.name);
@@ -28,10 +28,11 @@ const ComponentPage = ({ doc }: Props) => {
   const next = all[index + 1];
 
   const toc = [
-    { id: "preview", title: "Preview" },
     { id: "anatomy", title: "Anatomy" },
-    ...(doc.usage ? [{ id: "usage", title: "Usage" }] : []),
-    ...(doc.sources.length ? [{ id: "source", title: "Source" }] : []),
+    ...(doc.parts.length
+      ? [{ id: "sub-components", title: "Sub-components" }]
+      : []),
+    ...(sources.length ? [{ id: "source", title: "Source" }] : []),
   ];
 
   return (
@@ -47,114 +48,96 @@ const ComponentPage = ({ doc }: Props) => {
         </p>
       )}
 
-      <hr className="my-10 border-line" />
-
-      {/* On this page + install card */}
-      <div className="grid gap-8 lg:grid-cols-[1fr_1fr] xl:grid-cols-[1.2fr_1fr]">
+      {/* Install command, and links to the sections below */}
+      <div
+        id="installation"
+        className="mt-10 grid items-center gap-6 rounded-lg bg-night p-6 text-night-ink sm:p-7 xl:grid-cols-2 xl:gap-10"
+      >
         <div className="min-w-0">
-          <p className="eyebrow">On this page</p>
-          <ul className="mt-3 border-t border-ink">
-            {toc.map((item) => (
-              <li key={item.id} className="border-b border-line">
-                <a
-                  href={`#${item.id}`}
-                  className="flex items-center justify-between py-3 transition-colors hover:text-blue"
-                >
-                  {item.title}
-                  <ArrowRight
-                    size={15}
-                    strokeWidth={1.5}
-                    className="text-muted"
-                  />
-                </a>
-              </li>
-            ))}
-            {registryUrl && (
-              <li className="border-b border-line">
-                <a
-                  href={registryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3 transition-colors hover:text-blue"
-                >
-                  Registry JSON
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.5}
-                    className="text-muted"
-                  />
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
-
-        <div
-          id="installation"
-          className="min-w-0 rounded-lg bg-night p-6 text-night-ink sm:p-7"
-        >
           <p className="eyebrow !text-night-muted">Installation</p>
           <p className="mt-4 text-2xl leading-tight tracking-[-0.03em] sm:text-[1.75rem]">
             Add {doc.title} to your project with one command.
           </p>
-          <div className="mt-6 flex items-center justify-between gap-2 rounded-md border border-night-line pl-4 pr-1">
-            <code className="overflow-x-auto whitespace-nowrap py-3 font-mono text-[13px]">
-              <span className="select-none text-night-muted">$ </span>
-              {doc.installCommand}
-            </code>
-            <CopyButton value={doc.installCommand} />
-          </div>
+          <nav
+            aria-label="On this page"
+            className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-night-muted"
+          >
+            {toc.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="transition-colors hover:text-night-ink"
+              >
+                {item.title}
+              </a>
+            ))}
+            {registryUrl && (
+              <a
+                href={registryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 transition-colors hover:text-night-ink"
+              >
+                Registry JSON
+                <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden />
+              </a>
+            )}
+          </nav>
+        </div>
+        <div className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-night-line pl-4 pr-1">
+          <code className="overflow-x-auto whitespace-nowrap py-3 font-mono text-[13px]">
+            <span className="select-none text-night-muted">$ </span>
+            {doc.installCommand}
+          </code>
+          <CopyButton value={doc.installCommand} />
         </div>
       </div>
 
-      {/* Preview */}
-      <DocumentationSection id="preview" title="Preview">
-        {doc.usage ? (
-          <ComponentPreview
-            name={doc.name}
-            tag={doc.anatomy.main?.name ?? doc.title.replace(/\s+/g, "")}
-            controls={preview.controls}
-            viewport={preview.viewport}
-            backdropProp={preview.backdropProp}
-            elementProps={preview.elementProps}
-          />
-        ) : (
-          <div className="bg-grid flex min-h-80 items-center justify-center rounded-lg border border-line p-6 sm:p-10">
-            <p className="eyebrow">
-              No preview yet — add examples/{doc.name}.tsx
-            </p>
-          </div>
-        )}
-      </DocumentationSection>
+      {/* Live preview, and the code of the example */}
+      <section id="preview" aria-label="Preview" className="mb-16 mt-10">
+        <ComponentExample doc={doc} />
+      </section>
 
-      <AnatomySection anatomy={doc.anatomy} />
+      <AnatomySection anatomy={doc.anatomy} parts={doc.parts} />
 
-      {doc.usage && (
-        <DocumentationSection id="usage" title="Usage">
-          <UsageTabs
-            preview={
-              <div className="overflow-hidden rounded-lg border border-line">
-                <PreviewFrame
-                  name={doc.name}
-                  title={`${doc.title} usage example`}
-                  viewport={preview.viewport}
-                  fullWidth={!!preview.backdropProp}
-                  minHeight={preview.usageHeight}
-                  lazy
-                />
-              </div>
-            }
-            code={
-              <CodeBlock code={doc.usage} title={`examples/${doc.name}.tsx`} />
-            }
-          />
+      {doc.parts.length > 0 && (
+        <DocumentationSection id="sub-components" title="Sub-components">
+          <p className="max-w-2xl text-muted">
+            Used only inside {doc.title}, and installed with it.
+          </p>
+          {doc.parts.map((part) => (
+            <section key={part.name} id={part.name} className="mt-10">
+              <h3 className="text-xl tracking-[-0.02em]">
+                <a
+                  href={`#${part.name}`}
+                  className="transition-colors hover:text-blue"
+                >
+                  {part.title}
+                </a>
+              </h3>
+              {part.description && (
+                <p className="mb-6 mt-2 max-w-2xl text-muted">
+                  {part.description}
+                </p>
+              )}
+              <ComponentExample doc={part} />
+              {part.anatomy.variants.length > 0 && (
+                <div className="mt-8">
+                  <p className="eyebrow mb-3">
+                    Variants ({part.anatomy.variants.length})
+                  </p>
+                  <VariantTable variants={part.anatomy.variants} />
+                </div>
+              )}
+            </section>
+          ))}
         </DocumentationSection>
       )}
 
-      {doc.sources.length > 0 && (
+      {sources.length > 0 && (
         <DocumentationSection id="source" title="Source">
           <div className="space-y-6">
-            {doc.sources.map((source) => (
+            {sources.map((source) => (
               <CodeBlock
                 key={source.path}
                 code={source.code}

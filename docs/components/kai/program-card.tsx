@@ -3,10 +3,10 @@ import {
   CalendarMonth,
 } from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Avatar from "./avatar";
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import Label from "./label";
 import Media from "./media";
-import SectionHeader from "./section-header";
+import TitleStack from "./title-stack";
 
 export interface ProgramOrganization {
   name: string;
@@ -74,9 +74,9 @@ const ProgramCard = (props: Props) => {
               <Media src={image} alt="" />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <SectionHeader title={name} size="md" as="h3" />
+              <TitleStack title={name} size="md" as="h3" />
               {description && (
-                <BodyText type="secondary">{description}</BodyText>
+                <BodyStack type="secondary">{description}</BodyStack>
               )}
             </div>
             {onOpen && (
@@ -95,7 +95,7 @@ const ProgramCard = (props: Props) => {
             <div className="flex flex-col gap-4 sm:flex-row">
               {organizers.length > 0 && (
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
-                  <SectionHeader title={organizersLabel} as="h4" />
+                  <TitleStack title={organizersLabel} as="h4" />
                   <ul className="flex flex-col gap-2">
                     {organizers.map((org) => (
                       <li
@@ -104,12 +104,12 @@ const ProgramCard = (props: Props) => {
                       >
                         <Avatar src={org.logo} name={org.name} />
                         <div className="min-w-0 flex-1">
-                          <SectionHeader
+                          <TitleStack
                             title={org.role}
                             type="secondary"
                             as="p"
                           />
-                          <SectionHeader title={org.name} size="sm" as="p" />
+                          <TitleStack title={org.name} size="sm" as="p" />
                         </div>
                       </li>
                     ))}
@@ -124,7 +124,7 @@ const ProgramCard = (props: Props) => {
               )}
               {partners.length > 0 && (
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
-                  <SectionHeader title={partnersLabel} as="h4" />
+                  <TitleStack title={partnersLabel} as="h4" />
                   <ul className="flex flex-wrap items-center gap-4">
                     {partners.map((org) => (
                       <li key={org.name} title={org.name}>

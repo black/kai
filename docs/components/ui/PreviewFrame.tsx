@@ -19,10 +19,8 @@ interface Props {
   fullWidth?: boolean;
   /** Smallest height in px; the frame grows to fit taller content. */
   minHeight: number;
-  /** Props passed to the example. Leave out to show it exactly as written. */
-  values?: PreviewValues;
-  /** Wait to load until the frame is near the screen. */
-  lazy?: boolean;
+  /** Props passed to the example. */
+  values: PreviewValues;
 }
 
 const MOBILE_WIDTH = 375;
@@ -37,20 +35,12 @@ export const toQuery = (values: PreviewValues) =>
  * The grid belongs to this pane and never changes; only the frame gets narrower.
  */
 const PreviewFrame = (props: Props) => {
-  const {
-    name,
-    title,
-    viewport,
-    fullWidth = false,
-    minHeight,
-    values,
-    lazy = false,
-  } = props;
+  const { name, title, viewport, fullWidth = false, minHeight, values } = props;
 
   const [height, setHeight] = useState(0);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
-  const query = values ? toQuery(values) : "";
+  const query = toQuery(values);
   // The frame loads once with the starting values; later changes are posted to it.
   const [src] = useState(
     () => `../../preview/${name}/${query ? `?${query}` : ""}`,
@@ -62,9 +52,8 @@ const PreviewFrame = (props: Props) => {
       message,
       window.location.origin,
     );
-  const postValues = () => {
-    if (latest.current) send({ type: VALUES_MESSAGE, values: latest.current });
-  };
+  const postValues = () =>
+    send({ type: VALUES_MESSAGE, values: latest.current });
 
   useEffect(() => {
     latest.current = values;
@@ -75,7 +64,6 @@ const PreviewFrame = (props: Props) => {
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      // A page can hold several frames, so only listen to this one.
       if (event.source !== frameRef.current?.contentWindow) return;
       if (event.data?.type === HEIGHT_MESSAGE) setHeight(event.data.height);
     };
@@ -92,7 +80,6 @@ const PreviewFrame = (props: Props) => {
           ref={frameRef}
           src={src}
           onLoad={postValues}
-          loading={lazy ? "lazy" : undefined}
           title={title}
           className="mx-auto block w-full"
           style={{

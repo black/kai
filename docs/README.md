@@ -22,10 +22,11 @@ Every component page comes from `../registry.json` plus files on disk, so none i
 | Source | Becomes |
 | --- | --- |
 | `../registry.json` item: `name`, `title`, `description`, `categories` (`atom`, `molecule` or `organism`, plus `mobile` and/or `web`) | Sidebar entry under its Atoms / Molecules / Organisms group, whether the header's All / Mobile / Web switch lists it, `/components/<name>` page, title and description, install command |
+| `meta.parent` of an item | Documents it in the **Sub-components** section of that component's page, with its own preview, variants and source, instead of on a page of its own. The old address redirects there |
 | `components/kai/<name>.tsx` (the item's `target`) | The **Source** code block |
-| `examples/<name>.tsx` (default export) | The live **Preview**, and the **Usage** section with Preview and Code tabs |
+| `examples/<name>.tsx` (default export) | The **Preview** and **Code** tabs under the install card: the live component, and this file |
 | The component's props, read by `lib/preview.ts` | The dropdowns and text boxes above the preview, and the code line under it |
-| The component source, read by `lib/anatomy.ts` | The **Anatomy** section: main component, variant props (literal unions and booleans, with defaults and JSDoc), library components it imports or lists in `registryDependencies` (and which components use it), other components in the file, and extra `registry:file` assets |
+| The component source, read by `lib/anatomy.ts` | The **Anatomy** section: variant props (literal unions and booleans, with defaults and JSDoc), library components it imports or lists in `registryDependencies` (and which components use it), other components in the file, and extra `registry:file` assets |
 | `components.json` → `registries["@kai"]` | The "Registry JSON" link on each component page |
 
 There is no landing page: `/` redirects to the Getting Started guide (`app/getting-started/page.tsx`).
@@ -43,10 +44,11 @@ To add a component, follow [Adding a component](../README.md#adding-a-component)
 | `app/foundations/symbols/` | Material Symbols browser |
 | `app/preview/[name]/` | A component's example on its own; the previews load it in an iframe so it can be shown at mobile or desktop width |
 | `app/components/layout.tsx` | Sidebar layout for component pages |
-| `app/components/[name]/page.tsx` | One static page per registry item |
+| `app/components/[name]/page.tsx` | One static page per component; parts redirect to their parent's page |
 | `components/ui/ComponentPage.tsx` | Template for a component page |
+| `components/ui/ComponentExample.tsx` | A component's Preview and Code tabs, for the component and each of its sub-components |
 | `components/ui/ComponentPreview.tsx` | Preview pane: Mobile / Desktop toggle, controls and code line |
-| `components/ui/UsageTabs.tsx` | Preview / Code tabs of the Usage section |
+| `components/ui/PreviewTabs.tsx` | Preview / Code tabs at the top of a component page |
 | `lib/preview.ts` | Preview controls, with overrides for what can't be read from the props |
 | `lib/anatomy.ts` | Reads props, variants and used components from the source |
 | `components/kai/tokens.css` | Colour tokens of the components, built from `lib/tokens.json` by `npm run tokens` |

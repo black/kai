@@ -23,7 +23,7 @@ const types = {
   secondary: "text-(--muted-foreground)",
 };
 
-const BodyText = (props: Props) => {
+const BodyStack = (props: Props) => {
   /* Extract properties */
   const { children, size = "sm", type = "primary", as: Tag = "p" } = props;
 
@@ -37,4 +37,4 @@ const BodyText = (props: Props) => {
   );
 };
 
-export default BodyText;
+export default BodyStack;

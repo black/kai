@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import Button from "./button";
-import ReasonsView, { AiSparkle } from "./reasons-view";
-import SectionHeader from "./section-header";
+import ReasonsView from "./reasons-view";
+import Orb from "./orb";
+import TitleStack from "./title-stack";
 import {
   ArrowBack,
   ArrowForward,
@@ -111,7 +112,7 @@ const AiAudioTranscription = (props: Props) => {
         aria-label={`Length ${time}`}
         className="shrink-0 whitespace-nowrap tabular-nums"
       >
-        <BodyText as="span">{time}</BodyText>
+        <BodyStack as="span">{time}</BodyStack>
       </span>
     </div>
   );
@@ -122,11 +123,11 @@ const AiAudioTranscription = (props: Props) => {
         {state === "transcribing" && (
           <>
             <div className="flex w-full flex-col gap-4">
-              <SectionHeader title={recordingLabel} size="sm" as="h3" />
+              <TitleStack title={recordingLabel} size="sm" as="h3" />
               {player}
             </div>
             <div role="status" className="flex items-center gap-2">
-              <AiSparkle animated />
+              <Orb size="xs" />
               <span className="text-sm leading-5 tracking-[0.25px] whitespace-nowrap text-(--fg-accent-ai)">
                 {transcribingLabel}
               </span>
@@ -164,11 +165,11 @@ const AiAudioTranscription = (props: Props) => {
               >
                 <ArrowBack className="block size-5 text-(--foreground)" />
               </button>
-              <SectionHeader title={transcriptLabel} size="sm" as="h3" />
+              <TitleStack title={transcriptLabel} size="sm" as="h3" />
             </div>
-            <BodyText size="sm" type="secondary">
+            <BodyStack size="sm" type="secondary">
               {transcript}
-            </BodyText>
+            </BodyStack>
             {player}
           </>
         )}

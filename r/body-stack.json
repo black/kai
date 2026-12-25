@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-stack",
+  "title": "Body Stack",
+  "description": "Paragraph text in three sizes and two colors, with mobile and desktop type styles.",
+  "type": "registry:component",
+  "categories": [
+    "atom",
+    "mobile",
+    "web"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/body-stack.tsx",
+      "type": "registry:component",
+      "target": "components/kai/body-stack.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\ninterface Props {\n  /** Text or inline content. */\n  children: ReactNode;\n  /** Text size. */\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** \"primary\" is dark text, \"secondary\" is muted. */\n  type?: \"primary\" | \"secondary\";\n  /** HTML element to render. */\n  as?: \"p\" | \"span\" | \"div\";\n}\n\n/* Mobile styles first; `md:` switches to the desktop variant. */\nconst sizes = {\n  sm: \"text-xs leading-4 tracking-[0.4px]\",\n  md: \"text-sm leading-5 tracking-[0.25px] md:tracking-[0.4px]\",\n  lg: \"text-base leading-6 tracking-[0.5px] md:tracking-[0.4px]\",\n};\n\nconst types = {\n  primary: \"text-(--foreground)\",\n  secondary: \"text-(--muted-foreground)\",\n};\n\nconst BodyStack = (props: Props) => {\n  /* Extract properties */\n  const { children, size = \"sm\", type = \"primary\", as: Tag = \"p\" } = props;\n\n  /* Business logic */\n  const className = `font-normal ${sizes[size]} ${types[type]}`;\n\n  return (\n    <>\n      <Tag className={className}>{children}</Tag>\n    </>\n  );\n};\n\nexport default BodyStack;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.1.0"
+  }
+}

@@ -43,8 +43,6 @@ export interface PreviewControl {
 export interface PreviewConfig {
   controls: PreviewControl[];
   viewport: Viewport;
-  /** Smallest height in px of the example in the Usage section. */
-  usageHeight: number;
   /** Boolean prop that opens the component over a backdrop; while true, the frame fills the pane. */
   backdropProp?: string;
   elementProps: ElementProp[];
@@ -78,8 +76,6 @@ interface Override {
   slotCode?: string;
   /** Viewport the preview opens in. Defaults to desktop. */
   viewport?: Viewport;
-  /** Smallest height in px of the Usage example, for ones that open over the page. Defaults to 200. */
-  usageHeight?: number;
   /** Boolean prop that opens the component over a backdrop, which then fills the whole pane. */
   backdropProp?: string;
   /** Elements the example passes as props, for the code line. */
@@ -144,7 +140,20 @@ const overrides: Record<string, Override> = {
     ],
   },
   // Clearing the badge text hides the badge.
-  "list-item": { viewport: "mobile" },
+  "option-card": { viewport: "mobile" },
+  "stats-card": {
+    viewport: "mobile",
+    include: ["value"],
+    // The arrow shows only on a card that opens something.
+    elementProps: [{ name: "href", code: '"/scheduled"' }],
+  },
+  "screening-option": {
+    viewport: "mobile",
+    elementProps: [
+      { name: "icon", by: "type", code: { default: "<BreastScreening />" } },
+      { name: "href", code: '"/screening"' },
+    ],
+  },
   "patient-profile-card": {
     viewport: "mobile",
     include: ["name"],
@@ -161,7 +170,6 @@ const overrides: Record<string, Override> = {
   // Starts in place, as in Figma; `modal` true shows a button that opens it over the frame.
   "bottom-sheet": {
     viewport: "mobile",
-    usageHeight: 560,
     backdropProp: "modal",
     exclude: ["open"],
     defaults: { modal: "false" },
@@ -317,7 +325,6 @@ export function getPreviewConfig(doc: ComponentDoc): PreviewConfig {
   return {
     controls,
     viewport: override.viewport ?? "desktop",
-    usageHeight: override.usageHeight ?? 200,
     backdropProp: override.backdropProp,
     elementProps: override.elementProps ?? [],
   };

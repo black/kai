@@ -1,5 +1,5 @@
 import Avatar from "./avatar";
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import { ExploreNearby } from "@nine-thirty-five/material-symbols-react/outlined/300";
 
 interface Props {
@@ -49,12 +49,12 @@ const PatientProfileCard = (props: Props) => {
 
   const meta = (
     <span className="flex items-center gap-1 whitespace-nowrap">
-      <BodyText as="span">{gender}</BodyText>
+      <BodyStack as="span">{gender}</BodyStack>
       <span
         aria-hidden
         className="block size-1 shrink-0 rounded-full bg-(--foreground)"
       />
-      <BodyText as="span">{age}</BodyText>
+      <BodyStack as="span">{age}</BodyStack>
     </span>
   );
 

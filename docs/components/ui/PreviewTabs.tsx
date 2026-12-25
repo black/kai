@@ -3,13 +3,15 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 interface Props {
+  /** Keeps the tabs' ids apart when a page has several. */
+  id: string;
   preview: ReactNode;
   code: ReactNode;
 }
 
-/** The Usage example as two tabs: how it looks, and the code that makes it. */
-const UsageTabs = (props: Props) => {
-  const { preview, code } = props;
+/** The example as two tabs: the live preview, and the code that makes it. */
+const PreviewTabs = (props: Props) => {
+  const { id, preview, code } = props;
 
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -31,7 +33,7 @@ const UsageTabs = (props: Props) => {
     <>
       <div
         role="tablist"
-        aria-label="Usage example"
+        aria-label="Preview and code"
         onKeyDown={onKeyDown}
         className="mb-4 flex gap-1 border-b border-line"
       >
@@ -41,11 +43,11 @@ const UsageTabs = (props: Props) => {
             ref={(el) => {
               tabRefs.current[i] = el;
             }}
-            id={`usage-tab-${tab.id}`}
+            id={`${id}-tab-${tab.id}`}
             type="button"
             role="tab"
             aria-selected={i === active}
-            aria-controls={`usage-panel-${tab.id}`}
+            aria-controls={`${id}-panel-${tab.id}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             className={`-mb-px cursor-pointer border-b-2 px-3 py-2.5 text-sm transition-colors ${
@@ -62,9 +64,9 @@ const UsageTabs = (props: Props) => {
       {tabs.map((tab, i) => (
         <div
           key={tab.id}
-          id={`usage-panel-${tab.id}`}
+          id={`${id}-panel-${tab.id}`}
           role="tabpanel"
-          aria-labelledby={`usage-tab-${tab.id}`}
+          aria-labelledby={`${id}-tab-${tab.id}`}
           hidden={i !== active}
         >
           {tab.content}
@@ -74,4 +76,4 @@ const UsageTabs = (props: Props) => {
   );
 };
 
-export default UsageTabs;
+export default PreviewTabs;

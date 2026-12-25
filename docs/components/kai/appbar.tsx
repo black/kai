@@ -10,7 +10,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/outlined/300";
 import type { Program } from "./program-card";
 import ProgramDropdown from "./program-dropdown";
-import SectionHeader from "./section-header";
+import TitleStack from "./title-stack";
 
 export interface AppbarAction {
   /** Accessible name, also shown as the tooltip. */
@@ -107,7 +107,7 @@ const Appbar = (props: Props) => {
             </>
           )}
           <div className="min-w-0 [&>*]:truncate">
-            <SectionHeader title={title} size="md" as="p" />
+            <TitleStack title={title} size="md" as="p" />
           </div>
         </div>
 

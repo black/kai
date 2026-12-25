@@ -138,7 +138,7 @@ const Breadcrumb = (props: Props) => {
                   {last ? (
                     <span
                       aria-current="page"
-                      className={`flex items-center gap-1 font-semibold text-(--foreground) ${text}`}
+                      className={`flex items-center gap-1 font-medium text-(--foreground) ${text}`}
                     >
                       {icon}
                       {crumb.label}

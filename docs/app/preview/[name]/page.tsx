@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PreviewHost from "@/components/ui/PreviewHost";
-import { getComponentDoc, getComponentDocs } from "@/lib/registry";
+import { getAllComponentDocs, getComponentDoc } from "@/lib/registry";
 
 /** Bare page the component docs load in their preview frame. */
 
 export function generateStaticParams() {
-  return getComponentDocs()
+  return getAllComponentDocs()
     .filter((doc) => doc.usage)
     .map((doc) => ({ name: doc.name }));
 }

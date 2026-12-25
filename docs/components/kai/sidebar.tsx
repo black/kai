@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Avatar from "./avatar";
-import BodyText from "./body-text";
+import BodyStack from "./body-stack";
 import SidebarItem from "./sidebar-item";
 import { KeyboardArrowDown } from "@nine-thirty-five/material-symbols-react/outlined/300";
 
@@ -171,9 +171,9 @@ const Sidebar = (props: Props) => {
         {top}
       </span>
       <span className="truncate">
-        <BodyText as="span" type="secondary">
+        <BodyStack as="span" type="secondary">
           {bottom}
-        </BodyText>
+        </BodyStack>
       </span>
     </span>
   );

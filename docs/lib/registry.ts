@@ -19,7 +19,11 @@ import {
  *      platform tags (mobile, web or both) drive the header's All / Mobile / Web switch.
  *   2. Put the component at the item's `target` path (e.g. components/kai/foo.tsx).
  *   3. Add `examples/<name>.tsx` with a default-exported demo. It is rendered
- *      as the live preview and its source is shown as the "Usage" snippet.
+ *      as the live preview and its source is shown in the Code tab next to it.
+ *
+ * A part that only one component uses (Sidebar Item in Sidebar) gets
+ * `meta: { parent: "<name>" }` in the registry. It has no page or sidebar entry of
+ * its own: it is documented in the "Sub-components" section of its parent's page.
  *
  * The "Anatomy" section (variants, used components, sub-components) is read
  * from the component source by lib/anatomy.ts.
@@ -43,6 +47,7 @@ interface RegistryItem {
   categories?: string[];
   registryDependencies?: string[];
   files?: RegistryFile[];
+  meta?: { parent?: string };
 }
 
 interface Registry {
@@ -83,11 +88,15 @@ export interface ComponentDoc {
   platforms: Platform[];
   description: string;
   installCommand: string;
-  /** Source of the example file, shown as the usage snippet. */
+  /** Source of the example file, shown in the Code tab. */
   usage: string | null;
   /** Source of each component file, as installed into the user's project. */
   sources: { path: string; code: string }[];
   anatomy: ComponentAnatomy;
+  /** Component this one is a part of; it is documented on that component's page. */
+  parent: string | null;
+  /** Parts documented on this component's page. */
+  parts: ComponentDoc[];
 }
 
 export interface ComponentRef {
@@ -178,7 +187,19 @@ const docs: ComponentDoc[] = items.map((item) => ({
     internalComponents: [],
     files: [],
   },
+  parent: item.meta?.parent ?? null,
+  parts: [],
 }));
+
+for (const doc of docs) {
+  if (!doc.parent) continue;
+  const parent = docs.find((d) => d.name === doc.parent);
+  if (!parent || parent.parent)
+    throw new Error(
+      `registry.json: "${doc.name}" has the parent "${doc.parent}", which is not a component with its own page.`,
+    );
+  parent.parts.push(doc);
+}
 
 // Second pass: anatomy needs every doc to resolve which components use which.
 const titleOf = (name: string): ComponentRef | null => {
@@ -210,7 +231,10 @@ for (const [i, doc] of docs.entries()) {
     exampleText: doc.usage
       ? Object.fromEntries(readExampleText(doc.usage))
       : {},
-    uses: [...uses].flatMap((name) => titleOf(name) ?? []),
+    // Its own parts are listed under "Sub-components" instead.
+    uses: [...uses]
+      .filter((name) => !doc.parts.some((part) => part.name === name))
+      .flatMap((name) => titleOf(name) ?? []),
     usedBy: [],
     internalComponents: [
       ...(read?.internalComponents ?? []),
@@ -228,10 +252,26 @@ for (const [i, doc] of docs.entries()) {
   };
 }
 
+// A parent's page also covers what its parts use.
 for (const doc of docs) {
-  doc.anatomy.usedBy = docs
+  const own = new Set([doc.name, ...doc.parts.map((part) => part.name)]);
+  const uses = [doc, ...doc.parts].flatMap((d) => d.anatomy.uses);
+  doc.anatomy.uses = uses.filter(
+    (use, i) =>
+      !own.has(use.name) && uses.findIndex((u) => u.name === use.name) === i,
+  );
+}
+
+for (const doc of docs) {
+  const users = docs
     .filter((other) => usesByName.get(other.name)?.includes(doc.name))
-    .map((other) => ({ name: other.name, title: other.title }));
+    // A part has no page, so its parent stands in for it.
+    .flatMap((other) => titleOf(other.parent ?? other.name) ?? []);
+  doc.anatomy.usedBy = users.filter(
+    (user, i) =>
+      user.name !== doc.name &&
+      users.findIndex((u) => u.name === user.name) === i,
+  );
 }
 
 // Public URL template of the registry, e.g. https://…/r/{name}.json
@@ -255,7 +295,13 @@ export const registryInfo = {
   homepage: registry.homepage,
 };
 
+/** Components with a page of their own, in sidebar order. */
 export function getComponentDocs(): ComponentDoc[] {
+  return docs.filter((doc) => !doc.parent);
+}
+
+/** Every component, including the parts documented on their parent's page. */
+export function getAllComponentDocs(): ComponentDoc[] {
   return docs;
 }
 

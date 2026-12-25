@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screening-option",
+  "title": "Screening Option",
+  "description": "A screening to choose or open: a card with a picture, name and second line, or a tinted row for a pop-up list.",
+  "type": "registry:component",
+  "categories": [
+    "molecule",
+    "mobile"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens",
+    "@kai/title-stack",
+    "@kai/body-stack"
+  ],
+  "files": [
+    {
+      "path": "components/ui/screening-option.tsx",
+      "type": "registry:component",
+      "target": "components/kai/screening-option.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { ChevronRight } from \"@nine-thirty-five/material-symbols-react/outlined/300\";\nimport BodyStack from \"./body-stack\";\nimport TitleStack from \"./title-stack\";\n\ninterface Props {\n  /** Name of the screening. */\n  label: string;\n  /** \"default\" is a card with a picture and a second line, \"pop-up\" a tinted row for lists in a Bottom Sheet. */\n  type?: \"default\" | \"pop-up\";\n  /** Second line, e.g. the tool used. Default type only. */\n  description?: string;\n  /** Picture of the screening, an svg or img shown at 34px. Default type only. */\n  icon?: ReactNode;\n  /** Makes the option a link. */\n  href?: string;\n  /** Makes the option a button. */\n  onClick?: () => void;\n}\n\nconst types = {\n  default: {\n    box: \"gap-4 rounded-lg border border-(--border) bg-(--card) p-3\",\n    hover: \"hover:bg-(--accent) active:bg-(--bg-state-pressed)\",\n    chevron: \"text-(--fg-content-subtle)\",\n  },\n  \"pop-up\": {\n    box: \"gap-2 rounded-md bg-(--bg-primary-subtle) py-4 pr-2 pl-4 text-(--fg-accent-brand)\",\n    hover: \"hover:bg-(--bg-primary-subtle-hover) active:opacity-80\",\n    chevron: \"opacity-30\",\n  },\n};\n\nconst ScreeningOption = (props: Props) => {\n  /* Extract properties */\n  const { label, type = \"default\", description, icon, href, onClick } = props;\n\n  /* Business logic */\n  const { box, hover, chevron } = types[type];\n  const interactive = href !== undefined || onClick !== undefined;\n  const className = `flex w-full items-center text-left ${box} ${\n    interactive\n      ? `cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-(--ring) ${hover}`\n      : \"\"\n  }`;\n\n  const content = (\n    <>\n      {type === \"pop-up\" ? (\n        <span className=\"min-w-0 flex-1 text-sm leading-5 break-words\">\n          {label}\n        </span>\n      ) : (\n        <>\n          {icon != null && (\n            <span\n              aria-hidden\n              className=\"flex size-12 shrink-0 items-center justify-center rounded-lg bg-(--muted) text-(--foreground) [&>*]:size-8.5\"\n            >\n              {icon}\n            </span>\n          )}\n          <span className=\"flex min-w-0 flex-1 flex-col break-words\">\n            <TitleStack as=\"span\" size=\"sm\" title={label} />\n            {description && (\n              <BodyStack as=\"span\" size=\"sm\" type=\"secondary\">\n                {description}\n              </BodyStack>\n            )}\n          </span>\n        </>\n      )}\n      <ChevronRight className={`block size-6 shrink-0 ${chevron}`} />\n    </>\n  );\n\n  return (\n    <>\n      {href !== undefined ? (\n        <a href={href} onClick={onClick} className={className}>\n          {content}\n        </a>\n      ) : onClick ? (\n        <button type=\"button\" onClick={onClick} className={className}>\n          {content}\n        </button>\n      ) : (\n        <div className={className}>{content}</div>\n      )}\n    </>\n  );\n};\n\nexport default ScreeningOption;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}
