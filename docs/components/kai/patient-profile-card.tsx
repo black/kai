@@ -1,19 +1,19 @@
 import Avatar from "./avatar";
 import BodyStack from "./body-stack";
-import { ExploreNearby } from "@nine-thirty-five/material-symbols-react/outlined/300";
+import { ExploreNearby } from "@nine-thirty-five/material-symbols-react/outlined/300/filled";
 
 interface Props {
   /**
-   * list: large avatar with name, details and address · card: bordered card with a location row ·
+   * list: large avatar with name, details and address · isolated: large avatar with a location row below ·
    * mini: compact version of list.
    */
-  variant?: "list" | "card" | "mini";
+  variant?: "list" | "isolated" | "mini";
   name?: string;
   gender?: string;
   age?: string;
   /** Shown in the list and mini variants. */
   address?: string;
-  /** Shown in the card variant, under the "Location" heading. */
+  /** Shown in the isolated variant, under the "Location" heading. */
   location?: string;
   locationLabel?: string;
   /** Profile photo URL. Without one, the avatar shows initials. */
@@ -60,7 +60,7 @@ const PatientProfileCard = (props: Props) => {
 
   const nameText = (
     <span
-      className={`truncate font-semibold text-(--foreground) ${
+      className={`truncate font-medium text-(--foreground) ${
         mini
           ? "text-sm leading-5 tracking-[0.1px]"
           : "text-base leading-6 tracking-[0.15px]"
@@ -72,8 +72,8 @@ const PatientProfileCard = (props: Props) => {
 
   return (
     <>
-      {variant === "card" ? (
-        <div className="flex w-full flex-col justify-center gap-2 rounded-lg border border-(--border) bg-(--card) p-4">
+      {variant === "isolated" ? (
+        <div className="flex w-full flex-col justify-center gap-3">
           <div className="flex w-full items-center gap-4">
             {avatar}
             <div className="flex min-w-0 flex-1 flex-col justify-center">
@@ -81,7 +81,6 @@ const PatientProfileCard = (props: Props) => {
               {meta}
             </div>
           </div>
-          <hr className="h-px w-full border-0 bg-(--border)" />
           <div className="flex w-full items-center gap-4">
             <ExploreNearby className="block size-6 shrink-0 text-(--primary)" />
             <div className="flex min-w-0 flex-1 flex-col tracking-[0.4px]">

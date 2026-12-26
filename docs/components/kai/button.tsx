@@ -3,8 +3,15 @@ import type { ReactNode } from "react";
 interface Props {
   /** Text inside the button. */
   label: string;
-  /** Visual style. "ghost" is text only, with a fill on hover and press. */
-  variant?: "primary" | "secondary" | "tertiary" | "destructive" | "ghost";
+  /** Visual style. The ghost ones are text only (dark, brand or red), with a fill on hover and press. */
+  variant?:
+    | "primary"
+    | "secondary"
+    | "tertiary"
+    | "destructive"
+    | "ghost"
+    | "ghost-primary"
+    | "ghost-destructive";
   /** sm: 12px text, 16px icons. md: 14px text, 20px icons. lg: 16px text, 24px icons. */
   size?: "sm" | "md" | "lg";
   /** Icon before the label. It inherits the text color. */
@@ -29,6 +36,10 @@ const variants = {
     "bg-(--destructive) text-(--destructive-foreground) enabled:hover:bg-(--bg-destructive-hover) enabled:active:bg-(--bg-destructive-pressed) disabled:bg-(--bg-state-disabled)",
   ghost:
     "bg-transparent text-(--foreground) enabled:hover:bg-(--accent) enabled:active:bg-(--bg-state-pressed)",
+  "ghost-primary":
+    "bg-transparent text-(--fg-accent-brand) enabled:hover:bg-(--accent) enabled:active:bg-(--bg-state-pressed)",
+  "ghost-destructive":
+    "bg-transparent text-(--fg-feedback-destructive) enabled:hover:bg-(--accent) enabled:active:bg-(--bg-state-pressed)",
 };
 
 const textSizes = {
@@ -71,7 +82,9 @@ const Button = (props: Props) => {
 
   /* Business logic */
   const iconClass = `flex shrink-0 items-center justify-center ${iconSizes[size]}`;
-  const box = variant === "ghost" ? ghostBoxSizes[size] : boxSizes[size];
+  const box = variant.startsWith("ghost")
+    ? ghostBoxSizes[size]
+    : boxSizes[size];
 
   return (
     <>

@@ -9,7 +9,7 @@ type Props = Partial<ComponentProps<typeof PatientProfileCard>> & {
 export default function PatientProfileCardExample(props: Props) {
   const { avatar = "initials", variant = "list", ...rest } = props;
   return (
-    <div className={variant === "card" ? "w-full" : "max-w-full"}>
+    <div className={variant === "isolated" ? "w-full" : "max-w-full"}>
       <PatientProfileCard
         variant={variant}
         photo={avatar === "photo" ? photo.src : undefined}

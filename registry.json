@@ -189,7 +189,7 @@
       "name": "button",
       "type": "registry:component",
       "title": "Button",
-      "description": "A button in primary, secondary, tertiary, destructive and ghost styles, three sizes and optional icons.",
+      "description": "A button in primary, secondary, tertiary, destructive and ghost (text only) styles, three sizes and optional icons.",
       "categories": [
         "atom",
         "mobile",
@@ -570,6 +570,27 @@
       ]
     },
     {
+      "name": "enrolled-by",
+      "type": "registry:component",
+      "title": "Enrolled By",
+      "description": "When a patient was enrolled and by whom, in one row. Used at the top of the summary cards.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/label"
+      ],
+      "files": [
+        {
+          "path": "components/ui/enrolled-by.tsx",
+          "type": "registry:component",
+          "target": "components/kai/enrolled-by.tsx"
+        }
+      ]
+    },
+    {
       "name": "reasons-view",
       "type": "registry:component",
       "title": "Reasons View",
@@ -894,7 +915,7 @@
       "name": "patient-profile-card",
       "type": "registry:component",
       "title": "Patient Profile Card",
-      "description": "A patient's avatar (photo or initials), name, gender and age, with their address, or a location row in the card view.",
+      "description": "A patient's avatar (photo or initials), name, gender and age, with their address, or a location row in the isolated view.",
       "categories": [
         "organism",
         "mobile"
@@ -912,6 +933,54 @@
           "path": "components/ui/patient-profile-card.tsx",
           "type": "registry:component",
           "target": "components/kai/patient-profile-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "program-summary-card",
+      "type": "registry:component",
+      "title": "Program Summary Card",
+      "description": "A patient's enrolment in a program: when and by whom, the program's name and summary, the patient, and actions such as Exit, Edit and Void.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/body-stack",
+        "@kai/button",
+        "@kai/enrolled-by",
+        "@kai/patient-profile-card",
+        "@kai/title-stack"
+      ],
+      "files": [
+        {
+          "path": "components/ui/program-summary-card.tsx",
+          "type": "registry:component",
+          "target": "components/kai/program-summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "patient-summary-card",
+      "type": "registry:component",
+      "title": "Patient Summary Card",
+      "description": "A patient's enrolment: when and by whom, their name, gender, age and location, and actions such as Edit and Void.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/button",
+        "@kai/enrolled-by",
+        "@kai/patient-profile-card"
+      ],
+      "files": [
+        {
+          "path": "components/ui/patient-summary-card.tsx",
+          "type": "registry:component",
+          "target": "components/kai/patient-summary-card.tsx"
         }
       ]
     },

@@ -159,6 +159,21 @@ const overrides: Record<string, Override> = {
     include: ["name"],
     extra: [{ name: "avatar", options: ["initials", "photo"] }],
   },
+  "program-summary-card": {
+    viewport: "mobile",
+    elementProps: [
+      { name: "patient", code: "patient" },
+      { name: "actions", code: "actions" },
+    ],
+  },
+  "patient-summary-card": {
+    viewport: "mobile",
+    elementProps: [
+      { name: "patient", code: "patient" },
+      { name: "actions", code: "actions" },
+    ],
+  },
+  "enrolled-by": { viewport: "mobile" },
   "audio-recorder": { viewport: "mobile" },
   "add-reason": {
     viewport: "mobile",

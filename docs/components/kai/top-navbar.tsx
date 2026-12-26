@@ -27,7 +27,7 @@ interface Props {
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
-  /** The phone status bar mock-up above the bar (time, camera, signal), as in the Figma frames. */
+  /** Shows a mock-up of the phone's status bar (time, camera, signal) above the bar. For demos only. */
   showStatusBar?: boolean;
   time?: string;
   /** Accessible name of the back button. */
@@ -52,7 +52,7 @@ const TopNavbar = (props: Props) => {
     searchValue,
     onSearchChange,
     searchPlaceholder = "Search",
-    showStatusBar = true,
+    showStatusBar = false,
     time = "9:30",
     backLabel = "Back",
     syncLabel = "Sync",
