@@ -42,3 +42,5 @@ const Media = (props: Props) => {
 };
 
 export default Media;
+
+// @kai/media 1.1.0

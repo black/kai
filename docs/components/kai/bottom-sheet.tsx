@@ -107,3 +107,5 @@ const BottomSheet = (props: Props) => {
 };
 
 export default BottomSheet;
+
+// @kai/bottom-sheet 1.0.1

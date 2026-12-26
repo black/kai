@@ -303,3 +303,5 @@ const Sidebar = (props: Props) => {
 };
 
 export default Sidebar;
+
+// @kai/sidebar 1.0.1

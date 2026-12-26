@@ -5,6 +5,7 @@ import {
   getRegistryItemUrl,
   type ComponentDoc,
 } from "@/lib/registry";
+import { getComponentVersion } from "@/lib/changes";
 import DocumentationSection from "@/components/ui/DocumentationSection";
 import CodeBlock from "@/components/ui/CodeBlock";
 import CopyButton from "@/components/ui/CopyButton";
@@ -38,7 +39,13 @@ const ComponentPage = ({ doc }: Props) => {
   return (
     <article className="pb-24 pt-8 lg:pt-10">
       {/* Title */}
-      <p className="eyebrow">{doc.category.title}</p>
+      <p className="eyebrow">
+        {doc.category.title}
+        {" · "}
+        <Link href="/changes" className="transition-colors hover:text-blue">
+          Version {getComponentVersion(doc.name)}
+        </Link>
+      </p>
       <h1 className="mt-3 text-[clamp(2.75rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.045em]">
         {doc.title}
       </h1>

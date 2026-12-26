@@ -74,3 +74,5 @@ const StatsCard = (props: Props) => {
 };
 
 export default StatsCard;
+
+// @kai/stats-card 1.0.0

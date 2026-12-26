@@ -38,3 +38,5 @@ const BodyStack = (props: Props) => {
 };
 
 export default BodyStack;
+
+// @kai/body-stack 2.0.0

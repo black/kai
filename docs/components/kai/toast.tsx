@@ -83,3 +83,5 @@ const Toast = (props: Props) => {
 };
 
 export default Toast;
+
+// @kai/toast 1.2.0

@@ -54,7 +54,7 @@ const GroupList = ({
                   aria-current={active ? "page" : undefined}
                   className={`block rounded-md px-2.5 py-2.5 text-[15px] leading-snug transition-colors lg:py-2 ${
                     active
-                      ? "bg-night text-night-ink"
+                      ? "bg-blue text-paper"
                       : "text-ink hover:bg-card"
                   }`}
                 >

@@ -129,3 +129,5 @@ const Pagination = (props: Props) => {
 };
 
 export default Pagination;
+
+// @kai/pagination 1.0.0

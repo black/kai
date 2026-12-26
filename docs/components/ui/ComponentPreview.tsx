@@ -112,7 +112,7 @@ const ComponentPreview = (props: Props) => {
                 onClick={() => setViewport(id)}
                 className={`inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2.5 text-xs transition-colors ${
                   viewport === id
-                    ? "bg-ink text-paper"
+                    ? "bg-blue text-paper"
                     : "text-muted hover:text-ink"
                 }`}
               >

@@ -87,3 +87,5 @@ const BottomNavbar = (props: Props) => {
 };
 
 export default BottomNavbar;
+
+// @kai/bottom-navbar 1.0.0

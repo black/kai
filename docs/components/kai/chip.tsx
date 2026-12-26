@@ -54,3 +54,5 @@ const Chip = (props: Props) => {
 };
 
 export default Chip;
+
+// @kai/chip 1.1.0

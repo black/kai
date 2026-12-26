@@ -75,3 +75,5 @@ const ReasonNote = (props: Props) => {
 };
 
 export default ReasonNote;
+
+// @kai/reason-note 1.0.1

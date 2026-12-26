@@ -336,3 +336,5 @@ const Orb = (props: Props) => {
 };
 
 export default Orb;
+
+// @kai/orb 1.2.0

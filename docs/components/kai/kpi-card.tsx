@@ -110,3 +110,5 @@ const KpiCard = (props: Props) => {
 };
 
 export default KpiCard;
+
+// @kai/kpi-card 1.2.0

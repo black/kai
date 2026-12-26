@@ -131,3 +131,5 @@ const Appbar = (props: Props) => {
 };
 
 export default Appbar;
+
+// @kai/appbar 1.0.1

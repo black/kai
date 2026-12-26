@@ -165,3 +165,5 @@ const Breadcrumb = (props: Props) => {
 };
 
 export default Breadcrumb;
+
+// @kai/breadcrumb 1.0.1

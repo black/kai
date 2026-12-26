@@ -82,3 +82,5 @@ const OptionCard = (props: Props) => {
 };
 
 export default OptionCard;
+
+// @kai/option-card 2.0.0

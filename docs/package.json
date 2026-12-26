@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-registry.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "registry": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "@nine-thirty-five/material-symbols-react": "^2.8.0",

@@ -12,6 +12,12 @@ const DocsShell = ({ children }: { children: React.ReactNode }) => {
       group: "Guides",
       kind: "Guide",
     },
+    {
+      href: "/changes",
+      title: "Changes",
+      group: "Guides",
+      kind: "Guide",
+    },
     ...FOUNDATIONS.map((f) => ({
       href: `/foundations/${f.slug}`,
       title: f.title,

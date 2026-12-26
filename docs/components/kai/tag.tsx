@@ -38,3 +38,5 @@ const Tag = (props: Props) => {
 };
 
 export default Tag;
+
+// @kai/tag 2.1.1

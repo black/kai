@@ -64,3 +64,5 @@ const Link = (props: Props) => {
 };
 
 export default Link;
+
+// @kai/link 1.2.0

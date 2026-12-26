@@ -70,3 +70,5 @@ const Avatar = (props: Props) => {
 };
 
 export default Avatar;
+
+// @kai/avatar 1.1.0

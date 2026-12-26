@@ -111,3 +111,5 @@ const Button = (props: Props) => {
 };
 
 export default Button;
+
+// @kai/button 2.2.0

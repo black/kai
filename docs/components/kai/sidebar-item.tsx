@@ -86,3 +86,5 @@ const SidebarItem = (props: Props) => {
 };
 
 export default SidebarItem;
+
+// @kai/sidebar-item 1.0.0

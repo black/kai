@@ -494,3 +494,5 @@ const AudioRecorder = (props: Props) => {
 };
 
 export default AudioRecorder;
+
+// @kai/audio-recorder 1.1.0

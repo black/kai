@@ -155,3 +155,5 @@ const TopNavbar = (props: Props) => {
 };
 
 export default TopNavbar;
+
+// @kai/top-navbar 2.0.0

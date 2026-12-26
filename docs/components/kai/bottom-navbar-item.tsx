@@ -50,3 +50,5 @@ const BottomNavbarItem = (props: Props) => {
 };
 
 export default BottomNavbarItem;
+
+// @kai/bottom-navbar-item 1.0.0

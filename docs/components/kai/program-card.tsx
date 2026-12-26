@@ -143,3 +143,5 @@ const ProgramCard = (props: Props) => {
 };
 
 export default ProgramCard;
+
+// @kai/program-card 1.0.1

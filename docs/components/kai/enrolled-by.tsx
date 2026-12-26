@@ -37,3 +37,5 @@ const EnrolledBy = (props: Props) => {
 };
 
 export default EnrolledBy;
+
+// @kai/enrolled-by 1.0.0

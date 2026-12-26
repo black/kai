@@ -57,7 +57,7 @@ const PlatformToggle = () => {
           aria-pressed={platform === id}
           onClick={() => setPlatform(id)}
           className={`inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2.5 text-xs transition-colors ${
-            platform === id ? "bg-ink text-paper" : "text-muted hover:text-ink"
+            platform === id ? "bg-blue text-paper" : "text-muted hover:text-ink"
           }`}
         >
           {Icon && (

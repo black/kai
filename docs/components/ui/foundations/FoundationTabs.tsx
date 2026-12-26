@@ -58,7 +58,7 @@ const FoundationTabs = (props: Props) => {
               aria-controls={`panel-${tab.id}`}
               onClick={() => select(tab.id)}
               className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-3 text-[15px] transition-colors ${
-                selected ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"
+                selected ? "border-blue text-blue" : "border-transparent text-muted hover:text-ink"
               }`}
             >
               {tab.label}

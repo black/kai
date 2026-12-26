@@ -37,3 +37,5 @@ const TitleStack = (props: Props) => {
 };
 
 export default TitleStack;
+
+// @kai/title-stack 2.0.0

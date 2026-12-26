@@ -64,3 +64,5 @@ const Checkbox = (props: Props) => {
 };
 
 export default Checkbox;
+
+// @kai/checkbox 1.2.1

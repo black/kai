@@ -92,3 +92,5 @@ const ScreeningOption = (props: Props) => {
 };
 
 export default ScreeningOption;
+
+// @kai/screening-option 1.0.0

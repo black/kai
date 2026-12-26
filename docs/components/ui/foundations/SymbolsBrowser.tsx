@@ -31,7 +31,7 @@ const score = (entry: SymbolEntry, words: string[]) => {
 };
 
 const segment = (on: boolean) =>
-  `h-7 cursor-pointer rounded px-2.5 text-xs transition-colors ${on ? "bg-ink text-paper" : "text-muted hover:text-ink"}`;
+  `h-7 cursor-pointer rounded px-2.5 text-xs transition-colors ${on ? "bg-blue text-paper" : "text-muted hover:text-ink"}`;
 
 /**
  * Search and preview every Material Symbol. The names come from data.json and

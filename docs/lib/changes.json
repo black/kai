@@ -1,0 +1,250 @@
+{
+  "releases": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-26",
+      "summary": "Summary cards for patients and programs, two new button styles, and component names that match Figma.",
+      "changes": [
+        {
+          "type": "breaking",
+          "components": { "title-stack": "2.0.0" },
+          "renamedFrom": "section-header",
+          "title": "Section Header is now Title Stack",
+          "details": "Same props. `as` also takes \"span\", for a title inside a button.",
+          "action": "Install `@kai/title-stack`. Replace imports of `@/components/kai/section-header` with `@/components/kai/title-stack` and `<SectionHeader>` with `<TitleStack>`. Delete `components/kai/section-header.tsx` once nothing imports it."
+        },
+        {
+          "type": "breaking",
+          "components": { "body-stack": "2.0.0" },
+          "renamedFrom": "body-text",
+          "title": "Body Text is now Body Stack",
+          "details": "Same props and look.",
+          "action": "Install `@kai/body-stack`. Replace imports of `@/components/kai/body-text` with `@/components/kai/body-stack` and `<BodyText>` with `<BodyStack>`. Delete `components/kai/body-text.tsx` once nothing imports it."
+        },
+        {
+          "type": "breaking",
+          "components": { "option-card": "2.0.0" },
+          "renamedFrom": "list-item",
+          "title": "List Item is now Option Card",
+          "details": "Same props and look.",
+          "action": "Install `@kai/option-card`. Replace imports of `@/components/kai/list-item` with `@/components/kai/option-card` and `<ListItem>` with `<OptionCard>`. Delete `components/kai/list-item.tsx` once nothing imports it."
+        },
+        {
+          "type": "breaking",
+          "components": { "patient-profile-card": "2.0.0" },
+          "title": "The \"card\" variant is now \"isolated\", without a box",
+          "details": "The border, background, padding and divider are gone, the location icon is filled, and names are medium weight in every variant.",
+          "action": "Replace `variant=\"card\"` with `variant=\"isolated\"` on `<PatientProfileCard>`. If the screen needs the box, wrap it in `<div className=\"rounded-lg border border-(--border) bg-(--card) p-4\">`."
+        },
+        {
+          "type": "breaking",
+          "components": { "top-navbar": "2.0.0" },
+          "title": "The status bar mock-up is off by default",
+          "details": "`showStatusBar` now defaults to false, so the bar is 56px tall instead of 88px.",
+          "action": "In an app, do nothing: the phone draws its own status bar. In a demo or mock-up, add `showStatusBar` to `<TopNavbar>`."
+        },
+        {
+          "type": "added",
+          "components": {
+            "program-summary-card": "1.0.0",
+            "patient-summary-card": "1.0.0"
+          },
+          "title": "Program Summary Card and Patient Summary Card",
+          "details": "A patient's enrolment, with or without the program's details, and actions such as Void and Edit."
+        },
+        {
+          "type": "added",
+          "components": { "enrolled-by": "1.0.0", "card-actions": "1.0.0" },
+          "title": "Enrolled By and Card Actions",
+          "details": "The two rows the summary cards share. Card Actions needs Button 2.2.0 or later.",
+          "action": "When you install Card Actions or a summary card, update Button too. The CLI keeps an older `button.tsx` unless you let it overwrite the file."
+        },
+        {
+          "type": "added",
+          "components": { "stats-card": "1.0.0", "screening-option": "1.0.0" },
+          "title": "Stats Card and Screening Option",
+          "details": "A number with what it counts, coloured by state; and a screening to choose or open."
+        },
+        {
+          "type": "added",
+          "components": { "button": "2.2.0" },
+          "title": "Text-only buttons in the brand colour and red",
+          "details": "`variant` also takes \"ghost-primary\" and \"ghost-destructive\". Existing variants are unchanged."
+        },
+        {
+          "type": "changed",
+          "components": { "orb": "1.2.0" },
+          "title": "A wave replaces the ribbon, and there is an \"xs\" size",
+          "details": "`size` also takes \"xs\" (24px). Every size shows the new wave, on a slower loop."
+        },
+        {
+          "type": "changed",
+          "components": { "audio-recorder": "1.1.0" },
+          "title": "The recorder no longer draws a box",
+          "details": "The border, background and padding are gone, so it fills whatever holds it.",
+          "action": "If it sits directly on a page, wrap `<AudioRecorder>` in `<div className=\"rounded-lg border border-(--border) bg-(--card) p-4\">`. Inside a card, do nothing."
+        },
+        {
+          "type": "changed",
+          "components": { "ai-audio-transcription": "1.1.0" },
+          "title": "Shows the Orb while it transcribes",
+          "details": "The Orb replaces the animated sparkle. Same props."
+        },
+        {
+          "type": "fixed",
+          "components": { "breadcrumb": "1.0.1" },
+          "title": "The current page is medium weight, as in Figma"
+        },
+        {
+          "type": "fixed",
+          "components": {
+            "add-reason": "1.0.1",
+            "appbar": "1.0.1",
+            "bottom-sheet": "1.0.1",
+            "program-card": "1.0.1",
+            "program-dropdown": "1.0.1",
+            "reason-note": "1.0.1",
+            "reasons-view": "1.0.1",
+            "sidebar": "1.0.1"
+          },
+          "title": "Import Title Stack and Body Stack by their new names",
+          "details": "Same props and look.",
+          "action": "Update these before you delete `section-header.tsx` or `body-text.tsx`: older copies still import them."
+        }
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Navigation, patient, program and voice components, and icons from Material Symbols.",
+      "changes": [
+        {
+          "type": "added",
+          "components": {
+            "appbar": "1.0.0",
+            "sidebar": "1.0.0",
+            "sidebar-item": "1.0.0",
+            "top-navbar": "1.0.0",
+            "bottom-navbar": "1.0.0",
+            "bottom-navbar-item": "1.0.0",
+            "breadcrumb": "1.0.0",
+            "pagination": "1.0.0",
+            "toggle-group": "1.0.0"
+          },
+          "title": "Navigation components"
+        },
+        {
+          "type": "added",
+          "components": {
+            "patient-profile-card": "1.0.0",
+            "program-card": "1.0.0",
+            "program-dropdown": "1.0.0",
+            "avatar": "1.1.0",
+            "response": "1.0.0",
+            "list-item": "1.0.0",
+            "bottom-sheet": "1.0.0"
+          },
+          "title": "Patient, program and mobile components"
+        },
+        {
+          "type": "added",
+          "components": {
+            "audio-recorder": "1.0.0",
+            "ai-audio-transcription": "1.0.0",
+            "add-reason": "1.0.0",
+            "reason-note": "1.0.0",
+            "reasons-view": "1.0.0",
+            "orb": "1.1.0"
+          },
+          "title": "Voice notes and reasons"
+        },
+        {
+          "type": "added",
+          "components": { "toast": "1.2.0" },
+          "title": "The close icon and its label are props",
+          "details": "New optional props: `closeIcon` and `dismissLabel`. The icon now comes from Material Symbols.",
+          "action": "Delete the unused SVG folder `components/kai/toast/`."
+        },
+        {
+          "type": "added",
+          "components": { "kpi-card": "1.2.0" },
+          "title": "The arrow button's label is a prop",
+          "details": "New optional prop: `moreLabel`. The icons now come from Material Symbols.",
+          "action": "Delete the unused SVG folder `components/kai/kpi-card/`."
+        },
+        {
+          "type": "added",
+          "components": { "tokens": "1.1.0" },
+          "title": "Tokens for brand surfaces",
+          "details": "New: `--bg-brand` and `--fg-on-brand`, in light and dark. Top Navbar uses them.",
+          "action": "Update the tokens before you install a component from this release or later."
+        },
+        {
+          "type": "changed",
+          "components": { "section-header": "1.2.0" },
+          "title": "Titles are medium weight and wrap",
+          "details": "They were semibold and kept to one line."
+        },
+        {
+          "type": "changed",
+          "components": { "tag": "2.1.1" },
+          "title": "Tags are grey",
+          "details": "The background uses `--muted` instead of `--background`."
+        },
+        {
+          "type": "changed",
+          "components": { "checkbox": "1.2.1" },
+          "title": "Icons come from Material Symbols",
+          "action": "Delete the unused SVG folder `components/kai/checkbox/`."
+        }
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "summary": "Colour tokens with dark mode, and the first set of components from Figma.",
+      "changes": [
+        {
+          "type": "breaking",
+          "components": { "button": "2.1.0", "tag": "2.1.0" },
+          "title": "Button and Tag are rebuilt from Figma",
+          "details": "Button gains `variant`, `size`, `iconLeft`, `iconRight`, `disabled` and `type`. Tag gains `iconLeft` and `iconRight`. Both take their colours from the tokens.",
+          "action": "Install `@kai/tokens`. Give every `<Button>` a `label`, which is now required."
+        },
+        {
+          "type": "added",
+          "components": { "tokens": "1.0.0" },
+          "title": "Colour tokens, in light and dark"
+        },
+        {
+          "type": "added",
+          "components": {
+            "section-header": "1.1.0",
+            "body-text": "1.1.0",
+            "label": "1.1.0",
+            "link": "1.2.0",
+            "chip": "1.1.0",
+            "checkbox": "1.2.0",
+            "toggle-switch": "1.1.0",
+            "media": "1.1.0",
+            "toast": "1.1.0",
+            "kpi-card": "1.1.0"
+          },
+          "title": "Ten components for text, choices, media and feedback"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-22",
+      "summary": "The first release.",
+      "changes": [
+        {
+          "type": "added",
+          "components": { "button": "1.0.0", "tag": "1.0.0" },
+          "title": "Button and Tag"
+        }
+      ]
+    }
+  ]
+}

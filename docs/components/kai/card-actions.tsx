@@ -42,3 +42,5 @@ const CardActions = (props: Props) => {
 };
 
 export default CardActions;
+
+// @kai/card-actions 1.0.0

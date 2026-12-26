@@ -1,6 +1,6 @@
 import CodeBlock from "@/components/ui/CodeBlock";
 import ComponentPreview from "@/components/ui/ComponentPreview";
-import PreviewTabs from "@/components/ui/PreviewTabs";
+import Tabs from "@/components/ui/Tabs";
 import { getPreviewConfig } from "@/lib/preview";
 import type { ComponentDoc } from "@/lib/registry";
 
@@ -13,19 +13,32 @@ const ComponentExample = ({ doc }: Props) => {
   const preview = getPreviewConfig(doc);
 
   return doc.usage ? (
-    <PreviewTabs
+    <Tabs
       id={doc.name}
-      preview={
-        <ComponentPreview
-          name={doc.name}
-          tag={doc.anatomy.main?.name ?? doc.title.replace(/\s+/g, "")}
-          controls={preview.controls}
-          viewport={preview.viewport}
-          backdropProp={preview.backdropProp}
-          elementProps={preview.elementProps}
-        />
-      }
-      code={<CodeBlock code={doc.usage} title={`examples/${doc.name}.tsx`} />}
+      label="Preview and code"
+      tabs={[
+        {
+          id: "preview",
+          label: "Preview",
+          content: (
+            <ComponentPreview
+              name={doc.name}
+              tag={doc.anatomy.main?.name ?? doc.title.replace(/\s+/g, "")}
+              controls={preview.controls}
+              viewport={preview.viewport}
+              backdropProp={preview.backdropProp}
+              elementProps={preview.elementProps}
+            />
+          ),
+        },
+        {
+          id: "code",
+          label: "Code",
+          content: (
+            <CodeBlock code={doc.usage} title={`examples/${doc.name}.tsx`} />
+          ),
+        },
+      ]}
     />
   ) : (
     <div className="bg-grid flex min-h-80 items-center justify-center rounded-lg border border-line p-6 sm:p-10">

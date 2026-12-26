@@ -51,3 +51,5 @@ const Label = (props: Props) => {
 };
 
 export default Label;
+
+// @kai/label 1.1.0

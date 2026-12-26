@@ -89,3 +89,5 @@ const ToggleGroup = (props: Props) => {
 };
 
 export default ToggleGroup;
+
+// @kai/toggle-group 1.0.0

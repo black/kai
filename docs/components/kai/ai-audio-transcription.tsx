@@ -179,3 +179,5 @@ const AiAudioTranscription = (props: Props) => {
 };
 
 export default AiAudioTranscription;
+
+// @kai/ai-audio-transcription 1.1.0

@@ -54,3 +54,5 @@ const Response = (props: Props) => {
 };
 
 export default Response;
+
+// @kai/response 1.0.0

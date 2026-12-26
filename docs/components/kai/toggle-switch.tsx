@@ -58,3 +58,5 @@ const ToggleSwitch = (props: Props) => {
 };
 
 export default ToggleSwitch;
+
+// @kai/toggle-switch 1.1.0

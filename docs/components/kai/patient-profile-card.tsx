@@ -114,3 +114,5 @@ const PatientProfileCard = (props: Props) => {
 };
 
 export default PatientProfileCard;
+
+// @kai/patient-profile-card 2.0.0

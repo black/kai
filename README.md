@@ -44,6 +44,8 @@ export default function Page() {
 }
 ```
 
+The last line of each installed file is its version, such as `// @kai/button 2.2.0`. To update a project, or have an agent do it, start from [Changes](https://black.github.io/kai/changes/): the current versions, what changed in each release and what to do about it. Agents can read the same page as [`changes.md`](https://black.github.io/kai/changes.md) or [`changes.json`](https://black.github.io/kai/changes.json), and [`llms.txt`](https://black.github.io/kai/llms.txt) lists every component.
+
 Text, icons, menus and lists are all props, so you fill the components from your own data:
 
 ```tsx
@@ -63,9 +65,10 @@ kai/
 │   ├── examples/          # One demo per component: the Preview and Code tabs
 │   ├── lib/registry.ts    # Reads registry.json + files on disk to build every docs page
 │   ├── lib/preview.ts     # Controls shown above each live preview
+│   ├── lib/changes.json   # Versions and changes of every release; the Changes page is built from it
 │   ├── lib/tokens.json    # Colour tokens, light and dark (`npm run tokens` builds the CSS)
 │   ├── components/ui/     # Docs-site UI (page template, sidebar, code blocks, theme toggle)
-│   └── app/               # Routes: /getting-started, /foundations/[slug], /foundations/symbols, /components/[name], /preview/[name] (/ redirects to Getting Started)
+│   └── app/               # Routes: /getting-started, /changes, /foundations/[slug], /foundations/symbols, /components/[name], /preview/[name] (/ redirects to Getting Started)
 └── .github/workflows/
     └── deploy-docs.yml    # Builds the docs and publishes them with r/ to GitHub Pages
 ```
@@ -117,9 +120,36 @@ The docs are generated from `registry.json` and files on disk, so there is no do
 
    This file is rendered as the live preview, and its source is shown in the Code tab next to it. Spread `props` last: the dropdowns and text boxes above the preview pass their values through it. They are read from the component's props; anything that can't be read goes in `docs/lib/preview.ts`. Without it, the page still builds and shows a "No preview yet" note.
 
-4. **Publish the registry item** as `r/<name>.json` with the component's source embedded under `files[].content`. Use an existing file in `r/` as the template. This is the file the shadcn CLI downloads, so update it every time you change the component.
+4. **Record the change and publish it.** Add the component and its version to `docs/lib/changes.json`, then run `npm run registry` in `docs/`. See [Changing a component](#changing-a-component).
 
 The sidebar entry, the `/components/<name>` page, the install command, the preview, its code and the source code all appear automatically.
+
+## Changing a component
+
+After every change to a component:
+
+1. **Add an entry** to the newest release in `docs/lib/changes.json`, or start a new release at the top if that one is already public:
+
+   ```json
+   {
+     "type": "breaking",
+     "components": { "badge": "2.0.0" },
+     "title": "`tone` is now `type`",
+     "details": "Same values.",
+     "action": "Rename the `tone` prop to `type` on every `<Badge>`."
+   }
+   ```
+
+   | `type` | Use it when | Version |
+   | --- | --- | --- |
+   | `breaking` | Code that uses the component must change, or looks different on purpose: a renamed or removed prop, a new default | Major: 2.0.0 |
+   | `added` | There is a new component, prop or option | Minor: 1.1.0 (1.0.0 for a new component) |
+   | `changed` | It looks or behaves differently, with the same props | Minor or patch |
+   | `fixed` | It now matches the design or works as documented | Patch: 1.0.1 |
+
+   `action` is an instruction someone can follow without reading anything else: name the prop, the import or the file. Leave it out if updating the file is enough. For a renamed component, add `"renamedFrom": "<old name>"`.
+
+2. **Publish** with `npm run registry` in `docs/`. It writes the version on the last line of the component's source and rebuilds `r/<name>.json`, the file the shadcn CLI downloads. If a component changed without a new version, it stops and says which one. `npm run build` checks the same.
 
 ## Running the docs locally
 

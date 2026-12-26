@@ -86,3 +86,5 @@ const ProgramSummaryCard = (props: Props) => {
 };
 
 export default ProgramSummaryCard;
+
+// @kai/program-summary-card 1.0.0

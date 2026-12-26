@@ -63,3 +63,5 @@ const PatientSummaryCard = (props: Props) => {
 };
 
 export default PatientSummaryCard;
+
+// @kai/patient-summary-card 1.0.0
