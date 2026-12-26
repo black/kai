@@ -19,7 +19,7 @@ export type ChangeType = (typeof CHANGE_TYPES)[number];
 
 export interface Change {
   type: ChangeType;
-  /** The version each component got with this change. */
+  /** The version each component got with this change, or "removed" when it left the library. */
   components: Record<string, string>;
   /** Earlier name of the component, when the change renames it. */
   renamedFrom?: string;
@@ -108,7 +108,7 @@ export const UPDATE_STEPS = [
   },
   {
     title: "Compare them with the current versions",
-    text: "Skip every component whose version matches the list of current versions. For the others, read only the entries that name them and have a newer version than the installed one. For a file without a version, go through every entry that names it and skip what the project already does. A component that is missing from the list was renamed: find the entry that gives its old name.",
+    text: "Skip every component whose version matches the list of current versions. For the others, read only the entries that name them and have a newer version than the installed one. For a file without a version, go through every entry that names it and skip what the project already does. A component that is missing from the list was renamed or removed: find the newest entry that gives its name.",
   },
   {
     title: "Look at the difference before you overwrite",

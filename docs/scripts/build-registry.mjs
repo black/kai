@@ -34,8 +34,8 @@ for (const release of releases) {
 }
 
 const names = new Set(registry.items.map((item) => item.name));
-for (const name of versions.keys()) {
-  if (!names.has(name) && !renamed.has(name))
+for (const [name, version] of versions) {
+  if (!names.has(name) && !renamed.has(name) && version !== "removed")
     problems.push(
       `lib/changes.json names "${name}", which is not in registry.json.`,
     );

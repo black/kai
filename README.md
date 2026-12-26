@@ -147,7 +147,7 @@ After every change to a component:
    | `changed` | It looks or behaves differently, with the same props | Minor or patch |
    | `fixed` | It now matches the design or works as documented | Patch: 1.0.1 |
 
-   `action` is an instruction someone can follow without reading anything else: name the prop, the import or the file. Leave it out if updating the file is enough. For a renamed component, add `"renamedFrom": "<old name>"`.
+   `action` is an instruction someone can follow without reading anything else: name the prop, the import or the file. Leave it out if updating the file is enough. For a renamed component, add `"renamedFrom": "<old name>"`. When you remove a component, give `"removed"` as its version.
 
 2. **Publish** with `npm run registry` in `docs/`. It writes the version on the last line of the component's source and rebuilds `r/<name>.json`, the file the shadcn CLI downloads. If a component changed without a new version, it stops and says which one. `npm run build` checks the same.
 
