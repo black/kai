@@ -1,4 +1,4 @@
-import Button from "./button";
+import CardActions, { type CardAction } from "./card-actions";
 import EnrolledBy from "./enrolled-by";
 import PatientProfileCard from "./patient-profile-card";
 
@@ -11,13 +11,6 @@ export interface PatientSummaryPatient {
   photo?: string;
 }
 
-export interface PatientSummaryAction {
-  label: string;
-  onClick: () => void;
-  /** Text colour. */
-  type?: "primary" | "secondary" | "destructive";
-}
-
 interface Props {
   /** When the patient was enrolled, as text, e.g. "19 May, 2026". */
   enrolledDate: string;
@@ -28,14 +21,8 @@ interface Props {
   patient: PatientSummaryPatient;
   locationLabel?: string;
   /** Buttons at the bottom. Without any, the row is hidden. */
-  actions?: PatientSummaryAction[];
+  actions?: CardAction[];
 }
-
-const buttonVariants = {
-  primary: "ghost-primary",
-  secondary: "ghost",
-  destructive: "ghost-destructive",
-} as const;
 
 const PatientSummaryCard = (props: Props) => {
   /* Extract properties */
@@ -53,7 +40,7 @@ const PatientSummaryCard = (props: Props) => {
     <>
       <article
         className={`flex w-full flex-col gap-4 rounded-lg bg-(--card) px-4 pt-4 ring-1 ring-(--border) ring-inset ${
-          actions.length > 0 ? "pb-2" : "pb-4"
+          actions.length > 0 ? "pb-3" : "pb-4"
         }`}
       >
         <EnrolledBy
@@ -69,21 +56,7 @@ const PatientSummaryCard = (props: Props) => {
           {...patient}
         />
 
-        {actions.length > 0 && (
-          <>
-            <hr className="h-px w-full border-0 bg-(--border)" />
-            <div className="flex flex-wrap items-center justify-end gap-x-4 py-1">
-              {actions.map((action) => (
-                <Button
-                  key={action.label}
-                  label={action.label}
-                  variant={buttonVariants[action.type ?? "secondary"]}
-                  onClick={action.onClick}
-                />
-              ))}
-            </div>
-          </>
-        )}
+        {actions.length > 0 && <CardActions actions={actions} />}
       </article>
     </>
   );

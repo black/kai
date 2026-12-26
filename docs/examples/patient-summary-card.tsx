@@ -11,8 +11,8 @@ const patient = {
 };
 
 const actions: ComponentProps<typeof PatientSummaryCard>["actions"] = [
-  { label: "Edit", type: "secondary", onClick: () => {} },
   { label: "Void", type: "primary", onClick: () => {} },
+  { label: "Edit", type: "secondary", onClick: () => {} },
 ];
 
 export default function PatientSummaryCardExample(

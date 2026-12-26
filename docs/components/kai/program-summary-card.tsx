@@ -1,5 +1,5 @@
 import BodyStack from "./body-stack";
-import Button from "./button";
+import CardActions, { type CardAction } from "./card-actions";
 import EnrolledBy from "./enrolled-by";
 import PatientProfileCard from "./patient-profile-card";
 import TitleStack from "./title-stack";
@@ -11,13 +11,6 @@ export interface ProgramSummaryPatient {
   address: string;
   /** Profile photo URL. Without one, the avatar shows initials. */
   photo?: string;
-}
-
-export interface ProgramSummaryAction {
-  label: string;
-  onClick: () => void;
-  /** Text colour. A destructive action sits on the left, the others on the right. */
-  type?: "primary" | "secondary" | "destructive";
 }
 
 interface Props {
@@ -35,14 +28,8 @@ interface Props {
   /** Called when the patient is selected, e.g. to open their dashboard. */
   onPatientClick?: () => void;
   /** Buttons at the bottom. Without any, the row is hidden. */
-  actions?: ProgramSummaryAction[];
+  actions?: CardAction[];
 }
-
-const buttonVariants = {
-  primary: "ghost-primary",
-  secondary: "ghost",
-  destructive: "ghost-destructive",
-} as const;
 
 const ProgramSummaryCard = (props: Props) => {
   /* Extract properties */
@@ -58,17 +45,11 @@ const ProgramSummaryCard = (props: Props) => {
     actions = [],
   } = props;
 
-  /* Business logic */
-  const groups = [
-    actions.filter((action) => action.type === "destructive"),
-    actions.filter((action) => action.type !== "destructive"),
-  ];
-
   return (
     <>
       <article
         className={`flex w-full flex-col gap-4 rounded-lg bg-(--card) px-4 pt-4 ring-1 ring-(--border) ring-inset ${
-          actions.length > 0 ? "pb-2" : "pb-4"
+          actions.length > 0 ? "pb-3" : "pb-4"
         }`}
       >
         <EnrolledBy
@@ -98,25 +79,7 @@ const ProgramSummaryCard = (props: Props) => {
           </div>
         </div>
 
-        {actions.length > 0 && (
-          <>
-            <hr className="h-px w-full border-0 bg-(--border)" />
-            <div className="flex flex-wrap items-center justify-between py-1">
-              {groups.map((group, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  {group.map((action) => (
-                    <Button
-                      key={action.label}
-                      label={action.label}
-                      variant={buttonVariants[action.type ?? "secondary"]}
-                      onClick={action.onClick}
-                    />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </>
-        )}
+        {actions.length > 0 && <CardActions actions={actions} />}
       </article>
     </>
   );

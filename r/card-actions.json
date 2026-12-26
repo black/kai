@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-actions",
+  "title": "Card Actions",
+  "description": "A divider with a row of text buttons under it, for the bottom of a card. Used by the summary cards.",
+  "type": "registry:component",
+  "categories": [
+    "molecule",
+    "mobile"
+  ],
+  "registryDependencies": [
+    "@kai/tokens",
+    "@kai/button"
+  ],
+  "files": [
+    {
+      "path": "components/ui/card-actions.tsx",
+      "type": "registry:component",
+      "target": "components/kai/card-actions.tsx",
+      "content": "import Button from \"./button\";\n\nexport interface CardAction {\n  label: string;\n  onClick: () => void;\n  /** Text colour. */\n  type?: \"primary\" | \"secondary\" | \"destructive\";\n}\n\ninterface Props {\n  /** Buttons, from left to right. */\n  actions: CardAction[];\n}\n\nconst buttonVariants = {\n  primary: \"ghost-primary\",\n  secondary: \"ghost\",\n  destructive: \"ghost-destructive\",\n} as const;\n\nconst CardActions = (props: Props) => {\n  /* Extract properties */\n  const { actions } = props;\n\n  return (\n    <>\n      <div className=\"flex w-full flex-col gap-3\">\n        <hr className=\"h-px w-full border-0 bg-(--border)\" />\n        <div className=\"flex flex-wrap items-center justify-end gap-x-4\">\n          {actions.map((action) => (\n            <Button\n              key={action.label}\n              label={action.label}\n              variant={buttonVariants[action.type ?? \"secondary\"]}\n              onClick={action.onClick}\n            />\n          ))}\n        </div>\n      </div>\n    </>\n  );\n};\n\nexport default CardActions;\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

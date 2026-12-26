@@ -591,6 +591,27 @@
       ]
     },
     {
+      "name": "card-actions",
+      "type": "registry:component",
+      "title": "Card Actions",
+      "description": "A divider with a row of text buttons under it, for the bottom of a card. Used by the summary cards.",
+      "categories": [
+        "molecule",
+        "mobile"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card-actions.tsx",
+          "type": "registry:component",
+          "target": "components/kai/card-actions.tsx"
+        }
+      ]
+    },
+    {
       "name": "reasons-view",
       "type": "registry:component",
       "title": "Reasons View",
@@ -940,7 +961,7 @@
       "name": "program-summary-card",
       "type": "registry:component",
       "title": "Program Summary Card",
-      "description": "A patient's enrolment in a program: when and by whom, the program's name and summary, the patient, and actions such as Exit, Edit and Void.",
+      "description": "A patient's enrolment in a program: when and by whom, the program's name and summary, the patient, and actions such as Void and Edit.",
       "categories": [
         "organism",
         "mobile"
@@ -948,7 +969,7 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/body-stack",
-        "@kai/button",
+        "@kai/card-actions",
         "@kai/enrolled-by",
         "@kai/patient-profile-card",
         "@kai/title-stack"
@@ -965,14 +986,14 @@
       "name": "patient-summary-card",
       "type": "registry:component",
       "title": "Patient Summary Card",
-      "description": "A patient's enrolment: when and by whom, their name, gender, age and location, and actions such as Edit and Void.",
+      "description": "A patient's enrolment: when and by whom, their name, gender, age and location, and actions such as Void and Edit.",
       "categories": [
         "organism",
         "mobile"
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/button",
+        "@kai/card-actions",
         "@kai/enrolled-by",
         "@kai/patient-profile-card"
       ],

@@ -174,6 +174,10 @@ const overrides: Record<string, Override> = {
     ],
   },
   "enrolled-by": { viewport: "mobile" },
+  "card-actions": {
+    viewport: "mobile",
+    elementProps: [{ name: "actions", code: "actions" }],
+  },
   "audio-recorder": { viewport: "mobile" },
   "add-reason": {
     viewport: "mobile",

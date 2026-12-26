@@ -1,7 +1,6 @@
-{
+﻿{
   "version": "0.0.1",
   "configurations": [
-    { "name": "docs", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
-    { "name": "out-preview", "runtimeExecutable": "python", "runtimeArgs": ["-m","http.server","4174","--directory","out"], "port": 4174 }
+    { "name": "docs", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
   ]
 }
