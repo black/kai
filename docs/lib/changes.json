@@ -1,6 +1,65 @@
 {
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-26",
+      "summary": "A card for visits, simpler buttons on the summary cards, and a Bottom Sheet that fills the width of larger phones.",
+      "changes": [
+        {
+          "type": "breaking",
+          "components": {
+            "patient-summary-card": "2.0.0",
+            "program-summary-card": "2.0.0"
+          },
+          "title": "Void and Edit are built into the summary cards",
+          "details": "The `actions` list is gone. The cards always show Void and Edit, in the designed order and colours.",
+          "action": "Replace `actions={[…]}` with `onVoid` and `onEdit`. Both are required."
+        },
+        {
+          "type": "breaking",
+          "components": {
+            "card-actions": "removed"
+          },
+          "title": "Card Actions is removed",
+          "details": "The summary cards now contain their own buttons, so nothing in the library uses it.",
+          "action": "Update the summary cards first, then delete `components/kai/card-actions.tsx`. If your own code uses it, keep the file: it still works, but gets no more updates."
+        },
+        {
+          "type": "added",
+          "components": {
+            "visit-card": "1.0.0"
+          },
+          "title": "Visit Card",
+          "details": "One visit of a patient, with a status label, Edit and Void buttons, and details that open from an arrow."
+        },
+        {
+          "type": "added",
+          "components": {
+            "reason-note": "1.1.0"
+          },
+          "title": "An icon in the label",
+          "details": "New optional prop: `labelIcon`, e.g. a microphone for an audio note. The card is now as tall as its note, without empty space under a short one."
+        },
+        {
+          "type": "changed",
+          "components": {
+            "reasons-view": "1.0.2"
+          },
+          "title": "Its own page, next to Add Reason",
+          "details": "Reasons View shows what was given in Add Reason: ticked reasons as `dropdown`, typed text as `text`, a recording as `audio`. The Add Reason example now shows the whole flow. The props are the same. Ticked reasons now line up with their check marks."
+        },
+        {
+          "type": "fixed",
+          "components": {
+            "bottom-sheet": "1.0.2"
+          },
+          "title": "The sheet is as wide as the phone",
+          "details": "It stopped at 376px, so it floated in the middle of wider phones. It now fills screens up to 480px wide, with a 16px margin on each side, and stays centred on anything wider.",
+          "action": "If your copy of `bottom-sheet.tsx` has its own `max-w-` edit to widen the sheet to 480px, let the update replace it."
+        }
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-26",
       "summary": "Summary cards for patients and programs, two new button styles, and component names that match Figma.",

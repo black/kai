@@ -37,8 +37,8 @@ export const AiSparkle = ({ animated = false }: { animated?: boolean }) => (
 
 interface Props {
   /**
-   * audio: AI summary heading, keyword tags and the transcript · dropdown: the reasons picked from a list ·
-   * text: a typed reason.
+   * How the reason was given in Add Reason. dropdown: ticked in the list · text: typed ·
+   * audio: recorded, shown as an AI summary with keyword tags.
    */
   type?: "audio" | "dropdown" | "text";
   /** The transcript (audio) or typed reason (text). */
@@ -79,9 +79,7 @@ const ReasonsView = (props: Props) => {
             <li key={i} className="flex w-full items-start gap-2">
               <CheckCircle className="block size-4 shrink-0 text-(--fg-accent-brand)" />
               <div className="min-w-0 flex-1">
-                <BodyStack as="span" type="secondary">
-                  {item}
-                </BodyStack>
+                <BodyStack type="secondary">{item}</BodyStack>
               </div>
             </li>
           ))}
@@ -114,4 +112,4 @@ const ReasonsView = (props: Props) => {
 
 export default ReasonsView;
 
-// @kai/reasons-view 1.0.1
+// @kai/reasons-view 1.0.2

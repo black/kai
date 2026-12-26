@@ -163,27 +163,37 @@ const overrides: Record<string, Override> = {
     viewport: "mobile",
     elementProps: [
       { name: "patient", code: "patient" },
-      { name: "actions", code: "actions" },
+      { name: "onVoid", code: "voidEnrollment" },
+      { name: "onEdit", code: "editEnrollment" },
     ],
   },
   "patient-summary-card": {
     viewport: "mobile",
     elementProps: [
       { name: "patient", code: "patient" },
-      { name: "actions", code: "actions" },
+      { name: "onVoid", code: "voidEnrollment" },
+      { name: "onEdit", code: "editEnrollment" },
     ],
   },
-  "enrolled-by": { viewport: "mobile" },
-  "card-actions": {
+  "visit-card": {
     viewport: "mobile",
-    elementProps: [{ name: "actions", code: "actions" }],
+    elementProps: [
+      { name: "onEdit", code: "editVisit" },
+      { name: "onVoid", code: "voidVisit" },
+    ],
+    slotCode: "<VisitDetails />",
   },
+  "enrolled-by": { viewport: "mobile" },
   "audio-recorder": { viewport: "mobile" },
   "add-reason": {
     viewport: "mobile",
     extra: [{ name: "selection", options: ["none", "some"] }],
   },
-  "reason-note": { viewport: "mobile" },
+  "reason-note": {
+    viewport: "mobile",
+    elementProps: [{ name: "labelIcon", code: "<Mic />" }],
+    slotCode: '<ReasonsView type="audio" text={summary} tags={tags} />',
+  },
   "reasons-view": { viewport: "mobile" },
   "ai-audio-transcription": { viewport: "mobile" },
   // Starts in place, as in Figma; `modal` true shows a button that opens it over the frame.

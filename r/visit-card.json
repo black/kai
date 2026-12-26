@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "visit-card",
+  "title": "Visit Card",
+  "description": "One visit of a patient: what it was for, who did it or when it is due, a status label, Edit and Void buttons, and details that open from an arrow.",
+  "type": "registry:component",
+  "categories": [
+    "organism",
+    "mobile"
+  ],
+  "dependencies": [
+    "@nine-thirty-five/material-symbols-react"
+  ],
+  "registryDependencies": [
+    "@kai/tokens",
+    "@kai/button",
+    "@kai/label",
+    "@kai/title-stack"
+  ],
+  "files": [
+    {
+      "path": "components/ui/visit-card.tsx",
+      "type": "registry:component",
+      "target": "components/kai/visit-card.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { KeyboardArrowDown } from \"@nine-thirty-five/material-symbols-react/outlined/300\";\nimport Button from \"./button\";\nimport Label from \"./label\";\nimport TitleStack from \"./title-stack\";\n\ninterface Props {\n  /** What the visit is for, e.g. \"Breast Screening\". */\n  title: string;\n  /** Muted word before `data`, e.g. \"By\" or \"Scheduled\". */\n  role: string;\n  /** Who or when, e.g. a health worker's name or a date. */\n  data: string;\n  /** Status or date in the corner. */\n  label: string;\n  /** Colour of the label. */\n  tone?: \"positive\" | \"warning\" | \"danger\" | \"neutral\" | \"highlight\";\n  onEdit: () => void;\n  onVoid: () => void;\n  /** Details of the visit. With them, the card gets an arrow that shows and hides them. */\n  children?: ReactNode;\n}\n\nconst VisitCard = (props: Props) => {\n  /* Extract properties */\n  const { title, role, data, label, tone, onEdit, onVoid, children } = props;\n\n  /* Business logic */\n  const [open, setOpen] = useState(false);\n\n  return (\n    <>\n      <article className=\"flex min-h-32 w-full flex-col justify-between gap-2.5 rounded-lg bg-(--card) px-4 pt-4 pb-3 ring-1 ring-(--border) ring-inset\">\n        <div className=\"flex items-start justify-between gap-2\">\n          <div className=\"min-w-0\">\n            <TitleStack title={title} size=\"md\" as=\"h3\" />\n            <p className=\"flex items-center gap-1 text-xs leading-4 tracking-[0.4px]\">\n              <span className=\"shrink-0 text-(--fg-content-subtle)\">\n                {role}\n              </span>\n              <span\n                aria-hidden\n                className=\"size-1 shrink-0 rounded-full bg-(--bg-state-disabled)\"\n              />\n              <span className=\"truncate text-(--fg-accent-brand)\">{data}</span>\n            </p>\n          </div>\n\n          <div className=\"flex shrink-0 items-center gap-2\">\n            <Label label={label} tone={tone} />\n            {children && (\n              <button\n                type=\"button\"\n                aria-label=\"Details\"\n                aria-expanded={open}\n                onClick={() => setOpen(!open)}\n                className=\"relative cursor-pointer rounded-sm text-(--muted-foreground) before:absolute before:-inset-3 focus-visible:outline-2 focus-visible:outline-(--ring)\"\n              >\n                <KeyboardArrowDown\n                  className={`block size-5 transition-transform ${open ? \"rotate-180\" : \"\"}`}\n                />\n              </button>\n            )}\n          </div>\n        </div>\n\n        {open && children}\n\n        <div className=\"flex justify-end gap-4\">\n          <Button label=\"Edit\" variant=\"ghost\" onClick={onEdit} />\n          <Button label=\"Void\" variant=\"ghost-primary\" onClick={onVoid} />\n        </div>\n      </article>\n    </>\n  );\n};\n\nexport default VisitCard;\n\n// @kai/visit-card 1.0.0\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

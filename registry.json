@@ -591,31 +591,10 @@
       ]
     },
     {
-      "name": "card-actions",
-      "type": "registry:component",
-      "title": "Card Actions",
-      "description": "A divider with a row of text buttons under it, for the bottom of a card. Used by the summary cards.",
-      "categories": [
-        "molecule",
-        "mobile"
-      ],
-      "registryDependencies": [
-        "@kai/tokens",
-        "@kai/button"
-      ],
-      "files": [
-        {
-          "path": "components/ui/card-actions.tsx",
-          "type": "registry:component",
-          "target": "components/kai/card-actions.tsx"
-        }
-      ]
-    },
-    {
       "name": "reasons-view",
       "type": "registry:component",
       "title": "Reasons View",
-      "description": "Shows a recorded reason three ways: an AI summary with keyword tags and the transcript, a ticked list of chosen reasons, or plain text.",
+      "description": "Shows the reason given in Add Reason, in the way it was given: ticked reasons as a list, a typed one as text, and a recorded one as an AI summary with keyword tags.",
       "categories": [
         "molecule",
         "mobile"
@@ -634,10 +613,7 @@
           "type": "registry:component",
           "target": "components/kai/reasons-view.tsx"
         }
-      ],
-      "meta": {
-        "parent": "ai-audio-transcription"
-      }
+      ]
     },
     {
       "name": "toggle-switch",
@@ -961,7 +937,7 @@
       "name": "program-summary-card",
       "type": "registry:component",
       "title": "Program Summary Card",
-      "description": "A patient's enrolment in a program: when and by whom, the program's name and summary, the patient, and actions such as Void and Edit.",
+      "description": "A patient's enrolment in a program: when and by whom, the program's name and summary, the patient, and Void and Edit buttons.",
       "categories": [
         "organism",
         "mobile"
@@ -969,7 +945,7 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/body-stack",
-        "@kai/card-actions",
+        "@kai/button",
         "@kai/enrolled-by",
         "@kai/patient-profile-card",
         "@kai/title-stack"
@@ -986,14 +962,14 @@
       "name": "patient-summary-card",
       "type": "registry:component",
       "title": "Patient Summary Card",
-      "description": "A patient's enrolment: when and by whom, their name, gender, age and location, and actions such as Void and Edit.",
+      "description": "A patient's enrolment: when and by whom, their name, gender, age and location, and Void and Edit buttons.",
       "categories": [
         "organism",
         "mobile"
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/card-actions",
+        "@kai/button",
         "@kai/enrolled-by",
         "@kai/patient-profile-card"
       ],
@@ -1002,6 +978,32 @@
           "path": "components/ui/patient-summary-card.tsx",
           "type": "registry:component",
           "target": "components/kai/patient-summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "visit-card",
+      "type": "registry:component",
+      "title": "Visit Card",
+      "description": "One visit of a patient: what it was for, who did it or when it is due, a status label, Edit and Void buttons, and details that open from an arrow.",
+      "categories": [
+        "organism",
+        "mobile"
+      ],
+      "dependencies": [
+        "@nine-thirty-five/material-symbols-react"
+      ],
+      "registryDependencies": [
+        "@kai/tokens",
+        "@kai/button",
+        "@kai/label",
+        "@kai/title-stack"
+      ],
+      "files": [
+        {
+          "path": "components/ui/visit-card.tsx",
+          "type": "registry:component",
+          "target": "components/kai/visit-card.tsx"
         }
       ]
     },

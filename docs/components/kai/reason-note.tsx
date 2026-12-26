@@ -9,8 +9,10 @@ interface Props {
   title?: string;
   /** Status label next to the delete button, e.g. "Audio Note". Pass an empty string to hide it. */
   label?: string;
+  /** 16px icon in the status label, e.g. a microphone for an audio note. */
+  labelIcon?: ReactNode;
   labelTone?: "positive" | "warning" | "danger" | "neutral" | "highlight";
-  /** The note itself, such as an audio player or text. The slot is at least 144px tall. */
+  /** The note itself, usually a Reasons View. The card is as tall as its content. */
   children?: ReactNode;
   /** Shows the delete button. */
   showDelete?: boolean;
@@ -27,6 +29,7 @@ const ReasonNote = (props: Props) => {
   const {
     title = "Reason",
     label = "Audio Note",
+    labelIcon,
     labelTone = "positive",
     children,
     showDelete = true,
@@ -47,7 +50,7 @@ const ReasonNote = (props: Props) => {
             <TitleStack title={title} size="sm" as="h3" />
           </div>
           <div className="flex shrink-0 items-center gap-4">
-            {label && <Label label={label} tone={labelTone} />}
+            {label && <Label label={label} tone={labelTone} icon={labelIcon} />}
             {showDelete && (
               <button
                 type="button"
@@ -60,7 +63,7 @@ const ReasonNote = (props: Props) => {
             )}
           </div>
         </div>
-        <div className="min-h-36 w-full">{children}</div>
+        <div className="w-full">{children}</div>
         {showTranscript && (
           <Button
             variant="ghost"
@@ -76,4 +79,4 @@ const ReasonNote = (props: Props) => {
 
 export default ReasonNote;
 
-// @kai/reason-note 1.0.1
+// @kai/reason-note 1.1.0

@@ -10,11 +10,6 @@ const patient = {
   location: "Karahalli, Nalavagilu",
 };
 
-const actions: ComponentProps<typeof PatientSummaryCard>["actions"] = [
-  { label: "Void", type: "primary", onClick: () => {} },
-  { label: "Edit", type: "secondary", onClick: () => {} },
-];
-
 export default function PatientSummaryCardExample(
   props: Partial<ComponentProps<typeof PatientSummaryCard>>,
 ) {
@@ -23,7 +18,8 @@ export default function PatientSummaryCardExample(
       enrolledDate="19 May, 2026"
       worker="Thanush"
       patient={patient}
-      actions={actions}
+      onVoid={() => {}}
+      onEdit={() => {}}
       {...props}
     />
   );

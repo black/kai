@@ -95,7 +95,7 @@ const BottomSheet = (props: Props) => {
               onClick={onClose}
               className="absolute inset-0 bg-(--bg-surface-overlay)"
             />
-            <div className="relative flex max-h-[min(792px,calc(100dvh-32px))] w-full max-w-[376px] flex-col px-4 pb-4">
+            <div className="relative flex max-h-[min(792px,calc(100dvh-32px))] w-full max-w-[480px] flex-col px-4 pb-4">
               {sheet}
             </div>
           </div>
@@ -108,4 +108,4 @@ const BottomSheet = (props: Props) => {
 
 export default BottomSheet;
 
-// @kai/bottom-sheet 1.0.1
+// @kai/bottom-sheet 1.0.2

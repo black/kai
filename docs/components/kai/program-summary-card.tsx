@@ -1,5 +1,5 @@
 import BodyStack from "./body-stack";
-import CardActions, { type CardAction } from "./card-actions";
+import Button from "./button";
 import EnrolledBy from "./enrolled-by";
 import PatientProfileCard from "./patient-profile-card";
 import TitleStack from "./title-stack";
@@ -27,8 +27,8 @@ interface Props {
   patient: ProgramSummaryPatient;
   /** Called when the patient is selected, e.g. to open their dashboard. */
   onPatientClick?: () => void;
-  /** Buttons at the bottom. Without any, the row is hidden. */
-  actions?: CardAction[];
+  onVoid: () => void;
+  onEdit: () => void;
 }
 
 const ProgramSummaryCard = (props: Props) => {
@@ -42,16 +42,13 @@ const ProgramSummaryCard = (props: Props) => {
     workerLabel = "By",
     patient,
     onPatientClick,
-    actions = [],
+    onVoid,
+    onEdit,
   } = props;
 
   return (
     <>
-      <article
-        className={`flex w-full flex-col gap-4 rounded-lg bg-(--card) px-4 pt-4 ring-1 ring-(--border) ring-inset ${
-          actions.length > 0 ? "pb-3" : "pb-4"
-        }`}
-      >
+      <article className="flex w-full flex-col gap-4 rounded-lg bg-(--card) px-4 pt-4 pb-3 ring-1 ring-(--border) ring-inset">
         <EnrolledBy
           date={enrolledDate}
           dateLabel={enrolledLabel}
@@ -79,7 +76,10 @@ const ProgramSummaryCard = (props: Props) => {
           </div>
         </div>
 
-        {actions.length > 0 && <CardActions actions={actions} />}
+        <div className="flex justify-end gap-4 border-t border-(--border) pt-3">
+          <Button label="Void" variant="ghost-primary" onClick={onVoid} />
+          <Button label="Edit" variant="ghost" onClick={onEdit} />
+        </div>
       </article>
     </>
   );
@@ -87,4 +87,4 @@ const ProgramSummaryCard = (props: Props) => {
 
 export default ProgramSummaryCard;
 
-// @kai/program-summary-card 1.0.0
+// @kai/program-summary-card 2.0.0

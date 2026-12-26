@@ -1,4 +1,4 @@
-import CardActions, { type CardAction } from "./card-actions";
+import Button from "./button";
 import EnrolledBy from "./enrolled-by";
 import PatientProfileCard from "./patient-profile-card";
 
@@ -20,8 +20,8 @@ interface Props {
   workerLabel?: string;
   patient: PatientSummaryPatient;
   locationLabel?: string;
-  /** Buttons at the bottom. Without any, the row is hidden. */
-  actions?: CardAction[];
+  onVoid: () => void;
+  onEdit: () => void;
 }
 
 const PatientSummaryCard = (props: Props) => {
@@ -33,16 +33,13 @@ const PatientSummaryCard = (props: Props) => {
     workerLabel = "By",
     patient,
     locationLabel = "Location",
-    actions = [],
+    onVoid,
+    onEdit,
   } = props;
 
   return (
     <>
-      <article
-        className={`flex w-full flex-col gap-4 rounded-lg bg-(--card) px-4 pt-4 ring-1 ring-(--border) ring-inset ${
-          actions.length > 0 ? "pb-3" : "pb-4"
-        }`}
-      >
+      <article className="flex w-full flex-col gap-4 rounded-lg bg-(--card) px-4 pt-4 pb-3 ring-1 ring-(--border) ring-inset">
         <EnrolledBy
           date={enrolledDate}
           dateLabel={enrolledLabel}
@@ -56,7 +53,10 @@ const PatientSummaryCard = (props: Props) => {
           {...patient}
         />
 
-        {actions.length > 0 && <CardActions actions={actions} />}
+        <div className="flex justify-end gap-4 border-t border-(--border) pt-3">
+          <Button label="Void" variant="ghost-primary" onClick={onVoid} />
+          <Button label="Edit" variant="ghost" onClick={onEdit} />
+        </div>
       </article>
     </>
   );
@@ -64,4 +64,4 @@ const PatientSummaryCard = (props: Props) => {
 
 export default PatientSummaryCard;
 
-// @kai/patient-summary-card 1.0.0
+// @kai/patient-summary-card 2.0.0
