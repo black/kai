@@ -1,6 +1,29 @@
 {
   "releases": [
     {
+      "version": "0.7.0",
+      "date": "2026-12-31",
+      "summary": "New Tooltip, which Icon Button now uses for its label.",
+      "changes": [
+        {
+          "type": "added",
+          "components": {
+            "tooltip": "1.0.0"
+          },
+          "title": "Tooltip",
+          "details": "Wrap an element in `<Tooltip label=\"…\">` to show a short hint on hover and keyboard focus. `direction` is where its arrow points; it flips when there is no room."
+        },
+        {
+          "type": "changed",
+          "components": {
+            "icon-button": "1.1.0"
+          },
+          "title": "Its label now shows in the library's Tooltip",
+          "details": "On hover and keyboard focus, in place of the browser's own tooltip. Every component with an Icon Button gets it."
+        }
+      ]
+    },
+    {
       "version": "0.6.0",
       "date": "2026-12-31",
       "summary": "New Icon Button and Text Button. The text-only styles move out of Button.",

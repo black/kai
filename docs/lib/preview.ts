@@ -90,6 +90,7 @@ const overrides: Record<string, Override> = {
     exclude: ["label"],
     elementProps: [{ name: "icon", code: "<Search />" }],
   },
+  tooltip: { slotCode: '<TextButton label="Hover me" />' },
   tag: {
     extra: [{ name: "icon", options: ["none", "left", "right", "both"] }],
   },

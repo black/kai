@@ -217,7 +217,8 @@
         "web"
       ],
       "registryDependencies": [
-        "@kai/tokens"
+        "@kai/tokens",
+        "@kai/tooltip"
       ],
       "files": [
         {
@@ -245,6 +246,26 @@
           "path": "components/ui/text-button.tsx",
           "type": "registry:component",
           "target": "components/kai/text-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A short hint about an element, shown on hover and keyboard focus. Its arrow points down, up, left or right.",
+      "categories": [
+        "atom",
+        "web"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/kai/tooltip.tsx"
         }
       ]
     },

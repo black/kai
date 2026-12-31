@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import Tooltip from "./tooltip";
 
 interface Props {
   /** The icon. It gets the size and colour of the button. */
   icon: ReactNode;
-  /** What the button does, e.g. "Search". Read by screen readers and shown as a tooltip. */
+  /** What the button does, e.g. "Search". Read by screen readers and shown in a Tooltip. */
   label: string;
   type?: "primary" | "secondary" | "tertiary" | "destructive";
   /** filled: with a background · outlined: border only · standard: just the icon. */
@@ -81,20 +82,21 @@ const IconButton = (props: Props) => {
 
   return (
     <>
-      <button
-        type="button"
-        aria-label={label}
-        title={label}
-        disabled={disabled}
-        onClick={onClick}
-        className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center transition-colors before:absolute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:cursor-not-allowed disabled:text-(--fg-content-disabled) ${sizes[size]} ${shapes[shape]} ${looks[appearance]}`}
-      >
-        {icon}
-      </button>
+      <Tooltip label={label}>
+        <button
+          type="button"
+          aria-label={label}
+          disabled={disabled}
+          onClick={onClick}
+          className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center transition-colors before:absolute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:cursor-not-allowed disabled:text-(--fg-content-disabled) ${sizes[size]} ${shapes[shape]} ${looks[appearance]}`}
+        >
+          {icon}
+        </button>
+      </Tooltip>
     </>
   );
 };
 
 export default IconButton;
 
-// @kai/icon-button 1.0.0
+// @kai/icon-button 1.1.0
