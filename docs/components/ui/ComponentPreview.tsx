@@ -32,11 +32,17 @@ const toValues = (
   chosen: Record<string, string>,
 ): PreviewValues =>
   Object.fromEntries(
-    controls.flatMap((c) => {
+    controls.flatMap((c): [string, PreviewValues[string]][] => {
       const value = chosen[c.name] ?? c.defaultValue;
       // A text box that starts empty passes nothing until typed in, so the component's
       // own default applies. One cleared by the user passes "" (e.g. to hide a badge).
-      if (c.kind === "text" && value === "" && c.defaultValue === "") return [];
+      if (c.kind !== "select" && value === "" && c.defaultValue === "")
+        return [];
+      // An emptied number box leaves the prop out, unless the component needs it.
+      if (c.kind === "number") {
+        if (value !== "") return [[c.prop, Number(value)]];
+        return c.required ? [] : [[c.prop, undefined]];
+      }
       return [[c.prop, c.boolean ? value === "true" : value]];
     }),
   );
@@ -52,7 +58,7 @@ const toCode = (
   let children: string | null = null;
   for (const c of controls) {
     if (c.slotCode && !(c.prop in values)) children = c.slotCode;
-    if (c.extra || !(c.prop in values)) continue;
+    if (c.extra || values[c.prop] === undefined) continue;
     // Leave out values the component uses anyway.
     if (c.kind === "select" && String(values[c.prop]) === c.componentDefault)
       continue;
@@ -60,6 +66,7 @@ const toCode = (
     if (c.prop === "children") children = String(value);
     else if (value === true) attrs.push(c.prop);
     else if (value === false) attrs.push(`${c.prop}={false}`);
+    else if (typeof value === "number") attrs.push(`${c.prop}={${value}}`);
     else attrs.push(`${c.prop}=${JSON.stringify(value)}`);
   }
   for (const { name, by, code } of elementProps) {
@@ -85,7 +92,7 @@ const ComponentPreview = (props: Props) => {
     elementProps,
   } = props;
   const selects = controls.filter((c) => c.kind === "select");
-  const texts = controls.filter((c) => c.kind === "text");
+  const texts = controls.filter((c) => c.kind !== "select");
 
   const [viewport, setViewport] = useState<Viewport>(initialViewport);
   const [chosen, setChosen] = useState<Record<string, string>>({});
@@ -165,7 +172,7 @@ const ComponentPreview = (props: Props) => {
           </a>
         </div>
 
-        {/* Text props, one box each */}
+        {/* Text and number props, one box each */}
         {texts.length > 0 && (
           <div className="grid gap-x-4 gap-y-2 border-b border-line px-3 py-2.5 sm:grid-cols-2">
             {texts.map((control) => (
@@ -177,7 +184,8 @@ const ComponentPreview = (props: Props) => {
                   {control.name}
                 </span>
                 <input
-                  type="text"
+                  type={control.kind === "number" ? "number" : "text"}
+                  step="any"
                   placeholder={control.slotCode}
                   value={chosen[control.name] ?? control.defaultValue}
                   onChange={(e) =>

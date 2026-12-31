@@ -270,6 +270,27 @@
       ]
     },
     {
+      "name": "animated-number",
+      "type": "registry:component",
+      "title": "Animated Number",
+      "description": "A number that counts up or down to its new value. It takes the text style of whatever it sits in.",
+      "categories": [
+        "atom",
+        "mobile",
+        "web"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/animated-number.tsx",
+          "type": "registry:component",
+          "target": "components/kai/animated-number.tsx"
+        }
+      ]
+    },
+    {
       "name": "tag",
       "type": "registry:component",
       "title": "Tag",
@@ -304,8 +325,10 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
+        "@kai/animated-number",
         "@kai/icon-button",
-        "@kai/label"
+        "@kai/label",
+        "@kai/tooltip"
       ],
       "files": [
         {
@@ -598,7 +621,8 @@
         "@nine-thirty-five/material-symbols-react"
       ],
       "registryDependencies": [
-        "@kai/tokens"
+        "@kai/tokens",
+        "@kai/animated-number"
       ],
       "files": [
         {

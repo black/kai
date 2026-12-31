@@ -21,8 +21,8 @@ import type { ComponentDoc } from "./registry";
 export type Viewport = "mobile" | "desktop";
 
 export interface PreviewControl {
-  /** "select" is a dropdown of fixed options, "text" a text box. */
-  kind: "select" | "text";
+  /** "select" is a dropdown of fixed options, "text" a text box, "number" a box for a number. */
+  kind: "select" | "text" | "number";
   /** Name shown in the toolbar. */
   name: string;
   /** Options of a dropdown; empty for a text box. */
@@ -34,6 +34,8 @@ export interface PreviewControl {
   boolean: boolean;
   /** Read by the example only, not a prop of the component (left out of the code line). */
   extra?: boolean;
+  /** The component needs this prop, so its box can't be emptied. */
+  required?: boolean;
   /** The component's own default, so the code line can leave it out. */
   componentDefault?: string;
   /** For `children`: the JSX the example shows while the text box is empty. */
@@ -64,7 +66,7 @@ interface Extra {
 }
 
 interface Override {
-  /** Text props to offer although their name is usually not on-screen text (e.g. a patient's `name`). */
+  /** Number props to offer, and text props whose name is usually not on-screen text (e.g. a patient's `name`). */
   include?: string[];
   /** Variant props not to offer, e.g. ones the example sets itself. */
   exclude?: string[];
@@ -83,7 +85,7 @@ interface Override {
 }
 
 const overrides: Record<string, Override> = {
-  "kpi-card": { include: ["value"] },
+  "kpi-card": { include: ["value", "change", "pending", "conversionRate"] },
   button: { extra: [{ name: "icon", options: ["none", "left", "right"] }] },
   // Only screen readers and the tooltip get its label.
   "icon-button": {
@@ -91,6 +93,7 @@ const overrides: Record<string, Override> = {
     elementProps: [{ name: "icon", code: "<Search />" }],
   },
   tooltip: { slotCode: '<TextButton label="Hover me" />' },
+  "animated-number": { include: ["value", "decimals"] },
   tag: {
     extra: [{ name: "icon", options: ["none", "left", "right", "both"] }],
   },
@@ -333,7 +336,8 @@ export function getPreviewConfig(doc: ComponentDoc): PreviewConfig {
     if (
       taken.has(t.name) ||
       exclude.has(t.name) ||
-      (NOT_VISIBLE_TEXT.has(t.name) && !override.include?.includes(t.name))
+      ((t.number || NOT_VISIBLE_TEXT.has(t.name)) &&
+        !override.include?.includes(t.name))
     )
       continue;
     const isSlot = t.name === "children" || t.name === "message";
@@ -342,7 +346,8 @@ export function getPreviewConfig(doc: ComponentDoc): PreviewConfig {
     const plainDefault =
       t.defaultValue && !t.defaultValue.includes("${") ? t.defaultValue : null;
     controls.push({
-      kind: "text",
+      kind: t.number ? "number" : "text",
+      required: t.required,
       name: t.name,
       options: [],
       defaultValue: exampleText[t.name] ?? plainDefault ?? "",
@@ -354,7 +359,7 @@ export function getPreviewConfig(doc: ComponentDoc): PreviewConfig {
 
   // Size first, then the other choices, then on/off switches, then text.
   const rank = (c: PreviewControl) =>
-    c.kind === "text" ? 3 : c.name === "size" ? 0 : c.boolean ? 2 : 1;
+    c.kind !== "select" ? 3 : c.name === "size" ? 0 : c.boolean ? 2 : 1;
   controls.sort((a, b) => rank(a) - rank(b));
 
   return {

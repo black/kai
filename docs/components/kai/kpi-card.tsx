@@ -1,24 +1,29 @@
 import {
+  ArrowDownward,
   ArrowOutward,
   ArrowUpward,
   SearchActivity,
 } from "@nine-thirty-five/material-symbols-react/outlined/300";
+import AnimatedNumber from "./animated-number";
 import Label from "./label";
 import IconButton from "./icon-button";
+import Tooltip from "./tooltip";
 
 interface Props {
   /** Card heading. */
   title: string;
-  /** Main metric. */
-  value: string;
-  /** Change next to the value, e.g. "+123". Hidden when omitted. */
-  change?: string;
+  /** Main metric. Like the other numbers, it counts to each new value. */
+  value: number;
+  /** Unit after the value, e.g. "d" for days or "%". The change gets it too, except "%". */
+  unit?: string;
+  /** Change from the previous period, next to the value: 123 shows as "+123", -5 with an arrow down. Hidden when omitted. */
+  change?: number;
   /** "default" shows the pending count and conversion rate; "text-footer" shows a line of text. */
   variant?: "default" | "text-footer";
   /** Pending count in the footer (default variant). */
-  pending?: string;
-  /** Conversion rate pill, e.g. "14%" (default variant). Hidden when omitted. */
-  conversionRate?: string;
+  pending?: number;
+  /** Conversion rate pill in percent: 14 shows as "14%" (default variant). Hidden when omitted. */
+  conversionRate?: number;
   /** Footer text (text-footer variant). */
   footerText?: string;
   /** Show the arrow button in the top-right corner. */
@@ -34,6 +39,7 @@ const KpiCard = (props: Props) => {
   const {
     title,
     value,
+    unit = "",
     change,
     variant = "default",
     pending,
@@ -46,6 +52,11 @@ const KpiCard = (props: Props) => {
 
   /* Business logic */
   const isDefault = variant === "default";
+  const ChangeArrow =
+    change !== undefined && change < 0 ? ArrowDownward : ArrowUpward;
+  // The parts with a tooltip can be focused, so it also shows with the keyboard.
+  const hintClass =
+    "inline-flex items-center rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring)";
 
   return (
     <>
@@ -68,15 +79,20 @@ const KpiCard = (props: Props) => {
         <div className="flex w-full flex-col gap-3 overflow-clip">
           <div className="flex items-center">
             <p className="whitespace-nowrap text-3xl font-semibold leading-9">
-              {value}
+              <AnimatedNumber value={value} />
+              {unit}
             </p>
-            {change && (
-              <div className="flex items-center">
-                <ArrowUpward className="block size-4 text-(--fg-accent-brand)" />
-                <p className="whitespace-nowrap text-xs font-semibold leading-4 tracking-[0.4px] text-(--fg-accent-brand)">
-                  {change}
-                </p>
-              </div>
+            {change !== undefined && (
+              <Tooltip label="Change from the previous period">
+                <span tabIndex={0} className={hintClass}>
+                  <ChangeArrow className="block size-4 text-(--fg-accent-brand)" />
+                  <span className="whitespace-nowrap text-xs font-semibold leading-4 tracking-[0.4px] text-(--fg-accent-brand)">
+                    {change > 0 ? "+" : change < 0 ? "−" : ""}
+                    <AnimatedNumber value={Math.abs(change)} />
+                    {unit !== "%" && unit}
+                  </span>
+                </span>
+              </Tooltip>
             )}
           </div>
 
@@ -85,16 +101,30 @@ const KpiCard = (props: Props) => {
           <div className="flex w-full items-center justify-between">
             {isDefault ? (
               <>
-                {pending && (
-                  <div className="flex items-center gap-2">
-                    <SearchActivity className="block size-5 text-(--muted-foreground)" />
-                    <p className="whitespace-nowrap text-base font-medium leading-6 text-(--muted-foreground)">
-                      {pending}
-                    </p>
-                  </div>
+                {pending !== undefined && (
+                  <Tooltip label="Pending" direction="up">
+                    <span tabIndex={0} className={`gap-2 ${hintClass}`}>
+                      <SearchActivity className="block size-5 text-(--muted-foreground)" />
+                      <span className="whitespace-nowrap text-base font-medium leading-6 text-(--muted-foreground)">
+                        <AnimatedNumber value={pending} />
+                      </span>
+                    </span>
+                  </Tooltip>
                 )}
-                {conversionRate && (
-                  <Label tone="highlight" role="CR" label={conversionRate} />
+                {conversionRate !== undefined && (
+                  <Tooltip label="Conversion rate" direction="up">
+                    <span tabIndex={0} className={hintClass}>
+                      <Label
+                        tone="highlight"
+                        role="CR"
+                        label={
+                          <>
+                            <AnimatedNumber value={conversionRate} />%
+                          </>
+                        }
+                      />
+                    </span>
+                  </Tooltip>
                 )}
               </>
             ) : (
@@ -111,4 +141,4 @@ const KpiCard = (props: Props) => {
 
 export default KpiCard;
 
-// @kai/kpi-card 1.2.1
+// @kai/kpi-card 2.0.0

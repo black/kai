@@ -17,12 +17,13 @@ export interface VariantProp {
   description: string;
 }
 
-/** A prop that takes text: typed `string`, or `children` / `message` typed ReactNode. */
+/** A prop that takes text or a number: typed `string` or `number`, or `children` / `message` / `label` typed ReactNode. */
 export interface TextProp {
   name: string;
   defaultValue: string | null;
   description: string;
   required: boolean;
+  number: boolean;
 }
 
 export interface Anatomy {
@@ -114,7 +115,7 @@ function isComponentInitializer(node: ts.Expression | undefined): boolean {
 }
 
 /**
- * Text an example gives the component: string attributes (`label="Button"`) and
+ * Text and numbers an example gives the component: attributes (`label="Button"`, `value={128}`) and
  * destructured defaults (`const { children = "Body" } = props`).
  */
 export function readExampleText(code: string): Map<string, string> {
@@ -127,13 +128,17 @@ export function readExampleText(code: string): Map<string, string> {
   );
   const found = destructuredDefaults(source);
   const visit = (node: ts.Node) => {
-    if (
-      ts.isJsxAttribute(node) &&
-      node.initializer &&
-      ts.isStringLiteral(node.initializer)
-    ) {
+    if (ts.isJsxAttribute(node) && node.initializer) {
       const name = node.name.getText(source);
-      if (!found.has(name)) found.set(name, node.initializer.text);
+      const given = ts.isJsxExpression(node.initializer)
+        ? node.initializer.expression
+        : node.initializer;
+      if (
+        given &&
+        (ts.isStringLiteral(given) || ts.isNumericLiteral(given)) &&
+        !found.has(name)
+      )
+        found.set(name, given.text);
     }
     ts.forEachChild(node, visit);
   };
@@ -224,13 +229,15 @@ export function readAnatomy(code: string, fileName = "component.tsx"): Anatomy {
     const typeText = member.type?.getText(source) ?? "";
     if (
       typeText === "string" ||
-      (typeText === "ReactNode" && /^(children|message)$/.test(propName))
+      typeText === "number" ||
+      (typeText === "ReactNode" && /^(children|message|label)$/.test(propName))
     ) {
       textProps.push({
         name: propName,
         defaultValue: defaults.get(propName) ?? null,
         description: jsDocText(member),
         required: !member.questionToken,
+        number: typeText === "number",
       });
     }
     const options = literalOptions(member.type, aliases);

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 interface Props {
-  /** Text inside the label. */
-  label: string;
+  /** Text inside the label, or an element such as Animated Number. */
+  label: ReactNode;
   /** Color scheme. */
   tone?: "positive" | "warning" | "danger" | "neutral" | "highlight";
   /** Muted prefix shown before the label, e.g. "Role". */
@@ -52,4 +52,4 @@ const Label = (props: Props) => {
 
 export default Label;
 
-// @kai/label 1.1.0
+// @kai/label 1.2.0

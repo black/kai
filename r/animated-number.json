@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number",
+  "title": "Animated Number",
+  "description": "A number that counts up or down to its new value. It takes the text style of whatever it sits in.",
+  "type": "registry:component",
+  "categories": [
+    "atom",
+    "mobile",
+    "web"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/animated-number.tsx",
+      "type": "registry:component",
+      "target": "components/kai/animated-number.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\n\ninterface Props {\n  /** The number to show. It counts up or down to each new value, and from 0 at first. */\n  value: number;\n  /**\n   * Decimal places for numbers below 1,000: none for a whole number and 1 for others, unless set.\n   * Larger numbers are shortened, e.g. 2.4k or 1.3M.\n   */\n  decimals?: number;\n}\n\n/** How long a count takes, in milliseconds. */\nconst DURATION = 700;\n\n/** Below 1,000 in full; from there with one decimal at most: 2.4k, 10.5k, 1.3M. */\nconst formatNumber = (number: number, decimals: number) => {\n  const size = Math.abs(number);\n  const shorten = (unit: number, suffix: string) =>\n    `${Math.round((number / unit) * 10) / 10}${suffix}`;\n\n  if (size >= 999_950) return shorten(1_000_000, \"M\");\n  if (size >= 999.5) return shorten(1_000, \"k\");\n  // Adding 0 turns -0, which would show as \"-0\", into 0.\n  return (Number(number.toFixed(decimals)) + 0).toFixed(decimals);\n};\n\nconst AnimatedNumber = (props: Props) => {\n  /* Extract properties */\n  const { value, decimals } = props;\n\n  /* Business logic */\n  const places = decimals ?? (Number.isInteger(value) ? 0 : 1);\n  const [shown, setShown] = useState(0);\n  // The number on screen, so a change halfway carries on from there.\n  const current = useRef(0);\n\n  useEffect(() => {\n    const from = current.current;\n    if (from === value) return;\n\n    const reduced = window.matchMedia(\n      \"(prefers-reduced-motion: reduce)\",\n    ).matches;\n    let start: number | undefined;\n    let frame = requestAnimationFrame(function tick(now) {\n      start ??= now;\n      const progress = reduced ? 1 : Math.min(1, (now - start) / DURATION);\n      const eased = 1 - (1 - progress) ** 3;\n      current.current = progress < 1 ? from + (value - from) * eased : value;\n      setShown(current.current);\n      if (progress < 1) frame = requestAnimationFrame(tick);\n    });\n    return () => cancelAnimationFrame(frame);\n  }, [value]);\n\n  return <>{formatNumber(shown, places)}</>;\n};\n\nexport default AnimatedNumber;\n\n// @kai/animated-number 1.0.0\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

@@ -1,8 +1,9 @@
 import { ArrowOutward } from "@nine-thirty-five/material-symbols-react/outlined/300";
+import AnimatedNumber from "./animated-number";
 
 interface Props {
-  /** The number, e.g. "124". */
-  value: string;
+  /** The number, e.g. 124. It counts to each new value. */
+  value: number;
   /** What the number counts. Shows up to two lines. */
   title: string;
   /** Colours the card to show how the number is doing. */
@@ -42,7 +43,7 @@ const StatsCard = (props: Props) => {
     <>
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="truncate text-[22px] font-medium leading-7">
-          {value}
+          <AnimatedNumber value={value} />
         </span>
         <span
           className={`line-clamp-2 text-xs font-normal leading-4 tracking-[0.4px] ${
@@ -75,4 +76,4 @@ const StatsCard = (props: Props) => {
 
 export default StatsCard;
 
-// @kai/stats-card 1.0.0
+// @kai/stats-card 2.0.0

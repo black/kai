@@ -1,6 +1,55 @@
 {
   "releases": [
     {
+      "version": "0.8.0",
+      "date": "2026-12-31",
+      "summary": "New Animated Number. KPI Card and Stats Card use it, so they now take numbers instead of text.",
+      "changes": [
+        {
+          "type": "breaking",
+          "components": {
+            "stats-card": "2.0.0"
+          },
+          "title": "Stats Card takes a number and counts to it",
+          "details": "`value` is a number, not text. Numbers from 1,000 are shortened, such as 2.4k.",
+          "action": "Replace `value=\"124\"` with `value={124}` on every `<StatsCard>`."
+        },
+        {
+          "type": "breaking",
+          "components": {
+            "kpi-card": "2.0.0"
+          },
+          "title": "KPI Card takes numbers and counts to them",
+          "details": "`value`, `change`, `pending` and `conversionRate` are numbers, not text. The card adds the sign and the % itself, shows an arrow down for a drop, and shortens numbers from 1,000, such as 2.4k. New optional prop: `unit`, e.g. \"d\" for days.",
+          "action": "Update Label too. Pass plain numbers to every `<KpiCard>`: `change=\"+123\"` becomes `change={123}` and `conversionRate=\"14%\"` becomes `conversionRate={14}`. Leave a prop out to hide it; an empty string no longer works. Write a value such as \"9.5d\" as `value={9.5} unit=\"d\"`."
+        },
+        {
+          "type": "added",
+          "components": {
+            "kpi-card": "2.0.0"
+          },
+          "title": "Tooltips in KPI Card",
+          "details": "The change, the pending count and CR say what they are on hover and keyboard focus."
+        },
+        {
+          "type": "added",
+          "components": {
+            "animated-number": "1.0.0"
+          },
+          "title": "Animated Number",
+          "details": "`<AnimatedNumber value={128} />` counts to each new value. Numbers from 1,000 are shortened, such as 2.4k. It has no style of its own, so put it inside your text element."
+        },
+        {
+          "type": "added",
+          "components": {
+            "label": "1.2.0"
+          },
+          "title": "An element in the label",
+          "details": "`label` also takes an element, such as Animated Number. Text works as before."
+        }
+      ]
+    },
+    {
       "version": "0.7.0",
       "date": "2026-12-31",
       "summary": "New Tooltip, which Icon Button now uses for its label.",

@@ -27,7 +27,11 @@ const MOBILE_WIDTH = 375;
 
 export const toQuery = (values: PreviewValues) =>
   new URLSearchParams(
-    Object.entries(values).map(([k, v]) => [k, String(v)]),
+    Object.entries(values).flatMap(([k, v]) =>
+      v === undefined
+        ? []
+        : [[typeof v === "number" ? `${k}:number` : k, String(v)]],
+    ),
   ).toString();
 
 /**

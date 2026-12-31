@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
 
-export type PreviewValues = Record<string, string | boolean>;
+export type PreviewValues = Record<
+  string,
+  string | number | boolean | undefined
+>;
 
 interface Props {
   name: string;
@@ -15,11 +18,14 @@ export const HEIGHT_MESSAGE = "kai-preview-height";
 /** Message the docs page sends to ask for the height again. */
 export const HEIGHT_REQUEST = "kai-preview-height-request";
 
-/** Reads `?size=sm&disabled=true` into props; "true"/"false" become booleans. */
+/** Reads `?size=sm&disabled=true&value:number=5` into props; "true"/"false" become booleans. */
 export const parseValues = (search: string): PreviewValues => {
   const values: PreviewValues = {};
   for (const [key, value] of new URLSearchParams(search)) {
-    values[key] = value === "true" ? true : value === "false" ? false : value;
+    if (key.endsWith(":number"))
+      values[key.slice(0, -":number".length)] = Number(value);
+    else
+      values[key] = value === "true" ? true : value === "false" ? false : value;
   }
   return values;
 };

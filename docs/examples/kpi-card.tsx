@@ -7,10 +7,10 @@ export default function KpiCardExample(
   return (
     <KpiCard
       title="Title"
-      value="000"
-      change="+123"
-      pending="300"
-      conversionRate="14%"
+      value={842}
+      change={123}
+      pending={300}
+      conversionRate={14}
       footerText="P90 9.0 days · 128 linked pairs"
       {...props}
     />
