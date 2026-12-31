@@ -12,6 +12,7 @@ export default function KpiCardExample(
       pending={300}
       conversionRate={14}
       footerText="P90 9.0 days · 128 linked pairs"
+      onMoreClick={() => {}}
       {...props}
     />
   );

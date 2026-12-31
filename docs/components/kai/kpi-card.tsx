@@ -28,7 +28,7 @@ interface Props {
   footerText?: string;
   /** Show the arrow button in the top-right corner. */
   showMore?: boolean;
-  /** Called when the arrow button is clicked. */
+  /** Called when the card is clicked anywhere, or its arrow button is used. Needs `showMore`. */
   onMoreClick?: () => void;
   /** Accessible name of the arrow button. Defaults to "Open" and the title. */
   moreLabel?: string;
@@ -52,6 +52,7 @@ const KpiCard = (props: Props) => {
 
   /* Business logic */
   const isDefault = variant === "default";
+  const clickable = showMore && onMoreClick !== undefined;
   const ChangeArrow =
     change !== undefined && change < 0 ? ArrowDownward : ArrowUpward;
   // The parts with a tooltip can be focused, so it also shows with the keyboard.
@@ -60,7 +61,15 @@ const KpiCard = (props: Props) => {
 
   return (
     <>
-      <div className="flex h-[170px] w-[250px] flex-col gap-4 rounded-lg border border-(--border) bg-(--card) p-4 text-(--foreground)">
+      {/* The arrow button is the control for keyboards and screen readers. Its click reaches the card too, so only the card handles it. */}
+      <div
+        onClick={clickable ? onMoreClick : undefined}
+        className={`flex h-[170px] w-[250px] flex-col gap-4 rounded-lg border border-(--border) bg-(--card) p-4 text-(--foreground) ${
+          clickable
+            ? "cursor-pointer transition-colors hover:bg-(--accent) active:bg-(--bg-state-pressed)"
+            : ""
+        }`}
+      >
         <div className="flex min-h-8 w-full items-center justify-between">
           <p className="min-w-0 flex-1 truncate text-sm font-medium leading-5 tracking-[0.4px]">
             {title}
@@ -71,7 +80,6 @@ const KpiCard = (props: Props) => {
               label={moreLabel}
               type="secondary"
               appearance="standard"
-              onClick={onMoreClick}
             />
           )}
         </div>
@@ -141,4 +149,4 @@ const KpiCard = (props: Props) => {
 
 export default KpiCard;
 
-// @kai/kpi-card 2.0.0
+// @kai/kpi-card 2.1.0

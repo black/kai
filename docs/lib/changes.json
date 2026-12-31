@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.9.0",
+      "date": "2026-12-31",
+      "summary": "The whole KPI Card is clickable, not only its arrow.",
+      "changes": [
+        {
+          "type": "changed",
+          "components": {
+            "kpi-card": "2.1.0"
+          },
+          "title": "The whole KPI Card is clickable",
+          "details": "With `onMoreClick`, a click anywhere on the card opens it, and the card has hover and pressed colours. The arrow is still the button for keyboards and screen readers. Same props."
+        }
+      ]
+    },
+    {
       "version": "0.8.0",
       "date": "2026-12-31",
       "summary": "New Animated Number. KPI Card and Stats Card use it, so they now take numbers instead of text.",
