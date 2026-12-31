@@ -176,6 +176,9 @@ Every push to `main` that touches `docs/`, `r/` or the workflow runs [`deploy-do
 1. Builds the docs with `PAGES_BASE_PATH=/kai`, so links and assets work under `https://black.github.io/kai/`.
 2. Copies `r/` into `docs/out/r` so the registry is served next to the docs.
 3. Publishes `docs/out` to GitHub Pages.
+4. Creates a [GitHub release](https://github.com/black/kai/releases) for the newest version in `docs/lib/changes.json`, such as `v0.6.0`, with its changes as the notes. If that version is already released, it does nothing, so start a new version for later changes.
+
+In the repository's **Settings > Pages**, **Source** must be **GitHub Actions**. Otherwise GitHub also publishes the README to the same address and can replace the docs.
 
 If the repository is renamed or served from a custom domain, change or remove `PAGES_BASE_PATH` in the workflow.
 
