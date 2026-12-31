@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Button from "./button";
+import IconButton from "./icon-button";
 import TitleStack from "./title-stack";
 import BodyStack from "./body-stack";
 import {
@@ -459,15 +460,15 @@ const AudioRecorder = (props: Props) => {
           )}
         </div>
         <div className="flex w-full items-center justify-between gap-2">
-          <button
-            type="button"
-            aria-label={deleteLabel}
+          <IconButton
+            icon={<Delete />}
+            label={deleteLabel}
+            type="destructive"
+            size="lg"
+            shape="circular"
             disabled={!capturing && !failed}
             onClick={remove}
-            className={`${iconButton} bg-(--bg-feedback-destructive-subtle) text-(--fg-feedback-destructive) enabled:hover:bg-(--border-feedback-destructive-subtle) enabled:active:bg-(--bg-state-pressed)`}
-          >
-            <Delete className="block size-6" />
-          </button>
+          />
           <div className="flex min-w-0 basis-32 [&>button]:w-full [&>button]:min-w-0">
             <Button
               variant="tertiary"
@@ -478,15 +479,14 @@ const AudioRecorder = (props: Props) => {
               onClick={main.onClick}
             />
           </div>
-          <button
-            type="button"
-            aria-label={doneLabel}
+          <IconButton
+            icon={<Check />}
+            label={doneLabel}
+            size="lg"
+            shape="circular"
             disabled={!capturing}
             onClick={finish}
-            className={`${iconButton} bg-(--primary) text-(--primary-foreground) enabled:hover:bg-(--bg-primary-hover) enabled:active:bg-(--bg-primary-pressed)`}
-          >
-            <Check className="block size-6" />
-          </button>
+          />
         </div>
       </div>
     </>
@@ -495,4 +495,4 @@ const AudioRecorder = (props: Props) => {
 
 export default AudioRecorder;
 
-// @kai/audio-recorder 1.1.0
+// @kai/audio-recorder 1.1.1

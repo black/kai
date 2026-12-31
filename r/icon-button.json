@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "title": "Icon Button",
+  "description": "A button with only an icon, for well-known actions in tight spaces such as headers and toolbars. Four types, filled, outlined or plain, rounded or circular, in three sizes.",
+  "type": "registry:component",
+  "categories": [
+    "atom",
+    "mobile",
+    "web"
+  ],
+  "registryDependencies": [
+    "@kai/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/icon-button.tsx",
+      "type": "registry:component",
+      "target": "components/kai/icon-button.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\ninterface Props {\n  /** The icon. It gets the size and colour of the button. */\n  icon: ReactNode;\n  /** What the button does, e.g. \"Search\". Read by screen readers and shown as a tooltip. */\n  label: string;\n  type?: \"primary\" | \"secondary\" | \"tertiary\" | \"destructive\";\n  /** filled: with a background · outlined: border only · standard: just the icon. */\n  appearance?: \"filled\" | \"outlined\" | \"standard\";\n  /** sm: 32px, 16px icon · md: 40px, 20px icon · lg: 48px, 24px icon. */\n  size?: \"sm\" | \"md\" | \"lg\";\n  shape?: \"rounded\" | \"circular\";\n  disabled?: boolean;\n  onClick?: () => void;\n}\n\nconst iconColors = {\n  primary: \"text-(--fg-accent-brand)\",\n  secondary: \"text-(--foreground)\",\n  tertiary: \"text-(--fg-content-subtle)\",\n  destructive: \"text-(--fg-feedback-destructive)\",\n};\n\nconst neutralStates =\n  \"enabled:hover:bg-(--accent) enabled:active:bg-(--bg-state-pressed)\";\nconst states = {\n  primary:\n    \"enabled:hover:bg-(--bg-primary-subtle) enabled:active:bg-(--bg-primary-subtle-hover)\",\n  secondary: neutralStates,\n  tertiary: neutralStates,\n  destructive: neutralStates,\n};\n\nconst filled = {\n  primary:\n    \"bg-(--primary) text-(--primary-foreground) enabled:hover:bg-(--bg-primary-hover) enabled:active:bg-(--bg-primary-pressed)\",\n  secondary: `bg-(--secondary) ${iconColors.secondary} enabled:hover:bg-(--bg-secondary-hover) enabled:active:bg-(--bg-secondary-pressed)`,\n  tertiary: `bg-(--bg-surface-subtle) ${iconColors.tertiary} enabled:hover:bg-(--muted) enabled:active:bg-(--bg-secondary-hover)`,\n  /* Figma tints the background with the icon's red: 10% on hover, 20% when pressed. */\n  destructive: `bg-(--bg-feedback-destructive-subtle) ${iconColors.destructive} enabled:hover:bg-[color-mix(in_srgb,var(--fg-feedback-destructive)_10%,var(--bg-feedback-destructive-subtle))] enabled:active:bg-[color-mix(in_srgb,var(--fg-feedback-destructive)_20%,var(--bg-feedback-destructive-subtle))]`,\n};\n\nconst borders = {\n  primary: \"border-(--border-accent-primary)\",\n  secondary:\n    \"border-(--input) enabled:hover:border-(--border-neutral-hover) enabled:active:border-(--border-neutral-hover)\",\n  tertiary:\n    \"border-(--border) enabled:hover:border-(--input) enabled:active:border-(--border-neutral-hover)\",\n  destructive: \"border-(--border-feedback-destructive)\",\n};\n\n/* The invisible `before` box makes the touch area at least 44px. */\nconst sizes = {\n  sm: \"size-8 before:-inset-1.5 [&>svg]:size-4\",\n  md: \"size-10 before:-inset-0.5 [&>svg]:size-5\",\n  lg: \"size-12 before:inset-0 [&>svg]:size-6\",\n};\n\nconst shapes = { rounded: \"rounded-lg\", circular: \"rounded-full\" };\n\nconst IconButton = (props: Props) => {\n  /* Extract properties */\n  const {\n    icon,\n    label,\n    type = \"primary\",\n    appearance = \"filled\",\n    size = \"sm\",\n    shape = \"rounded\",\n    disabled = false,\n    onClick,\n  } = props;\n\n  /* Business logic */\n  const looks = {\n    filled: `${filled[type]} disabled:bg-(--bg-state-disabled)`,\n    outlined: `border ${borders[type]} ${iconColors[type]} ${states[type]} disabled:border-(--border-neutral-disabled)`,\n    standard: `${iconColors[type]} ${states[type]}`,\n  };\n\n  return (\n    <>\n      <button\n        type=\"button\"\n        aria-label={label}\n        title={label}\n        disabled={disabled}\n        onClick={onClick}\n        className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center transition-colors before:absolute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:cursor-not-allowed disabled:text-(--fg-content-disabled) ${sizes[size]} ${shapes[shape]} ${looks[appearance]}`}\n      >\n        {icon}\n      </button>\n    </>\n  );\n};\n\nexport default IconButton;\n\n// @kai/icon-button 1.0.0\n"
+    }
+  ],
+  "meta": {
+    "version": "1.0.0"
+  }
+}

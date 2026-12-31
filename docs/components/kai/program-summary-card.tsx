@@ -1,8 +1,8 @@
 import BodyStack from "./body-stack";
-import Button from "./button";
 import EnrolledBy from "./enrolled-by";
 import PatientProfileCard from "./patient-profile-card";
 import TitleStack from "./title-stack";
+import TextButton from "./text-button";
 
 export interface ProgramSummaryPatient {
   name: string;
@@ -77,8 +77,8 @@ const ProgramSummaryCard = (props: Props) => {
         </div>
 
         <div className="flex justify-end gap-4 border-t border-(--border) pt-3">
-          <Button label="Void" variant="ghost-primary" onClick={onVoid} />
-          <Button label="Edit" variant="ghost" onClick={onEdit} />
+          <TextButton label="Void" type="primary" onClick={onVoid} />
+          <TextButton label="Edit" type="secondary" onClick={onEdit} />
         </div>
       </article>
     </>
@@ -87,4 +87,4 @@ const ProgramSummaryCard = (props: Props) => {
 
 export default ProgramSummaryCard;
 
-// @kai/program-summary-card 2.0.0
+// @kai/program-summary-card 2.0.1

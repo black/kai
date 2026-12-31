@@ -189,7 +189,7 @@
       "name": "button",
       "type": "registry:component",
       "title": "Button",
-      "description": "A button in primary, secondary, tertiary, destructive and ghost (text only) styles, three sizes and optional icons.",
+      "description": "A button in primary, secondary, tertiary and destructive styles, three sizes and optional icons.",
       "categories": [
         "atom",
         "mobile",
@@ -204,6 +204,48 @@
       ],
       "registryDependencies": [
         "@kai/tokens"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:component",
+      "title": "Icon Button",
+      "description": "A button with only an icon, for well-known actions in tight spaces such as headers and toolbars. Four types, filled, outlined or plain, rounded or circular, in three sizes.",
+      "categories": [
+        "atom",
+        "mobile",
+        "web"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/icon-button.tsx",
+          "type": "registry:component",
+          "target": "components/kai/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-button",
+      "type": "registry:component",
+      "title": "Text Button",
+      "description": "The lowest-emphasis button: only text, for secondary actions such as Skip or View all. Brand, dark or red, in three sizes.",
+      "categories": [
+        "atom",
+        "mobile",
+        "web"
+      ],
+      "registryDependencies": [
+        "@kai/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/text-button.tsx",
+          "type": "registry:component",
+          "target": "components/kai/text-button.tsx"
+        }
       ]
     },
     {
@@ -241,6 +283,7 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
+        "@kai/icon-button",
         "@kai/label"
       ],
       "files": [
@@ -821,6 +864,7 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
+        "@kai/icon-button",
         "@kai/program-card",
         "@kai/program-dropdown",
         "@kai/title-stack"
@@ -945,9 +989,9 @@
       "registryDependencies": [
         "@kai/tokens",
         "@kai/body-stack",
-        "@kai/button",
         "@kai/enrolled-by",
         "@kai/patient-profile-card",
+        "@kai/text-button",
         "@kai/title-stack"
       ],
       "files": [
@@ -969,9 +1013,9 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/button",
         "@kai/enrolled-by",
-        "@kai/patient-profile-card"
+        "@kai/patient-profile-card",
+        "@kai/text-button"
       ],
       "files": [
         {
@@ -995,8 +1039,8 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/button",
         "@kai/label",
+        "@kai/text-button",
         "@kai/title-stack"
       ],
       "files": [
@@ -1021,9 +1065,10 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
+        "@kai/body-stack",
         "@kai/button",
-        "@kai/title-stack",
-        "@kai/body-stack"
+        "@kai/icon-button",
+        "@kai/title-stack"
       ],
       "files": [
         {
@@ -1073,8 +1118,9 @@
       ],
       "registryDependencies": [
         "@kai/tokens",
-        "@kai/button",
+        "@kai/icon-button",
         "@kai/label",
+        "@kai/text-button",
         "@kai/title-stack"
       ],
       "files": [
@@ -1101,6 +1147,7 @@
         "@kai/tokens",
         "@kai/body-stack",
         "@kai/button",
+        "@kai/icon-button",
         "@kai/orb",
         "@kai/reasons-view",
         "@kai/title-stack"

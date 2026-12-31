@@ -1,6 +1,61 @@
 {
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-31",
+      "summary": "New Icon Button and Text Button. The text-only styles move out of Button.",
+      "changes": [
+        {
+          "type": "breaking",
+          "components": {
+            "button": "3.0.0"
+          },
+          "title": "The ghost styles are now Text Button",
+          "details": "`variant` no longer takes \"ghost\", \"ghost-primary\" or \"ghost-destructive\". The other variants are the same.",
+          "action": "Install `@kai/text-button` and replace `<Button variant=\"ghost\">` with `<TextButton type=\"secondary\">`, \"ghost-primary\" with `type=\"primary\"` and \"ghost-destructive\" with `type=\"destructive\"`. Text Button has no icons."
+        },
+        {
+          "type": "added",
+          "components": {
+            "text-button": "1.0.0"
+          },
+          "title": "Text Button",
+          "details": "A button with only text, for secondary actions such as Skip or View all: primary, secondary or destructive, in three sizes."
+        },
+        {
+          "type": "added",
+          "components": {
+            "icon-button": "1.0.0"
+          },
+          "title": "Icon Button",
+          "details": "A button with only an icon: primary, secondary, tertiary or destructive; filled, outlined or standard; rounded or circular; in three sizes. Its `label` is for screen readers and the tooltip."
+        },
+        {
+          "type": "changed",
+          "components": {
+            "appbar": "1.0.2",
+            "kpi-card": "1.2.1",
+            "audio-recorder": "1.1.1",
+            "ai-audio-transcription": "1.1.1",
+            "reason-note": "1.1.1"
+          },
+          "title": "Their icon buttons are now the library's Icon Button",
+          "details": "They look the same, with a larger touch area, a tooltip and a focus ring. The delete button of Audio Recorder has a new hover and pressed colour."
+        },
+        {
+          "type": "changed",
+          "components": {
+            "visit-card": "1.0.1",
+            "patient-summary-card": "2.0.1",
+            "program-summary-card": "2.0.1",
+            "reason-note": "1.1.1"
+          },
+          "title": "Their text buttons are now the library's Text Button",
+          "details": "They look and work the same. Update them together with Button 3.0.0."
+        }
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-26",
       "summary": "A card for visits, simpler buttons on the summary cards, and a Bottom Sheet that fills the width of larger phones.",

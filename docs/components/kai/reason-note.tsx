@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import Button from "./button";
+import IconButton from "./icon-button";
 import Label from "./label";
 import TitleStack from "./title-stack";
+import TextButton from "./text-button";
 import { Delete } from "@nine-thirty-five/material-symbols-react/outlined/300";
 
 interface Props {
@@ -52,21 +53,20 @@ const ReasonNote = (props: Props) => {
           <div className="flex shrink-0 items-center gap-4">
             {label && <Label label={label} tone={labelTone} icon={labelIcon} />}
             {showDelete && (
-              <button
-                type="button"
-                aria-label={deleteLabel}
+              <IconButton
+                icon={<Delete />}
+                label={deleteLabel}
+                type="destructive"
+                appearance="standard"
                 onClick={onDelete}
-                className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-(--bg-state-transparent) transition-colors hover:bg-(--accent) active:bg-(--bg-state-pressed) focus-visible:outline-2 focus-visible:outline-(--ring)"
-              >
-                <Delete className="block size-4 text-(--fg-feedback-destructive)" />
-              </button>
+              />
             )}
           </div>
         </div>
         <div className="w-full">{children}</div>
         {showTranscript && (
-          <Button
-            variant="ghost"
+          <TextButton
+            type="secondary"
             size="sm"
             label={transcriptLabel}
             onClick={onViewTranscript}
@@ -79,4 +79,4 @@ const ReasonNote = (props: Props) => {
 
 export default ReasonNote;
 
-// @kai/reason-note 1.1.0
+// @kai/reason-note 1.1.1

@@ -85,6 +85,11 @@ interface Override {
 const overrides: Record<string, Override> = {
   "kpi-card": { include: ["value"] },
   button: { extra: [{ name: "icon", options: ["none", "left", "right"] }] },
+  // Only screen readers and the tooltip get its label.
+  "icon-button": {
+    exclude: ["label"],
+    elementProps: [{ name: "icon", code: "<Search />" }],
+  },
   tag: {
     extra: [{ name: "icon", options: ["none", "left", "right", "both"] }],
   },

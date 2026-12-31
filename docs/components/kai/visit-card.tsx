@@ -2,9 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import { KeyboardArrowDown } from "@nine-thirty-five/material-symbols-react/outlined/300";
-import Button from "./button";
 import Label from "./label";
 import TitleStack from "./title-stack";
+import TextButton from "./text-button";
 
 interface Props {
   /** What the visit is for, e.g. "Breast Screening". */
@@ -69,8 +69,8 @@ const VisitCard = (props: Props) => {
         {open && children}
 
         <div className="flex justify-end gap-4">
-          <Button label="Edit" variant="ghost" onClick={onEdit} />
-          <Button label="Void" variant="ghost-primary" onClick={onVoid} />
+          <TextButton label="Edit" type="secondary" onClick={onEdit} />
+          <TextButton label="Void" type="primary" onClick={onVoid} />
         </div>
       </article>
     </>
@@ -79,4 +79,4 @@ const VisitCard = (props: Props) => {
 
 export default VisitCard;
 
-// @kai/visit-card 1.0.0
+// @kai/visit-card 1.0.1

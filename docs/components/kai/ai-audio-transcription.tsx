@@ -3,6 +3,7 @@
 import { useState } from "react";
 import BodyStack from "./body-stack";
 import Button from "./button";
+import IconButton from "./icon-button";
 import ReasonsView from "./reasons-view";
 import Orb from "./orb";
 import TitleStack from "./title-stack";
@@ -88,14 +89,14 @@ const AiAudioTranscription = (props: Props) => {
   // Play button, waveform and length, shared by the transcribing and transcript states.
   const player = (
     <div className="flex w-full items-center gap-4">
-      <button
-        type="button"
-        aria-label={playLabel}
+      <IconButton
+        icon={<PlayArrow />}
+        label={playLabel}
+        type="secondary"
+        size="lg"
+        shape="circular"
         onClick={onPlay}
-        className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(--secondary) transition-colors hover:bg-(--bg-secondary-hover) active:bg-(--bg-secondary-pressed) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring)"
-      >
-        <PlayArrow className="block size-6 text-(--foreground)" />
-      </button>
+      />
       <div
         aria-hidden
         className="flex h-5 min-w-0 flex-1 items-center gap-1 overflow-hidden"
@@ -180,4 +181,4 @@ const AiAudioTranscription = (props: Props) => {
 
 export default AiAudioTranscription;
 
-// @kai/ai-audio-transcription 1.1.0
+// @kai/ai-audio-transcription 1.1.1

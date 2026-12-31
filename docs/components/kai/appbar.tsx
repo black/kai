@@ -10,6 +10,7 @@ import {
 } from "@nine-thirty-five/material-symbols-react/outlined/300";
 import type { Program } from "./program-card";
 import ProgramDropdown from "./program-dropdown";
+import IconButton from "./icon-button";
 import TitleStack from "./title-stack";
 
 export interface AppbarAction {
@@ -113,16 +114,16 @@ const Appbar = (props: Props) => {
 
         <div className="flex shrink-0 items-center gap-2">
           {actions.map((action) => (
-            <button
+            <IconButton
               key={action.label}
-              type="button"
-              aria-label={action.label}
-              title={action.label}
+              icon={action.icon}
+              label={action.label}
+              type="secondary"
+              appearance="standard"
+              size="md"
+              shape="circular"
               onClick={action.onClick}
-              className={`flex size-10 items-center justify-center rounded-full ${ghost}`}
-            >
-              {action.icon}
-            </button>
+            />
           ))}
         </div>
       </header>
@@ -132,4 +133,4 @@ const Appbar = (props: Props) => {
 
 export default Appbar;
 
-// @kai/appbar 1.0.1
+// @kai/appbar 1.0.2

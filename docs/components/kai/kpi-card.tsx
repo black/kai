@@ -4,6 +4,7 @@ import {
   SearchActivity,
 } from "@nine-thirty-five/material-symbols-react/outlined/300";
 import Label from "./label";
+import IconButton from "./icon-button";
 
 interface Props {
   /** Card heading. */
@@ -54,14 +55,13 @@ const KpiCard = (props: Props) => {
             {title}
           </p>
           {showMore && (
-            <button
-              type="button"
-              aria-label={moreLabel}
+            <IconButton
+              icon={<ArrowOutward />}
+              label={moreLabel}
+              type="secondary"
+              appearance="standard"
               onClick={onMoreClick}
-              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-(--accent) active:bg-(--bg-state-pressed)"
-            >
-              <ArrowOutward className="block size-4" />
-            </button>
+            />
           )}
         </div>
 
@@ -111,4 +111,4 @@ const KpiCard = (props: Props) => {
 
 export default KpiCard;
 
-// @kai/kpi-card 1.2.0
+// @kai/kpi-card 1.2.1
