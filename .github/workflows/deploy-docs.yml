@@ -1,4 +1,5 @@
 
+# Settings > Pages > Source must be "GitHub Actions", or the README page replaces the docs.
 name: Deploy KAI Documentation
 
 on:
