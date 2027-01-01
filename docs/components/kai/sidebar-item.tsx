@@ -58,7 +58,7 @@ const SidebarItem = (props: Props) => {
           <span
             aria-hidden
             data-highlight
-            className="absolute top-0 left-0 -z-10 size-full rounded-md bg-(--bg-accent-ai)"
+            className={`absolute top-0 left-0 -z-10 size-full rounded-md ${nested ? "bg-(--bg-state-selected)" : "bg-(--bg-primary-subtle)"}`}
           />
         )}
         {/* Clips the label. The highlight stays outside it, so it can slide past the item. */}
@@ -87,4 +87,4 @@ const SidebarItem = (props: Props) => {
 
 export default SidebarItem;
 
-// @kai/sidebar-item 1.0.0
+// @kai/sidebar-item 1.0.1

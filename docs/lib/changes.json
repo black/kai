@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.9.1",
+      "date": "2027-01-01",
+      "summary": "The selected page in Sidebar has the colour from Figma.",
+      "changes": [
+        {
+          "type": "fixed",
+          "components": {
+            "sidebar-item": "1.0.1"
+          },
+          "title": "The selected page in Sidebar has the colour from Figma",
+          "details": "It was indigo. It is now light teal, or grey for a page inside another item, in light and dark mode."
+        }
+      ]
+    },
+    {
       "version": "0.9.0",
       "date": "2026-12-31",
       "summary": "The whole KPI Card is clickable, not only its arrow.",
